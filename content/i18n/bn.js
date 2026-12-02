@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['bn'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code-এর নির্দেশনা প্রতিস্থাপন করুন",
 	"code_prompt.mode_append": "Claude Code-এর নির্দেশনায় যোগ করুন",
 	"code_prompt.replace_warning": "প্রতিস্থাপন করলে কোড নিয়ে কাজ করার বিষয়ে Claude Code-এর বিল্ট-ইন নির্দেশনা বাদ পড়ে যায়, ফলে কোডিংয়ের কাজে এটি লক্ষণীয়ভাবে খারাপ করতে পারে।",
-	"code_prompt.launch_empty": "খালি সেশন চালু করুন",
-	"code_prompt.launching": "সেশন শুরু হচ্ছে...",
-	"code_prompt.launch_failed": "সেশন শুরু করা যায়নি। আবার চেষ্টা করুন।",
 });

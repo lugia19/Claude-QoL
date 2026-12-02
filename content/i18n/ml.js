@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ml'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code-ന്റെ നിർദ്ദേശങ്ങൾ മാറ്റിസ്ഥാപിക്കുക",
 	"code_prompt.mode_append": "Claude Code-ന്റെ നിർദ്ദേശങ്ങളിലേക്ക് ചേർക്കുക",
 	"code_prompt.replace_warning": "മാറ്റിസ്ഥാപിക്കുമ്പോൾ കോഡിൽ എങ്ങനെ പ്രവർത്തിക്കണമെന്നതിനെക്കുറിച്ചുള്ള Claude Code-ന്റെ ബിൽറ്റ്-ഇൻ മാർഗ്ഗനിർദ്ദേശങ്ങൾ ഒഴിവാകും, ഇത് കോഡിംഗ് ടാസ്കുകളിൽ അതിന്റെ പ്രകടനം ഗണ്യമായി മോശമാക്കിയേക്കാം.",
-	"code_prompt.launch_empty": "ശൂന്യ സെഷൻ ആരംഭിക്കുക",
-	"code_prompt.launching": "സെഷൻ ആരംഭിക്കുന്നു...",
-	"code_prompt.launch_failed": "സെഷൻ ആരംഭിക്കാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
 });

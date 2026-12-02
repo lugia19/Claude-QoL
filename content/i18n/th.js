@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['th'] ??= {}, {
 	"code_prompt.mode_replace": "แทนที่คำสั่งของ Claude Code",
 	"code_prompt.mode_append": "เพิ่มต่อจากคำสั่งของ Claude Code",
 	"code_prompt.replace_warning": "การแทนที่จะตัดคำแนะนำในตัวของ Claude Code เกี่ยวกับวิธีทำงานกับโค้ด ซึ่งอาจทำให้งานเขียนโค้ดแย่ลงอย่างเห็นได้ชัด",
-	"code_prompt.launch_empty": "เริ่มเซสชันว่าง",
-	"code_prompt.launching": "กำลังเริ่มเซสชัน...",
-	"code_prompt.launch_failed": "เริ่มเซสชันไม่สำเร็จ โปรดลองอีกครั้ง",
 });

@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['wo'] ??= {}, {
 	"code_prompt.mode_replace": "Wuutu ndigali Claude Code",
 	"code_prompt.mode_append": "Yokk ko ci ndigali Claude Code",
 	"code_prompt.replace_warning": "Wuutu bi dafay dindi ndigal yi Claude Code am ci boppam ngir liggéey ci code, te loolu mën na wàññi bu bari mënam ci liggéeyu code.",
-	"code_prompt.launch_empty": "Tàmbali sesiyoŋ bu amul dara",
-	"code_prompt.launching": "Mi ngi tàmbali sesiyoŋ bi...",
-	"code_prompt.launch_failed": "Mënul tàmbali sesiyoŋ bi. Jéemaatal.",
 });

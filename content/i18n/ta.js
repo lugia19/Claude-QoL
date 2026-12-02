@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ta'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code இன் வழிமுறைகளை மாற்றியமை",
 	"code_prompt.mode_append": "Claude Code இன் வழிமுறைகளுடன் சேர்",
 	"code_prompt.replace_warning": "மாற்றியமைத்தால், குறியீட்டில் எப்படி வேலை செய்வது என்ற Claude Code இன் உள்ளமைந்த வழிகாட்டுதல் நீக்கப்படும், இதனால் குறியீட்டுப் பணிகளில் அதன் செயல்திறன் கணிசமாகக் குறையலாம்.",
-	"code_prompt.launch_empty": "வெற்று அமர்வைத் தொடங்கு",
-	"code_prompt.launching": "அமர்வைத் தொடங்குகிறது...",
-	"code_prompt.launch_failed": "அமர்வைத் தொடங்க முடியவில்லை. மீண்டும் முயலவும்.",
 });

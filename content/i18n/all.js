@@ -377,9 +377,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['en'] ??= {}, {
 	"code_prompt.mode_replace": "Replace Claude Code's instructions",
 	"code_prompt.mode_append": "Add to Claude Code's instructions",
 	"code_prompt.replace_warning": "Replacing drops Claude Code's built-in guidance on how to work on code, which can make it noticeably worse at coding tasks.",
-	"code_prompt.launch_empty": "Launch empty session",
-	"code_prompt.launching": "Starting session...",
-	"code_prompt.launch_failed": "Couldn't start the session. Please try again.",
 });
 
 // ---- am.js ----
@@ -758,9 +755,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['am'] ??= {}, {
 	"code_prompt.mode_replace": "የClaude Code መመሪያዎችን ተካ",
 	"code_prompt.mode_append": "ወደ Claude Code መመሪያዎች አክል",
 	"code_prompt.replace_warning": "መተካት Claude Code በኮድ ላይ እንዴት እንደሚሰራ የሚገልጸውን አብሮገነብ መመሪያ ያስወግዳል፣ ይህም በኮዲንግ ተግባራት ላይ በግልጽ የከፋ ሊያደርገው ይችላል።",
-	"code_prompt.launch_empty": "ባዶ ክፍለ ጊዜ ጀምር",
-	"code_prompt.launching": "ክፍለ ጊዜውን በመጀመር ላይ...",
-	"code_prompt.launch_failed": "ክፍለ ጊዜውን መጀመር አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
 });
 
 // ---- ar.js ----
@@ -1139,9 +1133,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ar'] ??= {}, {
 	"code_prompt.mode_replace": "استبدال تعليمات Claude Code",
 	"code_prompt.mode_append": "إضافة إلى تعليمات Claude Code",
 	"code_prompt.replace_warning": "يؤدي الاستبدال إلى حذف إرشادات Claude Code المدمجة حول كيفية العمل على الشيفرة، مما قد يجعل أداءه في مهام البرمجة أسوأ بشكل ملحوظ.",
-	"code_prompt.launch_empty": "بدء جلسة فارغة",
-	"code_prompt.launching": "جارٍ بدء الجلسة...",
-	"code_prompt.launch_failed": "تعذّر بدء الجلسة. يُرجى المحاولة مرة أخرى.",
 });
 
 // ---- be.js ----
@@ -1520,9 +1511,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['be'] ??= {}, {
 	"code_prompt.mode_replace": "Замяніць інструкцыі Claude Code",
 	"code_prompt.mode_append": "Дадаць да інструкцый Claude Code",
 	"code_prompt.replace_warning": "Пры замене выдаляюцца ўбудаваныя ўказанні Claude Code аб працы з кодам, што можа прыкметна пагоршыць вынікі ў задачах праграмавання.",
-	"code_prompt.launch_empty": "Запусціць пусты сеанс",
-	"code_prompt.launching": "Запуск сеанса...",
-	"code_prompt.launch_failed": "Не ўдалося запусціць сеанс. Паспрабуйце яшчэ раз.",
 });
 
 // ---- bho.js ----
@@ -1901,9 +1889,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['bho'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code के निर्देश बदल दीं",
 	"code_prompt.mode_append": "Claude Code के निर्देश में जोड़ीं",
 	"code_prompt.replace_warning": "बदलला से Claude Code के कोड पर काम करे वाला भीतरी मार्गदर्शन हट जाला, जेसे कोडिंग के काम में ऊ साफ-साफ कमजोर हो सकेला।",
-	"code_prompt.launch_empty": "खाली सेशन शुरू करीं",
-	"code_prompt.launching": "सेशन शुरू हो रहल बा...",
-	"code_prompt.launch_failed": "सेशन शुरू ना हो पावल। फेर कोसिस करीं।",
 });
 
 // ---- bn.js ----
@@ -2282,9 +2267,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['bn'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code-এর নির্দেশনা প্রতিস্থাপন করুন",
 	"code_prompt.mode_append": "Claude Code-এর নির্দেশনায় যোগ করুন",
 	"code_prompt.replace_warning": "প্রতিস্থাপন করলে কোড নিয়ে কাজ করার বিষয়ে Claude Code-এর বিল্ট-ইন নির্দেশনা বাদ পড়ে যায়, ফলে কোডিংয়ের কাজে এটি লক্ষণীয়ভাবে খারাপ করতে পারে।",
-	"code_prompt.launch_empty": "খালি সেশন চালু করুন",
-	"code_prompt.launching": "সেশন শুরু হচ্ছে...",
-	"code_prompt.launch_failed": "সেশন শুরু করা যায়নি। আবার চেষ্টা করুন।",
 });
 
 // ---- da.js ----
@@ -2663,9 +2645,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['da'] ??= {}, {
 	"code_prompt.mode_replace": "Erstat Claude Codes instruktioner",
 	"code_prompt.mode_append": "Føj til Claude Codes instruktioner",
 	"code_prompt.replace_warning": "Hvis du erstatter, fjernes Claude Codes indbyggede vejledning i at arbejde med kode, hvilket kan gøre den mærkbart dårligere til kodeopgaver.",
-	"code_prompt.launch_empty": "Start tom session",
-	"code_prompt.launching": "Starter session...",
-	"code_prompt.launch_failed": "Kunne ikke starte sessionen. Prøv igen.",
 });
 
 // ---- de.js ----
@@ -3044,9 +3023,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['de'] ??= {}, {
 	"code_prompt.mode_replace": "Anweisungen von Claude Code ersetzen",
 	"code_prompt.mode_append": "Zu den Anweisungen von Claude Code hinzufügen",
 	"code_prompt.replace_warning": "Beim Ersetzen entfallen die eingebauten Hinweise von Claude Code zur Arbeit an Code, was es bei Programmieraufgaben deutlich schlechter machen kann.",
-	"code_prompt.launch_empty": "Leere Sitzung starten",
-	"code_prompt.launching": "Sitzung wird gestartet...",
-	"code_prompt.launch_failed": "Die Sitzung konnte nicht gestartet werden. Bitte versuche es erneut.",
 });
 
 // ---- es.js ----
@@ -3425,9 +3401,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['es'] ??= {}, {
 	"code_prompt.mode_replace": "Reemplazar las instrucciones de Claude Code",
 	"code_prompt.mode_append": "Añadir a las instrucciones de Claude Code",
 	"code_prompt.replace_warning": "Al reemplazarlas se pierden las pautas integradas de Claude Code sobre cómo trabajar con código, lo que puede empeorar bastante su rendimiento en tareas de programación.",
-	"code_prompt.launch_empty": "Iniciar sesión vacía",
-	"code_prompt.launching": "Iniciando la sesión...",
-	"code_prompt.launch_failed": "No se pudo iniciar la sesión. Inténtalo de nuevo.",
 });
 
 // ---- fi.js ----
@@ -3806,9 +3779,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['fi'] ??= {}, {
 	"code_prompt.mode_replace": "Korvaa Claude Coden ohjeet",
 	"code_prompt.mode_append": "Lisää Claude Coden ohjeisiin",
 	"code_prompt.replace_warning": "Korvaaminen poistaa Claude Coden sisäänrakennetut ohjeet koodin parissa työskentelyyn, mikä voi heikentää sen suoriutumista koodaustehtävistä huomattavasti.",
-	"code_prompt.launch_empty": "Käynnistä tyhjä istunto",
-	"code_prompt.launching": "Käynnistetään istuntoa...",
-	"code_prompt.launch_failed": "Istunnon käynnistys epäonnistui. Yritä uudelleen.",
 });
 
 // ---- fil.js ----
@@ -4187,9 +4157,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['fil'] ??= {}, {
 	"code_prompt.mode_replace": "Palitan ang mga tagubilin ng Claude Code",
 	"code_prompt.mode_append": "Idagdag sa mga tagubilin ng Claude Code",
 	"code_prompt.replace_warning": "Kapag pinalitan, mawawala ang built-in na gabay ng Claude Code sa paggawa ng code, kaya maaari itong humina nang kapansin-pansin sa mga coding na gawain.",
-	"code_prompt.launch_empty": "Magsimula ng walang lamang session",
-	"code_prompt.launching": "Sinisimulan ang session...",
-	"code_prompt.launch_failed": "Hindi masimulan ang session. Pakisubukang muli.",
 });
 
 // ---- fr.js ----
@@ -4568,9 +4535,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['fr'] ??= {}, {
 	"code_prompt.mode_replace": "Remplacer les instructions de Claude Code",
 	"code_prompt.mode_append": "Ajouter aux instructions de Claude Code",
 	"code_prompt.replace_warning": "Le remplacement supprime les consignes intégrées de Claude Code sur la façon de travailler sur du code, ce qui peut nettement dégrader ses résultats en programmation.",
-	"code_prompt.launch_empty": "Lancer une session vide",
-	"code_prompt.launching": "Démarrage de la session...",
-	"code_prompt.launch_failed": "Impossible de démarrer la session. Veuillez réessayer.",
 });
 
 // ---- gu.js ----
@@ -4949,9 +4913,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['gu'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code ની સૂચનાઓ બદલો",
 	"code_prompt.mode_append": "Claude Code ની સૂચનાઓમાં ઉમેરો",
 	"code_prompt.replace_warning": "બદલવાથી કોડ પર કેવી રીતે કામ કરવું તે અંગેનું Claude Code નું બિલ્ટ-ઇન માર્ગદર્શન દૂર થઈ જાય છે, જેનાથી કોડિંગ કાર્યોમાં તે નોંધપાત્ર રીતે નબળું પડી શકે છે.",
-	"code_prompt.launch_empty": "ખાલી સત્ર શરૂ કરો",
-	"code_prompt.launching": "સત્ર શરૂ થઈ રહ્યું છે...",
-	"code_prompt.launch_failed": "સત્ર શરૂ થઈ શક્યું નથી. કૃપા કરીને ફરી પ્રયાસ કરો.",
 });
 
 // ---- ha.js ----
@@ -5330,9 +5291,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ha'] ??= {}, {
 	"code_prompt.mode_replace": "Maye gurbin umarnin Claude Code",
 	"code_prompt.mode_append": "Ƙara ga umarnin Claude Code",
 	"code_prompt.replace_warning": "Maye gurbi yana cire jagorar Claude Code ta ciki kan yadda ake aiki da lamba, wanda zai iya rage ƙwarewarsa a ayyukan lamba sosai.",
-	"code_prompt.launch_empty": "Fara zama maras komai",
-	"code_prompt.launching": "Ana fara zama...",
-	"code_prompt.launch_failed": "An kasa fara zaman. Da fatan a sake gwadawa.",
 });
 
 // ---- he.js ----
@@ -5711,9 +5669,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['he'] ??= {}, {
 	"code_prompt.mode_replace": "החלפת ההוראות של Claude Code",
 	"code_prompt.mode_append": "הוספה להוראות של Claude Code",
 	"code_prompt.replace_warning": "החלפה מסירה את ההנחיות המובנות של Claude Code לעבודה על קוד, מה שעלול לפגוע משמעותית בביצועים שלו במשימות תכנות.",
-	"code_prompt.launch_empty": "הפעלת סשן ריק",
-	"code_prompt.launching": "מתחיל סשן...",
-	"code_prompt.launch_failed": "לא ניתן היה להתחיל את הסשן. נסה שוב.",
 });
 
 // ---- hi.js ----
@@ -6092,9 +6047,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['hi'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code के निर्देशों को बदलें",
 	"code_prompt.mode_append": "Claude Code के निर्देशों में जोड़ें",
 	"code_prompt.replace_warning": "बदलने पर Claude Code के कोड पर काम करने के अंतर्निहित निर्देश हट जाते हैं, जिससे कोडिंग कार्यों में उसका प्रदर्शन काफ़ी खराब हो सकता है।",
-	"code_prompt.launch_empty": "खाली सेशन शुरू करें",
-	"code_prompt.launching": "सेशन शुरू हो रहा है...",
-	"code_prompt.launch_failed": "सेशन शुरू नहीं हो सका। कृपया फिर से कोशिश करें।",
 });
 
 // ---- id.js ----
@@ -6473,9 +6425,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['id'] ??= {}, {
 	"code_prompt.mode_replace": "Ganti instruksi Claude Code",
 	"code_prompt.mode_append": "Tambahkan ke instruksi Claude Code",
 	"code_prompt.replace_warning": "Mengganti akan menghapus panduan bawaan Claude Code tentang cara mengerjakan kode, yang bisa membuatnya jauh lebih buruk dalam tugas pemrograman.",
-	"code_prompt.launch_empty": "Mulai sesi kosong",
-	"code_prompt.launching": "Memulai sesi...",
-	"code_prompt.launch_failed": "Sesi tidak dapat dimulai. Silakan coba lagi.",
 });
 
 // ---- ig.js ----
@@ -6854,9 +6803,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ig'] ??= {}, {
 	"code_prompt.mode_replace": "Dochie ntụziaka Claude Code",
 	"code_prompt.mode_append": "Tinye na ntụziaka Claude Code",
 	"code_prompt.replace_warning": "Ịdochi na-ewepụ nduzi Claude Code nwere maka otu esi arụ ọrụ na koodu, nke nwere ike ime ka ọ ghara ịdị mma n'ọrụ koodu.",
-	"code_prompt.launch_empty": "Malite nnọkọ efu",
-	"code_prompt.launching": "Na-amalite nnọkọ...",
-	"code_prompt.launch_failed": "Enweghị ike ịmalite nnọkọ. Biko nwaa ọzọ.",
 });
 
 // ---- it.js ----
@@ -7235,9 +7181,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['it'] ??= {}, {
 	"code_prompt.mode_replace": "Sostituisci le istruzioni di Claude Code",
 	"code_prompt.mode_append": "Aggiungi alle istruzioni di Claude Code",
 	"code_prompt.replace_warning": "Sostituendole si perdono le indicazioni integrate di Claude Code su come lavorare sul codice, e questo può peggiorare sensibilmente i risultati nella programmazione.",
-	"code_prompt.launch_empty": "Avvia sessione vuota",
-	"code_prompt.launching": "Avvio della sessione...",
-	"code_prompt.launch_failed": "Impossibile avviare la sessione. Riprova.",
 });
 
 // ---- ja.js ----
@@ -7616,9 +7559,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ja'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code の指示を置き換える",
 	"code_prompt.mode_append": "Claude Code の指示に追加する",
 	"code_prompt.replace_warning": "置き換えると、コード作業に関する Claude Code の組み込みガイダンスがなくなり、コーディングの品質が大きく下がることがあります。",
-	"code_prompt.launch_empty": "空のセッションを開始",
-	"code_prompt.launching": "セッションを開始しています...",
-	"code_prompt.launch_failed": "セッションを開始できませんでした。もう一度お試しください。",
 });
 
 // ---- kn.js ----
@@ -7997,9 +7937,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['kn'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code ನ ಸೂಚನೆಗಳನ್ನು ಬದಲಾಯಿಸಿ",
 	"code_prompt.mode_append": "Claude Code ನ ಸೂಚನೆಗಳಿಗೆ ಸೇರಿಸಿ",
 	"code_prompt.replace_warning": "ಬದಲಾಯಿಸಿದರೆ ಕೋಡ್ ಮೇಲೆ ಹೇಗೆ ಕೆಲಸ ಮಾಡಬೇಕು ಎಂಬ Claude Code ನ ಅಂತರ್ನಿರ್ಮಿತ ಮಾರ್ಗದರ್ಶನ ತೆಗೆದುಹೋಗುತ್ತದೆ, ಇದರಿಂದ ಕೋಡಿಂಗ್ ಕಾರ್ಯಗಳಲ್ಲಿ ಅದರ ಕಾರ್ಯಕ್ಷಮತೆ ಗಮನಾರ್ಹವಾಗಿ ಕುಸಿಯಬಹುದು.",
-	"code_prompt.launch_empty": "ಖಾಲಿ ಸೆಷನ್ ಪ್ರಾರಂಭಿಸಿ",
-	"code_prompt.launching": "ಸೆಷನ್ ಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ...",
-	"code_prompt.launch_failed": "ಸೆಷನ್ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
 });
 
 // ---- ko.js ----
@@ -8378,9 +8315,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ko'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code의 지침 대체",
 	"code_prompt.mode_append": "Claude Code의 지침에 추가",
 	"code_prompt.replace_warning": "대체하면 코드 작업에 관한 Claude Code의 기본 지침이 사라져 코딩 작업 품질이 크게 떨어질 수 있습니다.",
-	"code_prompt.launch_empty": "빈 세션 시작",
-	"code_prompt.launching": "세션을 시작하는 중...",
-	"code_prompt.launch_failed": "세션을 시작하지 못했습니다. 다시 시도해 주세요.",
 });
 
 // ---- ml.js ----
@@ -8759,9 +8693,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ml'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code-ന്റെ നിർദ്ദേശങ്ങൾ മാറ്റിസ്ഥാപിക്കുക",
 	"code_prompt.mode_append": "Claude Code-ന്റെ നിർദ്ദേശങ്ങളിലേക്ക് ചേർക്കുക",
 	"code_prompt.replace_warning": "മാറ്റിസ്ഥാപിക്കുമ്പോൾ കോഡിൽ എങ്ങനെ പ്രവർത്തിക്കണമെന്നതിനെക്കുറിച്ചുള്ള Claude Code-ന്റെ ബിൽറ്റ്-ഇൻ മാർഗ്ഗനിർദ്ദേശങ്ങൾ ഒഴിവാകും, ഇത് കോഡിംഗ് ടാസ്കുകളിൽ അതിന്റെ പ്രകടനം ഗണ്യമായി മോശമാക്കിയേക്കാം.",
-	"code_prompt.launch_empty": "ശൂന്യ സെഷൻ ആരംഭിക്കുക",
-	"code_prompt.launching": "സെഷൻ ആരംഭിക്കുന്നു...",
-	"code_prompt.launch_failed": "സെഷൻ ആരംഭിക്കാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
 });
 
 // ---- mr.js ----
@@ -9140,9 +9071,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['mr'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code च्या सूचना बदला",
 	"code_prompt.mode_append": "Claude Code च्या सूचनांमध्ये जोडा",
 	"code_prompt.replace_warning": "बदलल्याने कोडवर कसे काम करायचे याबद्दलचे Claude Code चे अंगभूत मार्गदर्शन निघून जाते, ज्यामुळे ते कोडिंगच्या कामांत लक्षणीयरीत्या कमी चांगले ठरू शकते.",
-	"code_prompt.launch_empty": "रिक्त सत्र सुरू करा",
-	"code_prompt.launching": "सत्र सुरू करत आहे...",
-	"code_prompt.launch_failed": "सत्र सुरू करता आले नाही. कृपया पुन्हा प्रयत्न करा.",
 });
 
 // ---- nb.js ----
@@ -9521,9 +9449,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['nb'] ??= {}, {
 	"code_prompt.mode_replace": "Erstatt instruksjonene til Claude Code",
 	"code_prompt.mode_append": "Legg til instruksjonene til Claude Code",
 	"code_prompt.replace_warning": "Ved erstatning fjernes Claude Codes innebygde veiledning for kodearbeid, noe som kan gjøre den merkbart dårligere på kodeoppgaver.",
-	"code_prompt.launch_empty": "Start tom økt",
-	"code_prompt.launching": "Starter økt...",
-	"code_prompt.launch_failed": "Kunne ikke starte økten. Prøv igjen.",
 });
 
 // ---- nl.js ----
@@ -9902,9 +9827,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['nl'] ??= {}, {
 	"code_prompt.mode_replace": "Instructies van Claude Code vervangen",
 	"code_prompt.mode_append": "Toevoegen aan instructies van Claude Code",
 	"code_prompt.replace_warning": "Bij vervangen vervalt de ingebouwde begeleiding van Claude Code voor het werken aan code, waardoor het merkbaar slechter kan presteren bij programmeertaken.",
-	"code_prompt.launch_empty": "Lege sessie starten",
-	"code_prompt.launching": "Sessie starten...",
-	"code_prompt.launch_failed": "Kan de sessie niet starten. Probeer het opnieuw.",
 });
 
 // ---- ny.js ----
@@ -10283,9 +10205,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ny'] ??= {}, {
 	"code_prompt.mode_replace": "M'malo mwa malangizo a Claude Code",
 	"code_prompt.mode_append": "Onjezerani ku malangizo a Claude Code",
 	"code_prompt.replace_warning": "Kuwasintha kumachotsa malangizo omangidwa mkati a Claude Code okhudza momwe angagwirire ntchito pa khodi, zomwe zingapangitse kuti ichite moipa kwambiri pa ntchito za khodi.",
-	"code_prompt.launch_empty": "Yambitsani gawo lopanda kanthu",
-	"code_prompt.launching": "Ikuyambitsa gawo...",
-	"code_prompt.launch_failed": "Sitinathe kuyambitsa gawo. Chonde yesaninso.",
 });
 
 // ---- om.js ----
@@ -10664,9 +10583,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['om'] ??= {}, {
 	"code_prompt.mode_replace": "Qajeelfamoota Claude Code bakka buusi",
 	"code_prompt.mode_append": "Qajeelfamoota Claude Code'tti dabali",
 	"code_prompt.replace_warning": "Bakka buusuun qajeelfama Claude Code keessaa qabu kan koodii irratti akkamitti akka hojjetu ibsu ni haqa; kunis hojii koodii irratti baay'ee akka hammaatu godhuu danda'a.",
-	"code_prompt.launch_empty": "Yeroo duwwaa jalqabi",
-	"code_prompt.launching": "Yeroo jalqabaa jira...",
-	"code_prompt.launch_failed": "Yeroo jalqabuun hin danda'amne. Mee irra deebi'ii yaali.",
 });
 
 // ---- pl.js ----
@@ -11045,9 +10961,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['pl'] ??= {}, {
 	"code_prompt.mode_replace": "Zastąp instrukcje Claude Code",
 	"code_prompt.mode_append": "Dodaj do instrukcji Claude Code",
 	"code_prompt.replace_warning": "Zastąpienie usuwa wbudowane wskazówki Claude Code dotyczące pracy z kodem, co może wyraźnie pogorszyć jego wyniki w zadaniach programistycznych.",
-	"code_prompt.launch_empty": "Uruchom pustą sesję",
-	"code_prompt.launching": "Uruchamianie sesji...",
-	"code_prompt.launch_failed": "Nie udało się uruchomić sesji. Spróbuj ponownie.",
 });
 
 // ---- pt-BR.js ----
@@ -11426,9 +11339,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['pt-BR'] ??= {}, {
 	"code_prompt.mode_replace": "Substituir as instruções do Claude Code",
 	"code_prompt.mode_append": "Adicionar às instruções do Claude Code",
 	"code_prompt.replace_warning": "Substituir remove as orientações embutidas do Claude Code sobre como trabalhar com código, o que pode piorar bastante o desempenho em tarefas de programação.",
-	"code_prompt.launch_empty": "Iniciar sessão vazia",
-	"code_prompt.launching": "Iniciando a sessão...",
-	"code_prompt.launch_failed": "Não foi possível iniciar a sessão. Tente novamente.",
 });
 
 // ---- pt-PT.js ----
@@ -11807,9 +11717,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['pt-PT'] ??= {}, {
 	"code_prompt.mode_replace": "Substituir as instruções do Claude Code",
 	"code_prompt.mode_append": "Acrescentar às instruções do Claude Code",
 	"code_prompt.replace_warning": "Substituir remove as orientações integradas do Claude Code sobre como trabalhar com código, o que pode piorar visivelmente o seu desempenho em tarefas de programação.",
-	"code_prompt.launch_empty": "Iniciar sessão vazia",
-	"code_prompt.launching": "A iniciar a sessão...",
-	"code_prompt.launch_failed": "Não foi possível iniciar a sessão. Tente novamente.",
 });
 
 // ---- rn.js ----
@@ -12188,9 +12095,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['rn'] ??= {}, {
 	"code_prompt.mode_replace": "Subirira amabwirizwa ya Claude Code",
 	"code_prompt.mode_append": "Ongera ku mabwirizwa ya Claude Code",
 	"code_prompt.replace_warning": "Gusubirira bikuraho ubuyobozi Claude Code isanganywe bwo gukora kuri kode, ivyo bishobora gutuma ikora nabi cane ibikorwa vya kode.",
-	"code_prompt.launch_empty": "Tangura inama itarimwo ikintu",
-	"code_prompt.launching": "Gutangura inama...",
-	"code_prompt.launch_failed": "Ntivyashobotse gutangura inama. Subira ugerageze.",
 });
 
 // ---- ru.js ----
@@ -12569,9 +12473,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ru'] ??= {}, {
 	"code_prompt.mode_replace": "Заменить инструкции Claude Code",
 	"code_prompt.mode_append": "Дополнить инструкции Claude Code",
 	"code_prompt.replace_warning": "При замене теряются встроенные указания Claude Code о работе с кодом, из-за чего он может заметно хуже справляться с задачами программирования.",
-	"code_prompt.launch_empty": "Запустить пустой сеанс",
-	"code_prompt.launching": "Запуск сеанса...",
-	"code_prompt.launch_failed": "Не удалось запустить сеанс. Попробуйте ещё раз.",
 });
 
 // ---- rw.js ----
@@ -12950,9 +12851,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['rw'] ??= {}, {
 	"code_prompt.mode_replace": "Simbura amabwiriza ya Claude Code",
 	"code_prompt.mode_append": "Ongera ku mabwiriza ya Claude Code",
 	"code_prompt.replace_warning": "Gusimbura bikuraho ubuyobozi Claude Code isanganywe bw'uko ikora kuri code, ibyo bishobora gutuma irushaho kuba mbi mu mirimo ya code.",
-	"code_prompt.launch_empty": "Tangiza isomo ririmo ubusa",
-	"code_prompt.launching": "Gutangiza isomo...",
-	"code_prompt.launch_failed": "Ntibyashobotse gutangiza isomo. Ongera ugerageze.",
 });
 
 // ---- so.js ----
@@ -13331,9 +13229,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['so'] ??= {}, {
 	"code_prompt.mode_replace": "Beddel tilmaamaha Claude Code",
 	"code_prompt.mode_append": "Ku dar tilmaamaha Claude Code",
 	"code_prompt.replace_warning": "Beddelku wuxuu meesha ka saaraa hagidda ku dhex jirta Claude Code ee ku saabsan sida koodka loogu shaqeeyo, taasoo si muuqata uga dhigi karta mid ka liita hawlaha koodka.",
-	"code_prompt.launch_empty": "Bilow fadhi madhan",
-	"code_prompt.launching": "Fadhiga waa la bilaabayaa...",
-	"code_prompt.launch_failed": "Fadhiga lama bilaabi karin. Fadlan isku day mar kale.",
 });
 
 // ---- sv.js ----
@@ -13712,9 +13607,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['sv'] ??= {}, {
 	"code_prompt.mode_replace": "Ersätt Claude Codes instruktioner",
 	"code_prompt.mode_append": "Lägg till i Claude Codes instruktioner",
 	"code_prompt.replace_warning": "Om du ersätter dem försvinner Claude Codes inbyggda vägledning för kodarbete, vilket kan göra den märkbart sämre på kodningsuppgifter.",
-	"code_prompt.launch_empty": "Starta tom session",
-	"code_prompt.launching": "Startar session...",
-	"code_prompt.launch_failed": "Det gick inte att starta sessionen. Försök igen.",
 });
 
 // ---- sw.js ----
@@ -14093,9 +13985,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['sw'] ??= {}, {
 	"code_prompt.mode_replace": "Badilisha maelekezo ya Claude Code",
 	"code_prompt.mode_append": "Ongeza kwenye maelekezo ya Claude Code",
 	"code_prompt.replace_warning": "Kubadilisha kunaondoa mwongozo uliojengewa ndani wa Claude Code kuhusu jinsi ya kufanya kazi na msimbo, jambo linaloweza kuifanya iwe dhaifu zaidi kwa kiasi kikubwa katika kazi za uandishi wa msimbo.",
-	"code_prompt.launch_empty": "Anzisha kipindi kitupu",
-	"code_prompt.launching": "Inaanzisha kipindi...",
-	"code_prompt.launch_failed": "Imeshindwa kuanzisha kipindi. Tafadhali jaribu tena.",
 });
 
 // ---- ta.js ----
@@ -14474,9 +14363,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ta'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code இன் வழிமுறைகளை மாற்றியமை",
 	"code_prompt.mode_append": "Claude Code இன் வழிமுறைகளுடன் சேர்",
 	"code_prompt.replace_warning": "மாற்றியமைத்தால், குறியீட்டில் எப்படி வேலை செய்வது என்ற Claude Code இன் உள்ளமைந்த வழிகாட்டுதல் நீக்கப்படும், இதனால் குறியீட்டுப் பணிகளில் அதன் செயல்திறன் கணிசமாகக் குறையலாம்.",
-	"code_prompt.launch_empty": "வெற்று அமர்வைத் தொடங்கு",
-	"code_prompt.launching": "அமர்வைத் தொடங்குகிறது...",
-	"code_prompt.launch_failed": "அமர்வைத் தொடங்க முடியவில்லை. மீண்டும் முயலவும்.",
 });
 
 // ---- te.js ----
@@ -14855,9 +14741,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['te'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code సూచనలను భర్తీ చేయి",
 	"code_prompt.mode_append": "Claude Code సూచనలకు జోడించు",
 	"code_prompt.replace_warning": "భర్తీ చేస్తే, కోడ్‌పై ఎలా పని చేయాలో Claude Codeకు ఉన్న అంతర్నిర్మిత మార్గదర్శకత్వం తొలగిపోతుంది, దీనివల్ల కోడింగ్ పనుల్లో దాని పనితీరు గణనీయంగా తగ్గవచ్చు.",
-	"code_prompt.launch_empty": "ఖాళీ సెషన్‌ను ప్రారంభించు",
-	"code_prompt.launching": "సెషన్‌ను ప్రారంభిస్తోంది...",
-	"code_prompt.launch_failed": "సెషన్‌ను ప్రారంభించలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
 });
 
 // ---- th.js ----
@@ -15236,9 +15119,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['th'] ??= {}, {
 	"code_prompt.mode_replace": "แทนที่คำสั่งของ Claude Code",
 	"code_prompt.mode_append": "เพิ่มต่อจากคำสั่งของ Claude Code",
 	"code_prompt.replace_warning": "การแทนที่จะตัดคำแนะนำในตัวของ Claude Code เกี่ยวกับวิธีทำงานกับโค้ด ซึ่งอาจทำให้งานเขียนโค้ดแย่ลงอย่างเห็นได้ชัด",
-	"code_prompt.launch_empty": "เริ่มเซสชันว่าง",
-	"code_prompt.launching": "กำลังเริ่มเซสชัน...",
-	"code_prompt.launch_failed": "เริ่มเซสชันไม่สำเร็จ โปรดลองอีกครั้ง",
 });
 
 // ---- tr.js ----
@@ -15617,9 +15497,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['tr'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code'un talimatlarının yerine geçsin",
 	"code_prompt.mode_append": "Claude Code'un talimatlarına eklensin",
 	"code_prompt.replace_warning": "Yerine koymak, Claude Code'un kod üzerinde nasıl çalışacağına dair yerleşik yönergelerini kaldırır; bu da kodlama görevlerinde belirgin şekilde kötüleşmesine yol açabilir.",
-	"code_prompt.launch_empty": "Boş oturum başlat",
-	"code_prompt.launching": "Oturum başlatılıyor...",
-	"code_prompt.launch_failed": "Oturum başlatılamadı. Lütfen tekrar deneyin.",
 });
 
 // ---- uk.js ----
@@ -15998,9 +15875,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['uk'] ??= {}, {
 	"code_prompt.mode_replace": "Замінити інструкції Claude Code",
 	"code_prompt.mode_append": "Додати до інструкцій Claude Code",
 	"code_prompt.replace_warning": "Заміна прибирає вбудовані настанови Claude Code щодо роботи з кодом, через що він може помітно гірше справлятися із завданнями програмування.",
-	"code_prompt.launch_empty": "Запустити порожній сеанс",
-	"code_prompt.launching": "Запуск сеансу...",
-	"code_prompt.launch_failed": "Не вдалося запустити сеанс. Спробуйте ще раз.",
 });
 
 // ---- ur.js ----
@@ -16379,9 +16253,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ur'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code کی ہدایات بدلیں",
 	"code_prompt.mode_append": "Claude Code کی ہدایات میں شامل کریں",
 	"code_prompt.replace_warning": "بدلنے سے Claude Code کی کوڈ پر کام کرنے کی بلٹ اِن رہنمائی ہٹ جاتی ہے، جس سے کوڈنگ کے کاموں میں اس کی کارکردگی نمایاں طور پر کم ہو سکتی ہے۔",
-	"code_prompt.launch_empty": "خالی سیشن شروع کریں",
-	"code_prompt.launching": "سیشن شروع ہو رہا ہے...",
-	"code_prompt.launch_failed": "سیشن شروع نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
 });
 
 // ---- vi.js ----
@@ -16760,9 +16631,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['vi'] ??= {}, {
 	"code_prompt.mode_replace": "Thay thế hướng dẫn của Claude Code",
 	"code_prompt.mode_append": "Thêm vào hướng dẫn của Claude Code",
 	"code_prompt.replace_warning": "Việc thay thế sẽ bỏ các hướng dẫn tích hợp của Claude Code về cách làm việc với mã, có thể khiến nó làm các tác vụ lập trình kém hơn rõ rệt.",
-	"code_prompt.launch_empty": "Mở phiên trống",
-	"code_prompt.launching": "Đang bắt đầu phiên...",
-	"code_prompt.launch_failed": "Không thể bắt đầu phiên. Vui lòng thử lại.",
 });
 
 // ---- wo.js ----
@@ -17141,9 +17009,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['wo'] ??= {}, {
 	"code_prompt.mode_replace": "Wuutu ndigali Claude Code",
 	"code_prompt.mode_append": "Yokk ko ci ndigali Claude Code",
 	"code_prompt.replace_warning": "Wuutu bi dafay dindi ndigal yi Claude Code am ci boppam ngir liggéey ci code, te loolu mën na wàññi bu bari mënam ci liggéeyu code.",
-	"code_prompt.launch_empty": "Tàmbali sesiyoŋ bu amul dara",
-	"code_prompt.launching": "Mi ngi tàmbali sesiyoŋ bi...",
-	"code_prompt.launch_failed": "Mënul tàmbali sesiyoŋ bi. Jéemaatal.",
 });
 
 // ---- yo.js ----
@@ -17522,9 +17387,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['yo'] ??= {}, {
 	"code_prompt.mode_replace": "Rọ́pò ìtọ́ni Claude Code",
 	"code_prompt.mode_append": "Fi kún ìtọ́ni Claude Code",
 	"code_prompt.replace_warning": "Rírọ́pò máa ń yọ ìtọ́sọ́nà tí Claude Code ní nípa bí a ṣe ń ṣiṣẹ́ lórí kóòdù, èyí tó lè mú kí ó burú síi ní iṣẹ́ kóòdù.",
-	"code_prompt.launch_empty": "Bẹ̀rẹ̀ ìpàdé òfo",
-	"code_prompt.launching": "Ó ń bẹ̀rẹ̀ ìpàdé...",
-	"code_prompt.launch_failed": "Kò ṣeé ṣe láti bẹ̀rẹ̀ ìpàdé. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.",
 });
 
 // ---- zh-Hans.js ----
@@ -17903,9 +17765,6 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['zh-Hans'] ??= {}, {
 	"code_prompt.mode_replace": "替换 Claude Code 的指令",
 	"code_prompt.mode_append": "追加到 Claude Code 的指令",
 	"code_prompt.replace_warning": "替换会移除 Claude Code 内置的代码工作指导，可能使其在编程任务上的表现明显变差。",
-	"code_prompt.launch_empty": "启动空会话",
-	"code_prompt.launching": "正在启动会话...",
-	"code_prompt.launch_failed": "无法启动会话，请重试。",
 });
 
 // ---- zh-Hant.js ----
@@ -18284,7 +18143,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['zh-Hant'] ??= {}, {
 	"code_prompt.mode_replace": "取代 Claude Code 的指示",
 	"code_prompt.mode_append": "附加至 Claude Code 的指示",
 	"code_prompt.replace_warning": "取代會移除 Claude Code 內建的程式開發指引，可能使其在程式設計任務上的表現明顯變差。",
-	"code_prompt.launch_empty": "啟動空白工作階段",
-	"code_prompt.launching": "正在啟動工作階段...",
-	"code_prompt.launch_failed": "無法啟動工作階段，請再試一次。",
 });

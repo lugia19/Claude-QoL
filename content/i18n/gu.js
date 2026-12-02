@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['gu'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code ની સૂચનાઓ બદલો",
 	"code_prompt.mode_append": "Claude Code ની સૂચનાઓમાં ઉમેરો",
 	"code_prompt.replace_warning": "બદલવાથી કોડ પર કેવી રીતે કામ કરવું તે અંગેનું Claude Code નું બિલ્ટ-ઇન માર્ગદર્શન દૂર થઈ જાય છે, જેનાથી કોડિંગ કાર્યોમાં તે નોંધપાત્ર રીતે નબળું પડી શકે છે.",
-	"code_prompt.launch_empty": "ખાલી સત્ર શરૂ કરો",
-	"code_prompt.launching": "સત્ર શરૂ થઈ રહ્યું છે...",
-	"code_prompt.launch_failed": "સત્ર શરૂ થઈ શક્યું નથી. કૃપા કરીને ફરી પ્રયાસ કરો.",
 });

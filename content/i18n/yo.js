@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['yo'] ??= {}, {
 	"code_prompt.mode_replace": "Rọ́pò ìtọ́ni Claude Code",
 	"code_prompt.mode_append": "Fi kún ìtọ́ni Claude Code",
 	"code_prompt.replace_warning": "Rírọ́pò máa ń yọ ìtọ́sọ́nà tí Claude Code ní nípa bí a ṣe ń ṣiṣẹ́ lórí kóòdù, èyí tó lè mú kí ó burú síi ní iṣẹ́ kóòdù.",
-	"code_prompt.launch_empty": "Bẹ̀rẹ̀ ìpàdé òfo",
-	"code_prompt.launching": "Ó ń bẹ̀rẹ̀ ìpàdé...",
-	"code_prompt.launch_failed": "Kò ṣeé ṣe láti bẹ̀rẹ̀ ìpàdé. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.",
 });

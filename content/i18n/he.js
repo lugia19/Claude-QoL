@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['he'] ??= {}, {
 	"code_prompt.mode_replace": "החלפת ההוראות של Claude Code",
 	"code_prompt.mode_append": "הוספה להוראות של Claude Code",
 	"code_prompt.replace_warning": "החלפה מסירה את ההנחיות המובנות של Claude Code לעבודה על קוד, מה שעלול לפגוע משמעותית בביצועים שלו במשימות תכנות.",
-	"code_prompt.launch_empty": "הפעלת סשן ריק",
-	"code_prompt.launching": "מתחיל סשן...",
-	"code_prompt.launch_failed": "לא ניתן היה להתחיל את הסשן. נסה שוב.",
 });

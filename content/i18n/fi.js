@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['fi'] ??= {}, {
 	"code_prompt.mode_replace": "Korvaa Claude Coden ohjeet",
 	"code_prompt.mode_append": "Lisää Claude Coden ohjeisiin",
 	"code_prompt.replace_warning": "Korvaaminen poistaa Claude Coden sisäänrakennetut ohjeet koodin parissa työskentelyyn, mikä voi heikentää sen suoriutumista koodaustehtävistä huomattavasti.",
-	"code_prompt.launch_empty": "Käynnistä tyhjä istunto",
-	"code_prompt.launching": "Käynnistetään istuntoa...",
-	"code_prompt.launch_failed": "Istunnon käynnistys epäonnistui. Yritä uudelleen.",
 });

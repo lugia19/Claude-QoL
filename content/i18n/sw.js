@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['sw'] ??= {}, {
 	"code_prompt.mode_replace": "Badilisha maelekezo ya Claude Code",
 	"code_prompt.mode_append": "Ongeza kwenye maelekezo ya Claude Code",
 	"code_prompt.replace_warning": "Kubadilisha kunaondoa mwongozo uliojengewa ndani wa Claude Code kuhusu jinsi ya kufanya kazi na msimbo, jambo linaloweza kuifanya iwe dhaifu zaidi kwa kiasi kikubwa katika kazi za uandishi wa msimbo.",
-	"code_prompt.launch_empty": "Anzisha kipindi kitupu",
-	"code_prompt.launching": "Inaanzisha kipindi...",
-	"code_prompt.launch_failed": "Imeshindwa kuanzisha kipindi. Tafadhali jaribu tena.",
 });

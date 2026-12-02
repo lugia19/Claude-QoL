@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['nb'] ??= {}, {
 	"code_prompt.mode_replace": "Erstatt instruksjonene til Claude Code",
 	"code_prompt.mode_append": "Legg til instruksjonene til Claude Code",
 	"code_prompt.replace_warning": "Ved erstatning fjernes Claude Codes innebygde veiledning for kodearbeid, noe som kan gjøre den merkbart dårligere på kodeoppgaver.",
-	"code_prompt.launch_empty": "Start tom økt",
-	"code_prompt.launching": "Starter økt...",
-	"code_prompt.launch_failed": "Kunne ikke starte økten. Prøv igjen.",
 });

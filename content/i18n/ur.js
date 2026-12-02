@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ur'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code کی ہدایات بدلیں",
 	"code_prompt.mode_append": "Claude Code کی ہدایات میں شامل کریں",
 	"code_prompt.replace_warning": "بدلنے سے Claude Code کی کوڈ پر کام کرنے کی بلٹ اِن رہنمائی ہٹ جاتی ہے، جس سے کوڈنگ کے کاموں میں اس کی کارکردگی نمایاں طور پر کم ہو سکتی ہے۔",
-	"code_prompt.launch_empty": "خالی سیشن شروع کریں",
-	"code_prompt.launching": "سیشن شروع ہو رہا ہے...",
-	"code_prompt.launch_failed": "سیشن شروع نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
 });

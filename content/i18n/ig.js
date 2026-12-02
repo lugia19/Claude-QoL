@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ig'] ??= {}, {
 	"code_prompt.mode_replace": "Dochie ntụziaka Claude Code",
 	"code_prompt.mode_append": "Tinye na ntụziaka Claude Code",
 	"code_prompt.replace_warning": "Ịdochi na-ewepụ nduzi Claude Code nwere maka otu esi arụ ọrụ na koodu, nke nwere ike ime ka ọ ghara ịdị mma n'ọrụ koodu.",
-	"code_prompt.launch_empty": "Malite nnọkọ efu",
-	"code_prompt.launching": "Na-amalite nnọkọ...",
-	"code_prompt.launch_failed": "Enweghị ike ịmalite nnọkọ. Biko nwaa ọzọ.",
 });

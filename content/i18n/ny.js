@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ny'] ??= {}, {
 	"code_prompt.mode_replace": "M'malo mwa malangizo a Claude Code",
 	"code_prompt.mode_append": "Onjezerani ku malangizo a Claude Code",
 	"code_prompt.replace_warning": "Kuwasintha kumachotsa malangizo omangidwa mkati a Claude Code okhudza momwe angagwirire ntchito pa khodi, zomwe zingapangitse kuti ichite moipa kwambiri pa ntchito za khodi.",
-	"code_prompt.launch_empty": "Yambitsani gawo lopanda kanthu",
-	"code_prompt.launching": "Ikuyambitsa gawo...",
-	"code_prompt.launch_failed": "Sitinathe kuyambitsa gawo. Chonde yesaninso.",
 });

@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['tr'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code'un talimatlarının yerine geçsin",
 	"code_prompt.mode_append": "Claude Code'un talimatlarına eklensin",
 	"code_prompt.replace_warning": "Yerine koymak, Claude Code'un kod üzerinde nasıl çalışacağına dair yerleşik yönergelerini kaldırır; bu da kodlama görevlerinde belirgin şekilde kötüleşmesine yol açabilir.",
-	"code_prompt.launch_empty": "Boş oturum başlat",
-	"code_prompt.launching": "Oturum başlatılıyor...",
-	"code_prompt.launch_failed": "Oturum başlatılamadı. Lütfen tekrar deneyin.",
 });

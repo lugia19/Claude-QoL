@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['nl'] ??= {}, {
 	"code_prompt.mode_replace": "Instructies van Claude Code vervangen",
 	"code_prompt.mode_append": "Toevoegen aan instructies van Claude Code",
 	"code_prompt.replace_warning": "Bij vervangen vervalt de ingebouwde begeleiding van Claude Code voor het werken aan code, waardoor het merkbaar slechter kan presteren bij programmeertaken.",
-	"code_prompt.launch_empty": "Lege sessie starten",
-	"code_prompt.launching": "Sessie starten...",
-	"code_prompt.launch_failed": "Kan de sessie niet starten. Probeer het opnieuw.",
 });

@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['om'] ??= {}, {
 	"code_prompt.mode_replace": "Qajeelfamoota Claude Code bakka buusi",
 	"code_prompt.mode_append": "Qajeelfamoota Claude Code'tti dabali",
 	"code_prompt.replace_warning": "Bakka buusuun qajeelfama Claude Code keessaa qabu kan koodii irratti akkamitti akka hojjetu ibsu ni haqa; kunis hojii koodii irratti baay'ee akka hammaatu godhuu danda'a.",
-	"code_prompt.launch_empty": "Yeroo duwwaa jalqabi",
-	"code_prompt.launching": "Yeroo jalqabaa jira...",
-	"code_prompt.launch_failed": "Yeroo jalqabuun hin danda'amne. Mee irra deebi'ii yaali.",
 });

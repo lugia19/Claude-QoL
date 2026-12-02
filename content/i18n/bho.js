@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['bho'] ??= {}, {
 	"code_prompt.mode_replace": "Claude Code के निर्देश बदल दीं",
 	"code_prompt.mode_append": "Claude Code के निर्देश में जोड़ीं",
 	"code_prompt.replace_warning": "बदलला से Claude Code के कोड पर काम करे वाला भीतरी मार्गदर्शन हट जाला, जेसे कोडिंग के काम में ऊ साफ-साफ कमजोर हो सकेला।",
-	"code_prompt.launch_empty": "खाली सेशन शुरू करीं",
-	"code_prompt.launching": "सेशन शुरू हो रहल बा...",
-	"code_prompt.launch_failed": "सेशन शुरू ना हो पावल। फेर कोसिस करीं।",
 });

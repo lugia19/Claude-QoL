@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ru'] ??= {}, {
 	"code_prompt.mode_replace": "Заменить инструкции Claude Code",
 	"code_prompt.mode_append": "Дополнить инструкции Claude Code",
 	"code_prompt.replace_warning": "При замене теряются встроенные указания Claude Code о работе с кодом, из-за чего он может заметно хуже справляться с задачами программирования.",
-	"code_prompt.launch_empty": "Запустить пустой сеанс",
-	"code_prompt.launching": "Запуск сеанса...",
-	"code_prompt.launch_failed": "Не удалось запустить сеанс. Попробуйте ещё раз.",
 });

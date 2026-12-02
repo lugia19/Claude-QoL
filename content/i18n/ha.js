@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ha'] ??= {}, {
 	"code_prompt.mode_replace": "Maye gurbin umarnin Claude Code",
 	"code_prompt.mode_append": "Ƙara ga umarnin Claude Code",
 	"code_prompt.replace_warning": "Maye gurbi yana cire jagorar Claude Code ta ciki kan yadda ake aiki da lamba, wanda zai iya rage ƙwarewarsa a ayyukan lamba sosai.",
-	"code_prompt.launch_empty": "Fara zama maras komai",
-	"code_prompt.launching": "Ana fara zama...",
-	"code_prompt.launch_failed": "An kasa fara zaman. Da fatan a sake gwadawa.",
 });

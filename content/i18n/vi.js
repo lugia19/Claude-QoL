@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['vi'] ??= {}, {
 	"code_prompt.mode_replace": "Thay thế hướng dẫn của Claude Code",
 	"code_prompt.mode_append": "Thêm vào hướng dẫn của Claude Code",
 	"code_prompt.replace_warning": "Việc thay thế sẽ bỏ các hướng dẫn tích hợp của Claude Code về cách làm việc với mã, có thể khiến nó làm các tác vụ lập trình kém hơn rõ rệt.",
-	"code_prompt.launch_empty": "Mở phiên trống",
-	"code_prompt.launching": "Đang bắt đầu phiên...",
-	"code_prompt.launch_failed": "Không thể bắt đầu phiên. Vui lòng thử lại.",
 });

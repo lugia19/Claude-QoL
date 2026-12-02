@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['zh-Hans'] ??= {}, {
 	"code_prompt.mode_replace": "替换 Claude Code 的指令",
 	"code_prompt.mode_append": "追加到 Claude Code 的指令",
 	"code_prompt.replace_warning": "替换会移除 Claude Code 内置的代码工作指导，可能使其在编程任务上的表现明显变差。",
-	"code_prompt.launch_empty": "启动空会话",
-	"code_prompt.launching": "正在启动会话...",
-	"code_prompt.launch_failed": "无法启动会话，请重试。",
 });

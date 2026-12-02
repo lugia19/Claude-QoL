@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['zh-Hant'] ??= {}, {
 	"code_prompt.mode_replace": "取代 Claude Code 的指示",
 	"code_prompt.mode_append": "附加至 Claude Code 的指示",
 	"code_prompt.replace_warning": "取代會移除 Claude Code 內建的程式開發指引，可能使其在程式設計任務上的表現明顯變差。",
-	"code_prompt.launch_empty": "啟動空白工作階段",
-	"code_prompt.launching": "正在啟動工作階段...",
-	"code_prompt.launch_failed": "無法啟動工作階段，請再試一次。",
 });

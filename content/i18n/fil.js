@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['fil'] ??= {}, {
 	"code_prompt.mode_replace": "Palitan ang mga tagubilin ng Claude Code",
 	"code_prompt.mode_append": "Idagdag sa mga tagubilin ng Claude Code",
 	"code_prompt.replace_warning": "Kapag pinalitan, mawawala ang built-in na gabay ng Claude Code sa paggawa ng code, kaya maaari itong humina nang kapansin-pansin sa mga coding na gawain.",
-	"code_prompt.launch_empty": "Magsimula ng walang lamang session",
-	"code_prompt.launching": "Sinisimulan ang session...",
-	"code_prompt.launch_failed": "Hindi masimulan ang session. Pakisubukang muli.",
 });

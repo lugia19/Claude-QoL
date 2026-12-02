@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ar'] ??= {}, {
 	"code_prompt.mode_replace": "استبدال تعليمات Claude Code",
 	"code_prompt.mode_append": "إضافة إلى تعليمات Claude Code",
 	"code_prompt.replace_warning": "يؤدي الاستبدال إلى حذف إرشادات Claude Code المدمجة حول كيفية العمل على الشيفرة، مما قد يجعل أداءه في مهام البرمجة أسوأ بشكل ملحوظ.",
-	"code_prompt.launch_empty": "بدء جلسة فارغة",
-	"code_prompt.launching": "جارٍ بدء الجلسة...",
-	"code_prompt.launch_failed": "تعذّر بدء الجلسة. يُرجى المحاولة مرة أخرى.",
 });

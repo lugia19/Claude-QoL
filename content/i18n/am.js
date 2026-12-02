@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['am'] ??= {}, {
 	"code_prompt.mode_replace": "የClaude Code መመሪያዎችን ተካ",
 	"code_prompt.mode_append": "ወደ Claude Code መመሪያዎች አክል",
 	"code_prompt.replace_warning": "መተካት Claude Code በኮድ ላይ እንዴት እንደሚሰራ የሚገልጸውን አብሮገነብ መመሪያ ያስወግዳል፣ ይህም በኮዲንግ ተግባራት ላይ በግልጽ የከፋ ሊያደርገው ይችላል።",
-	"code_prompt.launch_empty": "ባዶ ክፍለ ጊዜ ጀምር",
-	"code_prompt.launching": "ክፍለ ጊዜውን በመጀመር ላይ...",
-	"code_prompt.launch_failed": "ክፍለ ጊዜውን መጀመር አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
 });

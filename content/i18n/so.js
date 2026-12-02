@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['so'] ??= {}, {
 	"code_prompt.mode_replace": "Beddel tilmaamaha Claude Code",
 	"code_prompt.mode_append": "Ku dar tilmaamaha Claude Code",
 	"code_prompt.replace_warning": "Beddelku wuxuu meesha ka saaraa hagidda ku dhex jirta Claude Code ee ku saabsan sida koodka loogu shaqeeyo, taasoo si muuqata uga dhigi karta mid ka liita hawlaha koodka.",
-	"code_prompt.launch_empty": "Bilow fadhi madhan",
-	"code_prompt.launching": "Fadhiga waa la bilaabayaa...",
-	"code_prompt.launch_failed": "Fadhiga lama bilaabi karin. Fadlan isku day mar kale.",
 });

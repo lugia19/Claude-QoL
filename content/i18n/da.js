@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['da'] ??= {}, {
 	"code_prompt.mode_replace": "Erstat Claude Codes instruktioner",
 	"code_prompt.mode_append": "Føj til Claude Codes instruktioner",
 	"code_prompt.replace_warning": "Hvis du erstatter, fjernes Claude Codes indbyggede vejledning i at arbejde med kode, hvilket kan gøre den mærkbart dårligere til kodeopgaver.",
-	"code_prompt.launch_empty": "Start tom session",
-	"code_prompt.launching": "Starter session...",
-	"code_prompt.launch_failed": "Kunne ikke starte sessionen. Prøv igen.",
 });

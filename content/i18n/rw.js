@@ -373,7 +373,4 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['rw'] ??= {}, {
 	"code_prompt.mode_replace": "Simbura amabwiriza ya Claude Code",
 	"code_prompt.mode_append": "Ongera ku mabwiriza ya Claude Code",
 	"code_prompt.replace_warning": "Gusimbura bikuraho ubuyobozi Claude Code isanganywe bw'uko ikora kuri code, ibyo bishobora gutuma irushaho kuba mbi mu mirimo ya code.",
-	"code_prompt.launch_empty": "Tangiza isomo ririmo ubusa",
-	"code_prompt.launching": "Gutangiza isomo...",
-	"code_prompt.launch_failed": "Ntibyashobotse gutangiza isomo. Ongera ugerageze.",
 });
