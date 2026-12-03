@@ -3,20 +3,11 @@
 
 const messageUiLog = createLogger('MessageUI');
 
+// A message's action toolbar, which holds the buttons directly: the one in its turn row. Matched by
+// data-cds, not aria-label (claude.ai localizes the label); placeholder [data-cds="MessageActions"]
+// rows without role="toolbar" exist too.
 function findMessageControls(messageElement) {
-	// Find the message container (the .group element's parent)
-	const messageContainer = messageElement.closest('.group')?.parentElement?.parentElement;
-	if (!messageContainer) return null;
-
-	// New UI: the role="toolbar" element is itself the justify-between flex row
-	// that directly contains the action buttons. Matched by data-cds, not aria-label: claude.ai
-	// localizes the label. Placeholder [data-cds="MessageActions"] rows without role="toolbar" exist too.
-	const toolbar = messageContainer.querySelector('[role="toolbar"][data-cds="MessageActions"]');
-	if (toolbar) return toolbar;
-
-	// Legacy UI: role="group" wrapper with a .justify-between child.
-	const actionsGroup = messageContainer.querySelector('[role="group"][aria-label="Message actions"]');
-	return actionsGroup?.querySelector('.justify-between') ?? null;
+	return turnRowOf(messageElement)?.querySelector('[role="toolbar"][data-cds="MessageActions"]') ?? null;
 }
 
 // Retrieve all message elements from the UI

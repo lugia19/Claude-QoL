@@ -102,7 +102,13 @@
 
 			// Sit next to the whole split dropdown when the copy button lives inside one.
 			const anchor = copyBtn.closest('[data-cds="SplitDropdownButton"]') || copyBtn;
-			if (anchor.parentElement?.querySelector('.' + RICH_COPY_CLASS)) continue;
+			const existing = anchor.parentElement?.querySelector('.' + RICH_COPY_CLASS);
+			if (existing) {
+				// Follow the native button: it's disabled while its block streams, and a clone made then
+				// would otherwise stay disabled for good.
+				if (existing.disabled !== copyBtn.disabled) existing.disabled = copyBtn.disabled;
+				continue;
+			}
 
 			const btn = copyBtn.cloneNode(true);
 			// Not "Copy" again right next to the native one.
