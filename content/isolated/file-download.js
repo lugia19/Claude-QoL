@@ -102,6 +102,17 @@
 
 	const seenDialogs = new WeakSet();
 
+	// The table is table-fixed, its actions column as wide as the native menu button alone, so our button
+	// beside it made the list scroll sideways. Widen the column's header cell by one button: its native
+	// width is measured once (before we touch it), the total is reapplied on every pass.
+	function widenActionsColumn(dialog) {
+		const th = dialog.querySelector('thead th:last-child');
+		if (!th) return;
+		th.dataset.qolNativeWidth ||= th.offsetWidth || '';
+		const button = th.dataset.qolNativeWidth && dialog.querySelector(`tr .${MARK}`);
+		if (button?.offsetWidth) th.style.width = `${Number(th.dataset.qolNativeWidth) + button.offsetWidth}px`;
+	}
+
 	// Passes may overlap (each scan starts one, whatever is in flight), so every row present at some scan
 	// gets looked at. Overlapping passes share the list fetch, and each adds its buttons in one synchronous
 	// loop that skips rows already done, so they can't duplicate a button or a refetch.
@@ -131,6 +142,7 @@
 			button.dataset.fileKey = info.key;
 			menu.before(button);
 		}
+		widenActionsColumn(dialog);
 
 		// The preview pane: its header is the h3 title's row, its close button the last icon button there.
 		// Shown only while the previewed (active) row is a project file: a sync's preview gets none.

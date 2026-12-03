@@ -22,6 +22,11 @@ function codeTitlebarAnchor() {
 // The path segment after /code or /epitaxy: '' on the start page, session_... / local_... in a session.
 const codeSubpage = () => location.pathname.split('/')[2] ?? '';
 
+// Only a rendered one: the desktop client's new home keeps a zero-size copy (its incognito button is in
+// the window bar).
+const homeHeaderIncognito = () => [...document.querySelectorAll('main > header a[href*="incognito=true"]')]
+	.find(link => link.offsetWidth > 0);
+
 const pageLayouts = {
 	codeHome: {
 		group: 'codeHome',
@@ -32,6 +37,39 @@ const pageLayouts = {
 		group: 'codeChat',
 		match() { return isCodePage() && /^(session|local)_/.test(codeSubpage()); }, // cloud and desktop-local sessions
 		getAnchor: codeTitlebarAnchor,
+	},
+	// The new layouts (an A/B test as of 2026-12) come before the old ones: their markup is the reliable
+	// sign, while the old page's header can stay mounted, hidden, behind them (#dframe-header-actions-slot
+	// on the new home page).
+	// Chat. Web: one flat flex row (title, spacer, activity toggle, Share); we sit right before the activity
+	// toggle's wrapper, or before Share when there's no toggle. Desktop client: a title-bar div holding the
+	// (empty) actions slot, with Share after it; we sit right before the slot.
+	chatHeader: {
+		group: 'chat',
+		match() {
+			return isChatPage() && !!document.querySelector('[data-testid="chat-header"]');
+		},
+		getAnchor() {
+			const header = document.querySelector('[data-testid="chat-header"]');
+			const slot = header?.querySelector('#dframe-header-actions-slot');
+			if (slot) return { parent: slot.parentElement, referenceNode: slot, mode: 'inline', fitToHeader: true };
+			if (!header) return null;
+			const ref = (header.querySelector('#session-activity-header-toggle-slot')
+				?? header.querySelector('[data-testid="wiggle-controls-actions-share"]'))
+				?.closest('[data-testid="chat-header"] > *');
+			return { parent: header, referenceNode: ref ?? null, mode: 'inline', fitToHeader: true };
+		},
+	},
+	// Home: a flat flex row ending in the incognito link; we sit right before it.
+	homeHeader: {
+		group: 'home',
+		match() {
+			return isHomePage() && !!homeHeaderIncognito();
+		},
+		getAnchor() {
+			const ref = homeHeaderIncognito()?.closest('main > header > *');
+			return ref && { parent: ref.parentElement, referenceNode: ref, mode: 'inline' };
+		},
 	},
 	chatActions: {
 		group: 'chat',
@@ -87,7 +125,10 @@ const pageLayouts = {
 			// New dframe layout: native buttons live in the header actions slot
 			const actionsSlot = document.querySelector('#dframe-header-actions-slot');
 			if (actionsSlot) {
-				return { parent: actionsSlot.parentElement, referenceNode: actionsSlot, mode: 'inline' };
+				// The desktop client's new home keeps this header row but hides its toolbar
+				// (visibility: hidden), leaving the row empty: show our buttons there anyway.
+				const reveal = getComputedStyle(actionsSlot.parentElement).visibility === 'hidden';
+				return { parent: actionsSlot.parentElement, referenceNode: actionsSlot, mode: 'inline', reveal };
 			}
 			// Legacy layout: ghost button inside #main-content
 			const mainContent = document.getElementById('main-content');
@@ -213,6 +254,8 @@ const ButtonBar = {
 		this._cleanStaleContainers(anchor);
 		this._ensureContainer(anchor);
 		if (!this._container) return;
+		// A layout that anchors in a row claude.ai keeps but hides opts in to showing our buttons there.
+		this._container.style.visibility = anchor.reveal ? 'visible' : '';
 
 		// What overflowed belongs to one header on one page type. Going straight from one fitted
 		// header to another (two page types with narrow headers) keeps us in fit mode throughout,
