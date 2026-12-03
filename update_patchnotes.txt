@@ -1,5 +1,1 @@
-The buttons are back in claude.ai's new layout: the ones at the top of chats and the home page, and fork, bookmark, advanced edit and the navigation arrows on messages, on the web and in Claude Desktop
-The extension's windows (settings, export, search and the rest) are no longer see-through in the new layout
-The download buttons in a project's file list no longer make the list scroll sideways
-"Copy rich text" on email drafts no longer stays greyed out after Claude finishes writing
-Removed "Launch empty session": claude.ai now starts Claude Code sessions without a repo on its own
+Buttons, labels and text in the extension's windows (settings, export, search and the rest) match claude.ai's new layout again
