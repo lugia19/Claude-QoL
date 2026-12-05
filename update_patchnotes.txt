@@ -1,1 +1,1 @@
-Buttons, labels and text in the extension's windows (settings, export, search and the rest) match claude.ai's new layout again
+Replies stream in live again on accounts with claude.ai's new chat experience, instead of sometimes appearing all at once when they finish
