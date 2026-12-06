@@ -65,6 +65,10 @@ const SETTINGS_KEYS = {
 	TOOL_IMAGES: {
 		ENABLED: { key: 'image_gallery_enabled', default: true, type: 'boolean' },
 	},
+	// Read by content/isolated/sidebar-items.js: the paths of the sidebar nav links to hide.
+	SIDEBAR: {
+		HIDDEN_ITEMS: { key: 'sidebar_hidden_items', default: [], type: 'object' },
+	},
 	// Mirrored to localStorage[claude_qol_code_prompt] by pref-switcher.js for content/main/code-session-prompt.js.
 	CODE_PROMPT: {
 		PRESETS: { key: 'code_system_prompt_presets', default: {}, type: 'object' }, // own list, same shape as PREF_SWITCHER.PRESETS

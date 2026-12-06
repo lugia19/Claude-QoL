@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['he'] ??= {}, {
 	"settings.project_prefix_hint": "מוסיף את שם הפרויקט לפני שם הצ'אטים ששייכים לפרויקט, בסרגל הצד ובכותרת הצ'אט. שינוי שם של צ'אט כזה שומר את הקידומת בשמו.",
 	"settings.tool_images": "הצגת תמונות מכלים בגודל מלא",
 	"settings.tool_images_hint": "מציג תמונות שכלים מחזירים (מחוללי תמונות, שרתי MCP) בגודל מלא במקום כתמונות ממוזערות.",
+	"settings.sidebar_items": "קישורים בסרגל הצד",
+	"settings.sidebar_items_hint": "כבו את הקישורים שאינכם רוצים בסרגל הצד.",
 
 	// code_prompt
 	"code_prompt.title": "הנחיות מערכת ל-Claude Code",

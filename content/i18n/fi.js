@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['fi'] ??= {}, {
 	"settings.project_prefix_hint": "Lisää projektiin kuuluvien keskustelujen eteen projektin nimen sivupalkissa ja keskustelun otsikossa. Kun tällainen keskustelu nimetään uudelleen, etuliite säilyy sen nimessä.",
 	"settings.tool_images": "Näytä työkalujen kuvat täysikokoisina",
 	"settings.tool_images_hint": "Näyttää työkalujen palauttamat kuvat (kuvageneraattorit, MCP-palvelimet) täysikokoisina pienten pikkukuvien sijaan.",
+	"settings.sidebar_items": "Sivupalkin linkit",
+	"settings.sidebar_items_hint": "Poista käytöstä linkit, joita et halua sivupalkkiin.",
 
 	// code_prompt
 	"code_prompt.title": "Claude Coden järjestelmäkehotteet",

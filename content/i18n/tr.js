@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['tr'] ??= {}, {
 	"settings.project_prefix_hint": "Bir projedeki sohbetlerin başına, kenar çubuğunda ve sohbet başlığında projenin adını ekler. Böyle bir sohbeti yeniden adlandırdığınızda ön ek adında kalır.",
 	"settings.tool_images": "Araç görsellerini tam boyutta göster",
 	"settings.tool_images_hint": "Araçların döndürdüğü görselleri (görsel oluşturucular, MCP sunucuları) küçük önizlemeler yerine tam boyutta gösterir.",
+	"settings.sidebar_items": "Kenar çubuğu bağlantıları",
+	"settings.sidebar_items_hint": "Kenar çubuğunda görmek istemediğiniz bağlantıları kapatın.",
 
 	// code_prompt
 	"code_prompt.title": "Claude Code sistem istemleri",

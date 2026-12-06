@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['sv'] ??= {}, {
 	"settings.project_prefix_hint": "Lägger till projektets namn före chattar som ingår i ett projekt, i sidofältet och i chattens rubrik. Om du byter namn på en sådan chatt behålls prefixet i namnet.",
 	"settings.tool_images": "Visa verktygsbilder i full storlek",
 	"settings.tool_images_hint": "Visar bilder som verktyg returnerar (bildgeneratorer, MCP-servrar) i full storlek i stället för som små miniatyrer.",
+	"settings.sidebar_items": "Länkar i sidofältet",
+	"settings.sidebar_items_hint": "Stäng av de länkar du inte vill ha i sidofältet.",
 
 	// code_prompt
 	"code_prompt.title": "Systemprompter för Claude Code",

@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['vi'] ??= {}, {
 	"settings.project_prefix_hint": "Thêm tên dự án vào trước các cuộc trò chuyện thuộc dự án, trong thanh bên và tiêu đề cuộc trò chuyện. Khi đổi tên cuộc trò chuyện đó, tiền tố vẫn được giữ trong tên.",
 	"settings.tool_images": "Hiện hình ảnh công cụ ở kích thước đầy đủ",
 	"settings.tool_images_hint": "Hiện hình ảnh do công cụ trả về (trình tạo ảnh, máy chủ MCP) ở kích thước đầy đủ thay vì hình thu nhỏ.",
+	"settings.sidebar_items": "Liên kết thanh bên",
+	"settings.sidebar_items_hint": "Tắt các liên kết bạn không muốn hiển thị trên thanh bên.",
 
 	// code_prompt
 	"code_prompt.title": "Lời nhắc hệ thống Claude Code",

@@ -2,7 +2,8 @@
 // "Extension settings" (top-right, every page): the UI language, shared with every extension using
 // common/i18n (see i18n-core.js) and applied on the reload after saving, "Load whole conversations"
 // (content/main/full-load.js), "Show project names in chat titles" (content/main/project-prefix.js),
-// "Show tool images full size" (content/isolated/tool-images.js), and the debug-log viewer.
+// "Show tool images full size" (content/isolated/tool-images.js), which sidebar links to show
+// (content/isolated/sidebar-items.js), and the debug-log viewer.
 (function () {
 	'use strict';
 
@@ -36,31 +37,88 @@
 		return toggle;
 	}
 
+	// One switch per nav link in the sidebar (sidebar-items.js), plus any hidden one that isn't there
+	// right now (another layout, or a link claude.ai dropped), so it can always be shown again. Applied
+	// live by sidebar-items.js: no reload needed. Null when there's nothing to offer.
+	async function buildSidebarSection() {
+		const before = await settingsRegistry.get(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS);
+		const hidden = Array.isArray(before) ? before : [];
+		const items = listSidebarItems();
+		for (const key of hidden) {
+			if (!items.some(item => item.key === key)) items.push({ key, label: key });
+		}
+		if (!items.length) return null;
+
+		const section = document.createElement('div');
+		const label = document.createElement('label');
+		label.className = CLAUDE_CLASSES.LABEL;
+		label.textContent = localize('settings.sidebar_items');
+		section.appendChild(label);
+		const hint = document.createElement('p');
+		hint.className = 'text-text-500 text-xs mb-2';
+		hint.textContent = localize('settings.sidebar_items_hint');
+		section.appendChild(hint);
+
+		const list = document.createElement('div');
+		list.className = 'flex flex-col gap-2';
+		const inputs = items.map(item => {
+			const toggle = createClaudeToggle(item.label, !hidden.includes(item.key), null);
+			list.appendChild(toggle.container);
+			return { key: item.key, input: toggle.input };
+		});
+		section.appendChild(list);
+
+		return {
+			element: section,
+			async save() {
+				const next = inputs.filter(({ input }) => !input.checked).map(({ key }) => key);
+				if (next.length === hidden.length && next.every(key => hidden.includes(key))) return;
+				await settingsRegistry.set(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS, next);
+			},
+		};
+	}
+
 	async function showSettingsModal() {
 		const current = getLanguageOverride();
 		const toggles = await Promise.all(TOGGLES.map(async t => ({ t, before: await settingsRegistry.get(t.setting) })));
 
-		const content = document.createElement('div');
+		const general = document.createElement('div');
+		general.style.flex = '1 1 280px';
 		const label = document.createElement('label');
 		label.className = CLAUDE_CLASSES.LABEL;
 		label.textContent = localize('lang.label');
-		content.appendChild(label);
+		general.appendChild(label);
 
 		const select = createLanguageSelect();
-		content.appendChild(select);
+		general.appendChild(select);
 
 		const display = document.createElement('div');
 		display.className = 'border-t border-border-300 mt-4';
 		for (const row of toggles) {
 			row.input = addToggle(display, row.t.label, row.t.hint, row.before).input;
 		}
-		content.appendChild(display);
+		general.appendChild(display);
 
 		const logsButton = createClaudeButton(localize('shared.view_debug_logs'), 'secondary', openDebugLogs);
 		logsButton.style.marginTop = '16px';
-		content.appendChild(logsButton);
+		general.appendChild(logsButton);
+
+		// Two columns that wrap into one on a narrow screen (phones): the general settings, then the
+		// sidebar links.
+		const content = document.createElement('div');
+		content.style.display = 'flex';
+		content.style.flexWrap = 'wrap';
+		content.style.gap = '16px 32px';
+		content.style.alignItems = 'flex-start';
+		content.appendChild(general);
+		const sidebar = await buildSidebarSection();
+		if (sidebar) {
+			sidebar.element.style.flex = '1 1 180px';
+			content.appendChild(sidebar.element);
+		}
 
 		const modal = new ClaudeModal(localize('shared.extension_settings'), content);
+		if (sidebar) modal.modal.style.maxWidth = '720px';
 		modal.addCancel();
 		modal.addConfirm(localize('common.save'), async () => {
 			const value = select.value;
@@ -73,6 +131,7 @@
 				await writeMirror(t, checked);
 				changed = true;
 			}
+			await sidebar?.save();
 			// Everything here is applied when the page loads, so reload for it to show.
 			if (changed) location.reload();
 		});

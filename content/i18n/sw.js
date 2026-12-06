@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['sw'] ??= {}, {
 	"settings.project_prefix_hint": "Huweka jina la mradi mbele ya gumzo zilizo ndani ya mradi, kwenye utepe wa pembeni na kichwa cha gumzo. Ukibadilisha jina la gumzo kama hilo, kiambishi hicho kinabaki kwenye jina lake.",
 	"settings.tool_images": "Onyesha picha za zana kwa ukubwa kamili",
 	"settings.tool_images_hint": "Huonyesha picha zinazorudishwa na zana (vitengeneza picha, seva za MCP) kwa ukubwa kamili badala ya vijipicha vidogo.",
+	"settings.sidebar_items": "Viungo vya upau wa kando",
+	"settings.sidebar_items_hint": "Zima viungo usivyovitaka kwenye upau wa kando.",
 
 	// code_prompt
 	"code_prompt.title": "Maagizo ya Mfumo ya Claude Code",

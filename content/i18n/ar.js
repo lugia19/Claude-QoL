@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ar'] ??= {}, {
 	"settings.project_prefix_hint": "يضيف اسم المشروع كبادئة للمحادثات الموجودة في مشروع، في الشريط الجانبي وعنوان المحادثة. عند إعادة تسمية هذه المحادثة تبقى البادئة في اسمها.",
 	"settings.tool_images": "إظهار صور الأدوات بالحجم الكامل",
 	"settings.tool_images_hint": "يعرض الصور التي تُرجعها الأدوات (مولّدات الصور، خوادم MCP) بالحجم الكامل بدلاً من صور مصغّرة.",
+	"settings.sidebar_items": "روابط الشريط الجانبي",
+	"settings.sidebar_items_hint": "أوقِف الروابط التي لا تريدها في الشريط الجانبي.",
 
 	// code_prompt
 	"code_prompt.title": "موجّهات النظام لـ Claude Code",

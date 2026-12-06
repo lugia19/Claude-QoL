@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ha'] ??= {}, {
 	"settings.project_prefix_hint": "Yana sanya sunan aiki a gaban hirarrakin da ke cikin aiki, a gefen shafi da kuma taken hirar. Sake sunan irin wannan hira yana ajiye wannan gaba a sunanta.",
 	"settings.tool_images": "Nuna hotunan kayan aiki a cikakken girma",
 	"settings.tool_images_hint": "Yana nuna hotunan da kayan aiki ke dawowa da su (masu ƙirƙirar hotuna, sabobin MCP) a cikakken girma maimakon ƙananan hotuna.",
+	"settings.sidebar_items": "Hanyoyin labarun gefe",
+	"settings.sidebar_items_hint": "Kashe hanyoyin da ba ka so a labarun gefe.",
 
 	// code_prompt
 	"code_prompt.title": "Umarnin tsarin Claude Code",

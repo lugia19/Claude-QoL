@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ny'] ??= {}, {
 	"settings.project_prefix_hint": "Imaika dzina la pulojekiti patsogolo pa macheza omwe ali mu pulojekiti, m'mbali ndi pamutu wa macheza. Mukasintha dzina la macheza otere, chiyambicho chimatsalira m'dzinalo.",
 	"settings.tool_images": "Onetsani zithunzi za zida mu kukula kwake konse",
 	"settings.tool_images_hint": "Imaonetsa zithunzi zomwe zida zimabweza (zopanga zithunzi, ma seva a MCP) mu kukula kwake konse m'malo mwa zithunzi zing'onozing'ono.",
+	"settings.sidebar_items": "Maulalo a m'mbali",
+	"settings.sidebar_items_hint": "Zimitsani maulalo omwe simukufuna m'mbali.",
 
 	// code_prompt
 	"code_prompt.title": "Malangizo a Dongosolo a Claude Code",

@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['th'] ??= {}, {
 	"settings.project_prefix_hint": "เติมชื่อโปรเจกต์นำหน้าแชทที่อยู่ในโปรเจกต์ ทั้งในแถบด้านข้างและชื่อแชท การเปลี่ยนชื่อแชทดังกล่าวจะคงคำนำหน้าไว้ในชื่อ",
 	"settings.tool_images": "แสดงรูปภาพจากเครื่องมือขนาดเต็ม",
 	"settings.tool_images_hint": "แสดงรูปภาพที่เครื่องมือส่งกลับมา (ตัวสร้างรูปภาพ, เซิร์ฟเวอร์ MCP) ในขนาดเต็มแทนภาพย่อขนาดเล็ก",
+	"settings.sidebar_items": "ลิงก์ในแถบด้านข้าง",
+	"settings.sidebar_items_hint": "ปิดลิงก์ที่คุณไม่ต้องการให้แสดงในแถบด้านข้าง",
 
 	// code_prompt
 	"code_prompt.title": "System Prompt ของ Claude Code",

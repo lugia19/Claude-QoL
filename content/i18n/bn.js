@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['bn'] ??= {}, {
 	"settings.project_prefix_hint": "কোনো প্রজেক্টে থাকা চ্যাটের আগে সাইডবারে ও চ্যাটের শিরোনামে প্রজেক্টের নাম যোগ করে। এমন চ্যাটের নাম বদলালেও নামের আগে প্রজেক্টের নাম থেকে যায়।",
 	"settings.tool_images": "টুলের ছবি পূর্ণ আকারে দেখান",
 	"settings.tool_images_hint": "টুল (ইমেজ জেনারেটর, MCP সার্ভার) যে ছবি ফেরত দেয় সেগুলো ছোট থাম্বনেইলের বদলে পূর্ণ আকারে দেখায়।",
+	"settings.sidebar_items": "সাইডবারের লিংক",
+	"settings.sidebar_items_hint": "সাইডবারে যে লিংকগুলো চান না, সেগুলো বন্ধ করুন।",
 
 	// code_prompt
 	"code_prompt.title": "Claude Code সিস্টেম প্রম্পট",

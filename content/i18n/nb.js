@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['nb'] ??= {}, {
 	"settings.project_prefix_hint": "Setter prosjektnavnet foran samtaler som ligger i et prosjekt, i sidefeltet og i samtaletittelen. Gir du nytt navn til en slik samtale, beholdes prefikset i navnet.",
 	"settings.tool_images": "Vis verktøybilder i full størrelse",
 	"settings.tool_images_hint": "Viser bilder som verktøy returnerer (bildegeneratorer, MCP-servere) i full størrelse i stedet for som små miniatyrbilder.",
+	"settings.sidebar_items": "Lenker i sidefeltet",
+	"settings.sidebar_items_hint": "Slå av lenkene du ikke vil ha i sidefeltet.",
 
 	// code_prompt
 	"code_prompt.title": "Systemledetekster for Claude Code",

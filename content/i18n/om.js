@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['om'] ??= {}, {
 	"settings.project_prefix_hint": "Haasaawwan pirojektii keessa jiran, cinaa-kaa'aa fi mata-duree haasaa keessatti, maqaa pirojektichaatiin jalqabsiisa. Haasaa akkasii yoo maqaa jijjiirte, jalqabni kun maqaa isaa keessatti hafa.",
 	"settings.tool_images": "Suuraalee meeshaalee guddina guutuun agarsiisi",
 	"settings.tool_images_hint": "Suuraalee meeshaaleen deebisan (uumtoota suuraa, sarvaroota MCP) xiqqeessanii osoo hin taane guddina guutuun agarsiisa.",
+	"settings.sidebar_items": "Liinkiiwwan cinaa",
+	"settings.sidebar_items_hint": "Liinkiiwwan cinaa irratti hin barbaanne cufi.",
 
 	// code_prompt
 	"code_prompt.title": "Ajajoota Sirnaa Claude Code",

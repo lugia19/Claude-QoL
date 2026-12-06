@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['pl'] ??= {}, {
 	"settings.project_prefix_hint": "Dodaje nazwę projektu przed tytułem czatów należących do projektu, na pasku bocznym i w tytule czatu. Przy zmianie nazwy takiego czatu prefiks zostaje zachowany.",
 	"settings.tool_images": "Pokazuj obrazy z narzędzi w pełnym rozmiarze",
 	"settings.tool_images_hint": "Wyświetla obrazy zwracane przez narzędzia (generatory obrazów, serwery MCP) w pełnym rozmiarze zamiast jako małe miniatury.",
+	"settings.sidebar_items": "Linki na pasku bocznym",
+	"settings.sidebar_items_hint": "Wyłącz linki, których nie chcesz widzieć na pasku bocznym.",
 
 	// code_prompt
 	"code_prompt.title": "Prompty systemowe Claude Code",

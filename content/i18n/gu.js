@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['gu'] ??= {}, {
 	"settings.project_prefix_hint": "પ્રોજેક્ટમાં રહેલી ચેટની આગળ, સાઇડબારમાં અને ચેટના શીર્ષકમાં, પ્રોજેક્ટનું નામ ઉમેરે છે. આવી ચેટનું નામ બદલવાથી તેના નામમાં ઉપસર્ગ જળવાઈ રહે છે.",
 	"settings.tool_images": "ટૂલની છબીઓ પૂર્ણ કદમાં બતાવો",
 	"settings.tool_images_hint": "ટૂલ્સ (છબી જનરેટર, MCP સર્વર) દ્વારા પરત કરાયેલી છબીઓને નાના થંબનેલને બદલે પૂર્ણ કદમાં બતાવે છે.",
+	"settings.sidebar_items": "સાઇડબાર લિંક્સ",
+	"settings.sidebar_items_hint": "સાઇડબારમાં તમને જે લિંક્સ ન જોઈતી હોય તે બંધ કરો.",
 
 	// code_prompt
 	"code_prompt.title": "Claude Code સિસ્ટમ પ્રૉમ્પ્ટ",

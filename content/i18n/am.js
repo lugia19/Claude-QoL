@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['am'] ??= {}, {
 	"settings.project_prefix_hint": "በፕሮጀክት ውስጥ ያሉ ውይይቶችን በጎን አሞሌው እና በውይይቱ ርዕስ ውስጥ በፕሮጀክቱ ስም ቅድመ ቅጥያ ያደርጋል። እንደዚህ ያለ ውይይትን እንደገና መሰየም ቅድመ ቅጥያውን በስሙ ውስጥ ያስቀራል።",
 	"settings.tool_images": "የመሣሪያ ምስሎችን በሙሉ መጠን አሳይ",
 	"settings.tool_images_hint": "መሣሪያዎች (የምስል አመንጪዎች፣ MCP አገልጋዮች) የሚመልሷቸውን ምስሎች በትንንሽ ድንክዬዎች ፋንታ በሙሉ መጠን ያሳያል።",
+	"settings.sidebar_items": "የጎን አሞሌ አገናኞች",
+	"settings.sidebar_items_hint": "በጎን አሞሌው ላይ እንዲታዩ የማይፈልጓቸውን አገናኞች ያጥፉ።",
 
 	// code_prompt
 	"code_prompt.title": "የClaude Code ሥርዓት ጥያቄዎች",
