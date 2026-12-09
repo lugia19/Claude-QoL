@@ -1,1 +1,3 @@
-Replies stream in live again on accounts with claude.ai's new chat experience, instead of sometimes appearing all at once when they finish
+Hide the sidebar links you don't use (Projects, Artifacts, Code, Personal Finance and the rest): turn them off under "Sidebar links" in the extension settings (the gear at the top right)
+Sonnet 4.6 is back in the model list
+The extension's buttons at the top of the page are as bright as claude.ai's own again
