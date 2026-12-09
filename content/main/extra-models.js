@@ -199,6 +199,69 @@
             defaultThinking: { type: 'effort_and_mode', effort: 'xhigh', mode: 'auto' }
         },
         {
+            // Claude still ships Sonnet 4.6 in the Code surfaces (effort only, leaving Dec 17)
+            // and in some legacy bootstrap configs, but not in `chat`.
+            bootstrap: {
+                model: 'claude-sonnet-4-6',
+                name: 'Claude Sonnet 4.6',
+                inactive: false,
+                overflow: true,
+                paprika_modes: ['extended'],
+                thinking_modes: [
+                    {
+                        description: t('models.thinking_description', 'Can think for more complex tasks'),
+                        id: 'auto',
+                        mode: 'extended',
+                        paprika_mode_value: 'extended',
+                        selection_title: t('models.thinking', 'Thinking'),
+                        title: t('models.thinking', 'Thinking')
+                    }
+                ],
+                hard_limit: 449000
+            },
+            selector: {
+                id: 'claude-sonnet-4-6',
+                name: 'Sonnet 4.6',
+                short_name: 'Sonnet',
+                section: TARGET_SECTION,
+                capabilities: {
+                    compass: true,
+                    gsuite_tools: true,
+                    mm_images: true,
+                    mm_pdf: true,
+                    web_search: true
+                },
+                // No `xhigh` on 4.6, and its thinking toggle is `auto`/`off` like 4.7's.
+                thinking: {
+                    type: 'effort_and_mode',
+                    description: t('models.effort_description', 'Higher effort means more thorough responses, but takes longer and uses your limits faster.'),
+                    effort_options: [
+                        { id: 'low', name: t('models.effort_low', 'Low') },
+                        { id: 'medium', name: t('models.effort_medium', 'Medium') },
+                        {
+                            id: 'high',
+                            name: t('models.effort_high', 'High'),
+                            recommended: true,
+                            badge: { message: t('models.default_badge', 'Default'), variant: 'neutral' }
+                        },
+                        {
+                            id: 'max',
+                            name: t('models.effort_max', 'Max'),
+                            tooltip: {
+                                content: t('models.effort_max_tooltip', 'May use excessive tokens resulting in long response times and may hit token limits. Use sparingly for the hardest tasks.')
+                            }
+                        }
+                    ],
+                    mode_options: [
+                        { id: 'auto', name: t('models.thinking', 'Thinking'), description: t('models.thinking_description', 'Can think for more complex tasks') },
+                        { id: 'off', name: t('models.off', 'Off') }
+                    ]
+                },
+                hard_limit: 449000
+            },
+            defaultThinking: { type: 'effort_and_mode', effort: 'high', mode: 'auto' }
+        },
+        {
             // Claude still ships Haiku 4.5 in the legacy bootstrap config and in the Code surfaces
             // (with `thinking: none`), but not in `chat`.
             bootstrap: {
