@@ -1,72 +1,62 @@
 // sidebar-items.js
-// Hides the sidebar's nav links the user doesn't want (Projects, Artifacts, Code, region-only ones
-// like Personal Finance...), issue #126. Each link row is a direct child of the sidebar's nav scroll
-// area, either the link itself (New) or a wrapper around it; rows are keyed by the link's path, so
-// nothing depends on claude.ai's localized text, and the list in the "Extension settings" gear modal
-// (extension-settings.js) is read from the live sidebar, so links we've never seen are covered too.
-// Search is a button with no link: not offered.
-//
-// Applied by a stylesheet, so rows React remounts stay hidden.
-
-const SIDEBAR_NAV = '.dframe-nav-scroll';
-
-// The link a nav row holds, or null for anything that isn't one (Search, the chat lists, the tracker).
-function sidebarRowLink(row) {
-	return row.matches('a[href]') ? row : row.querySelector(':scope > a[href]');
-}
-
-function sidebarItemKey(link) {
-	return link.getAttribute('href').split(/[?#]/)[0];
-}
-
-// The row's label: its first piece of text, which leaves out a shortcut hint ("New" + "Ctrl+Shift+O")
-// and a "Beta" badge. Read from text nodes, as innerText is empty for a row that's hidden; icons
-// can be font glyphs, so their text is skipped.
-function sidebarItemLabel(link) {
-	const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
-	for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-		const text = node.data.trim();
-		if (text && !node.parentElement.closest('[data-cds="Icon"], [aria-hidden="true"]')) return text;
-	}
-	return sidebarItemKey(link);
-}
+// Hides the sidebar nav links the user turned off in the "Extension settings" gear modal
+// (extension-settings.js), issue #126. Links are keyed by their path, not claude.ai's localized text,
+// and the modal's list is read from the live sidebar, so links we've never seen (region-only ones
+// like Personal Finance) are covered too. Hidden by a stylesheet, so rows React remounts stay hidden.
 
 // [{ key, label }] for every nav link in the sidebar right now, in order.
-function listSidebarItems() {
-	const nav = document.querySelector(SIDEBAR_NAV);
-	if (!nav) return [];
-	const items = [];
-	for (const row of nav.children) {
-		const link = sidebarRowLink(row);
-		if (!link) continue;
-		const key = sidebarItemKey(link);
-		if (!items.some(item => item.key === key)) items.push({ key, label: sidebarItemLabel(link) });
-	}
-	return items;
-}
-
-(function () {
+const listSidebarItems = (function () {
 	'use strict';
 	const log = createLogger('SidebarItems');
 
+	const SIDEBAR_NAV = '.dframe-nav-scroll';
+
+	function itemKey(link) {
+		return link.getAttribute('href').split(/[?#]/)[0];
+	}
+
+	// The link's first piece of text, which leaves out a shortcut hint ("New" + "Ctrl+Shift+O") and a
+	// "Beta" badge. Read from text nodes, as innerText is empty for a row that's hidden; icons can be
+	// font glyphs, so their text is skipped.
+	function itemLabel(link) {
+		const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+		for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+			const text = node.data.trim();
+			if (text && !node.parentElement.closest('[data-cds="Icon"], [aria-hidden="true"]')) return text;
+		}
+		return itemKey(link);
+	}
+
+	function listSidebarItems() {
+		const nav = document.querySelector(SIDEBAR_NAV);
+		if (!nav) return [];
+		const items = [];
+		for (const row of nav.children) {
+			// A nav row is the link itself (New) or a wrapper around it. Search is a button: not offered.
+			const link = row.matches('a[href]') ? row : row.querySelector(':scope > a[href]');
+			if (!link) continue;
+			const key = itemKey(link);
+			if (!items.some(item => item.key === key)) items.push({ key, label: itemLabel(link) });
+		}
+		return items;
+	}
+
 	const style = document.createElement('style');
-	style.id = 'qol-sidebar-items';
 
 	function apply(hidden) {
-		const paths = (Array.isArray(hidden) ? hidden : []).filter(p => typeof p === 'string' && p.startsWith('/'));
-		style.textContent = paths.map(p => {
-			const href = CSS.escape(p);
+		style.textContent = hidden.map(path => {
+			const href = CSS.escape(path);
 			const link = `a[href="${href}"], a[href^="${href}?"]`;
-			return `${SIDEBAR_NAV} > :is(${link}), ${SIDEBAR_NAV} > :has(> :is(${link})) { display: none !important; }`;
+			return `${SIDEBAR_NAV} > :is(${link}, :has(> :is(${link}))) { display: none !important; }`;
 		}).join('\n');
-		if (paths.length) log('hiding', paths);
+		if (hidden.length) log('hiding', hidden);
 	}
 
-	async function initialize() {
+	(async () => {
 		document.head.appendChild(style);
 		apply(await settingsRegistry.get(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS));
-		settingsRegistry.onChange(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS, apply);
-	}
+		settingsRegistry.onChange(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS, value => apply(value ?? []));
+	})();
 
-	initialize();
+	return listSidebarItems;
 })();

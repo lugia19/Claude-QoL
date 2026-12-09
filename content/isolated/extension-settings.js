@@ -30,19 +30,22 @@
 		const toggle = createClaudeToggle(localize(labelKey), checked, null);
 		toggle.container.style.marginTop = '16px';
 		parent.appendChild(toggle.container);
+		addHint(parent, hintKey);
+		return toggle;
+	}
+
+	function addHint(parent, hintKey, spacing = 'mt-1') {
 		const hint = document.createElement('p');
-		hint.className = 'text-text-500 text-xs mt-1';
+		hint.className = `text-text-500 text-xs ${spacing}`;
 		hint.textContent = localize(hintKey);
 		parent.appendChild(hint);
-		return toggle;
 	}
 
 	// One switch per nav link in the sidebar (sidebar-items.js), plus any hidden one that isn't there
 	// right now (another layout, or a link claude.ai dropped), so it can always be shown again. Applied
 	// live by sidebar-items.js: no reload needed. Null when there's nothing to offer.
 	async function buildSidebarSection() {
-		const before = await settingsRegistry.get(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS);
-		const hidden = Array.isArray(before) ? before : [];
+		const hidden = await settingsRegistry.get(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS);
 		const items = listSidebarItems();
 		for (const key of hidden) {
 			if (!items.some(item => item.key === key)) items.push({ key, label: key });
@@ -54,10 +57,7 @@
 		label.className = CLAUDE_CLASSES.LABEL;
 		label.textContent = localize('settings.sidebar_items');
 		section.appendChild(label);
-		const hint = document.createElement('p');
-		hint.className = 'text-text-500 text-xs mb-2';
-		hint.textContent = localize('settings.sidebar_items_hint');
-		section.appendChild(hint);
+		addHint(section, 'settings.sidebar_items_hint', 'mb-2');
 
 		const list = document.createElement('div');
 		list.className = 'flex flex-col gap-2';
@@ -70,11 +70,8 @@
 
 		return {
 			element: section,
-			async save() {
-				const next = inputs.filter(({ input }) => !input.checked).map(({ key }) => key);
-				if (next.length === hidden.length && next.every(key => hidden.includes(key))) return;
-				await settingsRegistry.set(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS, next);
-			},
+			save: () => settingsRegistry.set(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS,
+				inputs.filter(({ input }) => !input.checked).map(({ key }) => key)),
 		};
 	}
 
@@ -83,7 +80,6 @@
 		const toggles = await Promise.all(TOGGLES.map(async t => ({ t, before: await settingsRegistry.get(t.setting) })));
 
 		const general = document.createElement('div');
-		general.style.flex = '1 1 280px';
 		const label = document.createElement('label');
 		label.className = CLAUDE_CLASSES.LABEL;
 		label.textContent = localize('lang.label');
@@ -103,22 +99,18 @@
 		logsButton.style.marginTop = '16px';
 		general.appendChild(logsButton);
 
-		// Two columns that wrap into one on a narrow screen (phones): the general settings, then the
-		// sidebar links.
-		const content = document.createElement('div');
-		content.style.display = 'flex';
-		content.style.flexWrap = 'wrap';
-		content.style.gap = '16px 32px';
-		content.style.alignItems = 'flex-start';
-		content.appendChild(general);
+		// The sidebar links get a column of their own, when there are any.
+		let content = general;
 		const sidebar = await buildSidebarSection();
 		if (sidebar) {
-			sidebar.element.style.flex = '1 1 180px';
-			content.appendChild(sidebar.element);
+			const columns = createModalColumns();
+			columns.left.appendChild(general);
+			columns.right.appendChild(sidebar.element);
+			content = columns.container;
 		}
 
 		const modal = new ClaudeModal(localize('shared.extension_settings'), content);
-		if (sidebar) modal.modal.style.maxWidth = '720px';
+		if (sidebar) widenModal(modal);
 		modal.addCancel();
 		modal.addConfirm(localize('common.save'), async () => {
 			const value = select.value;
