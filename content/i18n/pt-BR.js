@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['pt-BR'] ??= {}, {
 	"settings.project_prefix_hint": "Coloca o nome do projeto antes dos chats que fazem parte de um, na barra lateral e no título do chat. Ao renomear um desses chats, o prefixo fica no nome.",
 	"settings.tool_images": "Mostrar imagens das ferramentas em tamanho real",
 	"settings.tool_images_hint": "Mostra as imagens retornadas pelas ferramentas (geradores de imagens, servidores MCP) em tamanho real em vez de miniaturas pequenas.",
+	"settings.sidebar_items": "Links da barra lateral",
+	"settings.sidebar_items_hint": "Desative os links que você não quer na barra lateral.",
 
 	// code_prompt
 	"code_prompt.title": "Prompts de sistema do Claude Code",

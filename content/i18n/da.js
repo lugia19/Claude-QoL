@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['da'] ??= {}, {
 	"settings.project_prefix_hint": "Sætter projektets navn foran chats, der ligger i et projekt, i sidepanelet og i chattens titel. Hvis du omdøber sådan en chat, beholder navnet præfikset.",
 	"settings.tool_images": "Vis værktøjsbilleder i fuld størrelse",
 	"settings.tool_images_hint": "Viser billeder, som værktøjer returnerer (billedgeneratorer, MCP-servere), i fuld størrelse i stedet for som små miniaturer.",
+	"settings.sidebar_items": "Links i sidepanelet",
+	"settings.sidebar_items_hint": "Slå de links fra, du ikke vil have i sidepanelet.",
 
 	// code_prompt
 	"code_prompt.title": "Systemprompter til Claude Code",

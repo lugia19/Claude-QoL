@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['mr'] ??= {}, {
 	"settings.project_prefix_hint": "प्रोजेक्टमधील चॅट्सच्या आधी, साइडबारमध्ये आणि चॅटच्या शीर्षकात, प्रोजेक्टचे नाव जोडते. अशा चॅटचे नाव बदलले तरी तिच्या नावात हा उपसर्ग राहतो.",
 	"settings.tool_images": "टूल इमेज पूर्ण आकारात दाखवा",
 	"settings.tool_images_hint": "टूल्सनी परत दिलेल्या इमेज (इमेज जनरेटर, MCP सर्व्हर) छोट्या थंबनेलऐवजी पूर्ण आकारात दाखवते.",
+	"settings.sidebar_items": "साइडबार लिंक",
+	"settings.sidebar_items_hint": "साइडबारमध्ये नको असलेल्या लिंक बंद करा.",
 
 	// code_prompt
 	"code_prompt.title": "Claude Code सिस्टम प्रॉम्प्ट",

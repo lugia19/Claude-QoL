@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['zh-Hans'] ??= {}, {
 	"settings.project_prefix_hint": "在侧边栏和对话标题中，为项目内的对话加上项目名称前缀。重命名此类对话时，名称中会保留该前缀。",
 	"settings.tool_images": "以完整尺寸显示工具图片",
 	"settings.tool_images_hint": "以完整尺寸显示工具（图像生成器、MCP 服务器）返回的图片，而非小缩略图。",
+	"settings.sidebar_items": "侧边栏链接",
+	"settings.sidebar_items_hint": "关闭不想在侧边栏中显示的链接。",
 
 	// code_prompt
 	"code_prompt.title": "Claude Code 系统提示词",

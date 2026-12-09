@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['id'] ??= {}, {
 	"settings.project_prefix_hint": "Menambahkan nama proyek di depan obrolan yang ada di dalam proyek, di bilah samping dan judul obrolan. Mengganti nama obrolan seperti itu tetap menyimpan awalan di namanya.",
 	"settings.tool_images": "Tampilkan gambar dari alat dalam ukuran penuh",
 	"settings.tool_images_hint": "Menampilkan gambar yang dihasilkan alat (generator gambar, server MCP) dalam ukuran penuh, bukan sebagai thumbnail kecil.",
+	"settings.sidebar_items": "Tautan bilah sisi",
+	"settings.sidebar_items_hint": "Nonaktifkan tautan yang tidak ingin Anda tampilkan di bilah sisi.",
 
 	// code_prompt
 	"code_prompt.title": "Prompt sistem Claude Code",

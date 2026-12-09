@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ja'] ??= {}, {
 	"settings.project_prefix_hint": "プロジェクト内のチャットの名前の前に、サイドバーとチャットのタイトルでプロジェクト名を付けます。こうしたチャットの名前を変更すると、接頭辞は名前に残ります。",
 	"settings.tool_images": "ツールの画像をフルサイズで表示",
 	"settings.tool_images_hint": "ツール（画像生成、MCP サーバー）が返した画像を、小さなサムネイルではなくフルサイズで表示します。",
+	"settings.sidebar_items": "サイドバーのリンク",
+	"settings.sidebar_items_hint": "サイドバーに表示しないリンクをオフにしてください。",
 
 	// code_prompt
 	"code_prompt.title": "Claude Code のシステムプロンプト",

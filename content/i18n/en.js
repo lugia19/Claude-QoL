@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['en'] ??= {}, {
 	"settings.project_prefix_hint": "Prefixes chats that are in a project with the project's name, in the sidebar and the chat's title. Renaming such a chat keeps the prefix in its name.",
 	"settings.tool_images": "Show tool images full size",
 	"settings.tool_images_hint": "Shows the images that tools return (image generators, MCP servers) full size instead of as small thumbnails.",
+	"settings.sidebar_items": "Sidebar links",
+	"settings.sidebar_items_hint": "Turn off the links you don't want in the sidebar.",
 
 	// code_prompt
 	"code_prompt.title": "Claude Code System Prompts",

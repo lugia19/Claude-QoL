@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['so'] ??= {}, {
 	"settings.project_prefix_hint": "Wadahadallada mashruuc ku jira wuxuu horgaleeyaa magaca mashruuca, ee sidebar-ka iyo cinwaanka wadahadalka. Haddii wadahadalkaas magaciisa la beddelo, horgalaha wuu ku sii jiraa magaciisa.",
 	"settings.tool_images": "Muuji sawirrada qalabka cabbirkooda buuxa",
 	"settings.tool_images_hint": "Wuxuu muujiyaa sawirrada qalabku soo celiyo (soo saarayaasha sawirka, server-yada MCP) cabbir buuxa halkii ay ka ahaan lahaayeen sawirro yaryar.",
+	"settings.sidebar_items": "Xiriirada dhinaca",
+	"settings.sidebar_items_hint": "Dami xiriirada aadan rabin inay ka muuqdaan dhinaca.",
 
 	// code_prompt
 	"code_prompt.title": "Tilmaamaha nidaamka Claude Code",

@@ -57,6 +57,7 @@
 				"content/isolated/exporter.js",
 				"content/isolated/file-download.js",
 				"content/isolated/tool-images.js",
+				"content/isolated/sidebar-items.js",
 				"content/isolated/notifications.js",
 				"content/isolated/banner-watcher.js",
 				"content/isolated/rich-copy.js",

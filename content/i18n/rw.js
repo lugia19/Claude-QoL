@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['rw'] ??= {}, {
 	"settings.project_prefix_hint": "Ishyira izina ry'umushinga imbere y'ibiganiro biri mu mushinga, mu ruhande no mu mutwe w'ikiganiro. Iyo uhinduye izina ry'ikiganiro nk'icyo, iryo zina ry'imbere rigumamo.",
 	"settings.tool_images": "Erekana amafoto y'ibikoresho mu bunini bwuzuye",
 	"settings.tool_images_hint": "Yerekana amafoto ibikoresho bigarura (ibikora amafoto, seriveri za MCP) mu bunini bwuzuye aho kuba utwifoto duto.",
+	"settings.sidebar_items": "Imiyoboro yo ku ruhande",
+	"settings.sidebar_items_hint": "Zimya imiyoboro udashaka ko igaragara ku ruhande.",
 
 	// code_prompt
 	"code_prompt.title": "Amabwiriza ya sisitemu ya Claude Code",

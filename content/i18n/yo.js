@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['yo'] ??= {}, {
 	"settings.project_prefix_hint": "Ó ń fi orúkọ iṣẹ́ àkànṣe ṣáájú àwọn ìjíròrò tó wà nínú iṣẹ́ àkànṣe, ní ẹ̀gbẹ́ àti nínú àkọlé ìjíròrò. Tí o bá yí orúkọ irú ìjíròrò bẹ́ẹ̀ padà, orúkọ iṣẹ́ àkànṣe yóò wà níwájú rẹ̀.",
 	"settings.tool_images": "Fi àwòrán irinṣẹ́ hàn ní ìwọ̀n kíkún",
 	"settings.tool_images_hint": "Ó ń fi àwọn àwòrán tí irinṣẹ́ dá padà (olùṣẹ̀dá àwòrán, olùpèsè MCP) hàn ní ìwọ̀n kíkún dípò àwòrán kékeré.",
+	"settings.sidebar_items": "Àwọn ìjápọ̀ ẹ̀gbẹ́",
+	"settings.sidebar_items_hint": "Pa àwọn ìjápọ̀ tí o kò fẹ́ nínú ọ̀pá ẹ̀gbẹ́.",
 
 	// code_prompt
 	"code_prompt.title": "Ìtọ́ni ètò Claude Code",

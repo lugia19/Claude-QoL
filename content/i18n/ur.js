@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ur'] ??= {}, {
 	"settings.project_prefix_hint": "کسی پروجیکٹ میں موجود چیٹس کے آگے سائڈبار اور چیٹ کے عنوان میں پروجیکٹ کا نام لگاتا ہے۔ ایسی چیٹ کا نام بدلنے پر بھی یہ سابقہ نام میں برقرار رہتا ہے۔",
 	"settings.tool_images": "ٹول کی تصاویر پورے سائز میں دکھائیں",
 	"settings.tool_images_hint": "ٹولز (تصویر بنانے والے، MCP سرورز) سے ملنے والی تصاویر چھوٹے تھمب نیلز کے بجائے پورے سائز میں دکھاتا ہے۔",
+	"settings.sidebar_items": "سائیڈبار لنکس",
+	"settings.sidebar_items_hint": "جو لنکس آپ سائیڈبار میں نہیں چاہتے، انہیں بند کر دیں۔",
 
 	// code_prompt
 	"code_prompt.title": "Claude Code سسٹم پرامپٹس",

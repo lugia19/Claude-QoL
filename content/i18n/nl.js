@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['nl'] ??= {}, {
 	"settings.project_prefix_hint": "Zet de projectnaam voor chats die in een project staan, in de zijbalk en in de titel van de chat. Bij het hernoemen van zo'n chat blijft het voorvoegsel in de naam staan.",
 	"settings.tool_images": "Afbeeldingen van tools op volledige grootte tonen",
 	"settings.tool_images_hint": "Toont afbeeldingen die tools teruggeven (beeldgeneratoren, MCP-servers) op volledige grootte in plaats van als kleine miniaturen.",
+	"settings.sidebar_items": "Zijbalklinks",
+	"settings.sidebar_items_hint": "Zet de links uit die je niet in de zijbalk wilt.",
 
 	// code_prompt
 	"code_prompt.title": "Systeemprompts voor Claude Code",

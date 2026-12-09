@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['zh-Hant'] ??= {}, {
 	"settings.project_prefix_hint": "在側邊欄和對話標題中，為專案內的對話加上專案名稱作為前綴。重新命名此類對話時，名稱會保留該前綴。",
 	"settings.tool_images": "以完整大小顯示工具圖片",
 	"settings.tool_images_hint": "以完整大小顯示工具（圖片產生器、MCP 伺服器）傳回的圖片，而非小型縮圖。",
+	"settings.sidebar_items": "側邊欄連結",
+	"settings.sidebar_items_hint": "關閉你不想在側邊欄中顯示的連結。",
 
 	// code_prompt
 	"code_prompt.title": "Claude Code 系統提示詞",
