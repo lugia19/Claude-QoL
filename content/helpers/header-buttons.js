@@ -207,7 +207,8 @@ const ButtonBar = {
 	_compact: false,
 	// The bar's width just before it went compact: what the row needs to have room for again.
 	_fullBarWidth: 0,
-	// The row width at which going back to the full bar last failed; not tried again until it grows.
+	// The row width at which going back to the full bar last failed; not tried again until the row
+	// grows or its content changes.
 	_expandFailedAt: 0,
 	_fitScope: null,
 	_fitScopeGroup: null,
@@ -429,7 +430,7 @@ const ButtonBar = {
 		// would count as full again and the share rule would compact it straight back), or the full
 		// bar is within its share. The width tests are what keep this from flapping. Checked again
 		// afterwards in case the estimate was wrong; a row that failed isn't tried again until it is
-		// wider.
+		// wider or its content changes (the 1 s tick would otherwise rebuild the buttons every time).
 		const rowWidth = this._headerInnerWidth(header);
 		if (rowWidth <= this._expandFailedAt) return;
 		const fitsRow = this._headerSlack(header, share) > this._fullBarWidth - barWidth() + 1;
@@ -457,7 +458,10 @@ const ButtonBar = {
 		this._fitResizeObserver ??= new ResizeObserver(() => this._scheduleFit());
 		this._fitMutationObserver ??= new MutationObserver(records => {
 			// Going compact and back mutates our own container; reacting to that would loop.
-			if (records.some(r => !this._container?.contains(r.target))) this._scheduleFit();
+			if (!records.some(r => !this._container?.contains(r.target))) return;
+			// The row's content changed, so a full bar that didn't fit at this width may fit now.
+			this._expandFailedAt = 0;
+			this._scheduleFit();
 		});
 		this._fitResizeObserver.observe(header);
 		this._fitMutationObserver.observe(header, { childList: true, subtree: true, characterData: true });
