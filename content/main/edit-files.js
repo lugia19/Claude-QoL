@@ -646,6 +646,26 @@
 		}
 	}
 
+	// Ctrl+V of files into the modal, handled like "Add file" (addFile turns text files into text
+	// attachments). A plain text paste is left alone. On window, in the capture phase, from
+	// document_start: ahead of claude.ai's own paste handling, which would otherwise also attach the
+	// files to the composer behind the modal.
+	window.addEventListener('paste', (e) => {
+		if (!editMessage || !document.querySelector('.claude-edit-modal')) return;
+		const files = Array.from(e.clipboardData?.files ?? []);
+		if (files.length === 0) return;
+		// Office apps put a picture of the copied text on the clipboard next to the text: a text paste.
+		// Not when the text is only the files' names, as with files copied in the macOS Finder.
+		const names = new Set(files.map(f => f.name));
+		const lines = e.clipboardData.getData('text/plain').split(/[\r\n]+/).map(line => line.trim()).filter(Boolean);
+		const textIsNames = lines.every(line => names.has(line.split(/[\\/]/).pop()));
+		if (!textIsNames && files.every(f => f.type.startsWith('image/'))) return;
+
+		e.preventDefault();
+		e.stopImmediatePropagation();
+		processSelectedFiles(files);
+	}, true);
+
 	function collectModalData() {
 		editMessage.text = document.getElementById('message-text').value;
 	}
