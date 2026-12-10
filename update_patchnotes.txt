@@ -1,3 +1,2 @@
-Hide the sidebar links you don't use (Projects, Artifacts, Code, Personal Finance and the rest): turn them off under "Sidebar links" in the extension settings (the gear at the top right)
-Sonnet 4.6 is back in the model list
-The extension's buttons at the top of the page are as bright as claude.ai's own again
+Chats started on Sonnet 4.6 now stay on it, on free and paid accounts: they used to switch to Sonnet 5.5 after the first reply
+In a narrow window, the buttons at the top of a chat now fold into the "More actions" menu so the chat's title stays readable
