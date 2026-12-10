@@ -189,6 +189,7 @@ const ButtonBar = {
 		'export-button',
 		'code-prompt-button',
 		'tts-settings-button',
+		'token-counter-button',
 	],
 
 	_registrations: new Map(),

@@ -375,4 +375,20 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['en'] ??= {}, {
 	"code_prompt.mode_replace": "Replace Claude Code's instructions",
 	"code_prompt.mode_append": "Add to Claude Code's instructions",
 	"code_prompt.replace_warning": "Replacing drops Claude Code's built-in guidance on how to work on code, which can make it noticeably worse at coding tasks.",
+
+	// tokens
+	"tokens.title": "Token count",
+	"tokens.counting": "Counting tokens...",
+	"tokens.total": "~{n} tokens",
+	"tokens.approx": "~{n}",
+	"tokens.message_count": "{n} messages in this chat",
+	"tokens.message_count_one": "1 message in this chat",
+	"tokens.your_messages": "Your messages",
+	"tokens.claude_replies": "Claude's replies",
+	"tokens.tool_use": "Tool use",
+	"tokens.attached_files": "Attached files",
+	"tokens.not_counted": "Not counted: {n} images or other files",
+	"tokens.not_counted_one": "Not counted: 1 image or other file",
+	"tokens.note": "A rough estimate (about 4 characters per token). It leaves out images, Claude's thinking, project files and your instructions, so the real number is usually higher.",
+	"tokens.load_failed": "Couldn't load this chat to count its tokens.",
 });

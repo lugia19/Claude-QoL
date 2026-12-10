@@ -51,6 +51,7 @@
 				"content/helpers/databases.js",
 				"content/helpers/tts-providers.js",
 				"content/isolated/chat-search.js",
+				"content/isolated/token-counter.js",
 				"content/isolated/navigation.js",
 				"content/isolated/pref-switcher.js",
 				"content/isolated/tts.js",
