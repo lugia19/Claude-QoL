@@ -52,12 +52,18 @@ const pageLayouts = {
 		getAnchor() {
 			const header = document.querySelector('[data-testid="chat-header"]');
 			const slot = header?.querySelector('#dframe-header-actions-slot');
-			if (slot) return { parent: slot.parentElement, referenceNode: slot, mode: 'inline', fitToHeader: true };
+			if (slot) {
+				// The slot's cluster (slot, Share) and the title group are the two halves of a row,
+				// which sits in display: contents wrappers: fit against that row, not the cluster.
+				let fitRow = slot.parentElement.parentElement;
+				while (fitRow && fitRow !== header && getComputedStyle(fitRow).display === 'contents') fitRow = fitRow.parentElement;
+				return { parent: slot.parentElement, referenceNode: slot, mode: 'inline', fitToHeader: true, fitShare: true, fitRow };
+			}
 			if (!header) return null;
 			const ref = (header.querySelector('#session-activity-header-toggle-slot')
 				?? header.querySelector('[data-testid="wiggle-controls-actions-share"]'))
 				?.closest('[data-testid="chat-header"] > *');
-			return { parent: header, referenceNode: ref ?? null, mode: 'inline', fitToHeader: true };
+			return { parent: header, referenceNode: ref ?? null, mode: 'inline', fitToHeader: true, fitShare: true };
 		},
 	},
 	// Home: a flat flex row ending in the incognito link; we sit right before it.
@@ -200,6 +206,8 @@ const ButtonBar = {
 	// _fitToHeader). Insertion order is collapse order, so the last entry is the first to come back.
 	// Each maps to the button's width when it was collapsed, which is what restoring it will cost.
 	_overflowed: new Map(),
+	// Whether the current layout keeps the bar to a share of its row (`fitShare` on the anchor).
+	_fitShare: false,
 	_fitScope: null,
 	_fitScopeGroup: null,
 	_fitObservedHeader: null,
@@ -301,25 +309,47 @@ const ButtonBar = {
 	// claimed in the title group and lets it spill, and expects us to make room (see "How the two
 	// extensions coordinate" in common/README.md).
 	//
+	// A title cut short inside its own box is the case that misses: nothing spills, so in claude.ai's
+	// 2026-12 chat header (where the tracker's line hangs below the row) the title shrank to a couple
+	// of letters behind our buttons. Rather than measure the page's title, the bar keeps to a share
+	// of the row: with no free width left, it also collapses while it is wider than BAR_SHARE of the
+	// header. A row with slack is left alone, so a short title in a narrow window costs no buttons.
+	// Opt-in per layout too (`fitShare`): only the 2026-12 chat header has been measured for it.
+	//
 	// Opt-in per layout (`fitToHeader` on the anchor): only a header row shared with a title has
 	// something worth making room for, and other anchors sit inside small native button clusters
 	// where the row measurements mean nothing.
+
+	BAR_SHARE: 0.35,
 
 	_isHeaderFitMode(anchor) {
 		return anchor?.mode === 'inline' && anchor.fitToHeader === true && !isMobileLayout();
 	},
 
+	// The row's flex items besides our bar. A display: contents child is no item itself, its
+	// children are (claude.ai's 2026-12 chat header wraps several of its controls that way).
 	_headerRowChildren(header) {
-		return [...header.children].filter(child => {
-			if (child === this._container) return false;
+		return [...header.children].flatMap(child => {
+			if (child === this._container) return [];
 			const cs = getComputedStyle(child);
-			return cs.display !== 'none' && cs.display !== 'contents'
-				&& cs.position !== 'absolute' && cs.position !== 'fixed';
+			if (cs.display === 'contents') return this._headerRowChildren(child);
+			return cs.display !== 'none' && cs.position !== 'absolute' && cs.position !== 'fixed' ? [child] : [];
 		});
+	},
+
+	_headerInnerWidth(header) {
+		const cs = getComputedStyle(header);
+		return header.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+	},
+
+	// Width the bar may keep when the row is out of room.
+	_barBudget(header) {
+		return this._headerInnerWidth(header) * this.BAR_SHARE;
 	},
 
 	_headerOverflows(header) {
 		if (this._headerSlack(header) > 1) return false;
+		if (this._fitShare && this._container.getBoundingClientRect().width > this._barBudget(header) + 1) return true;
 		const rowHeight = header.clientHeight;
 		return this._headerRowChildren(header).some(child => {
 			if ((parseFloat(getComputedStyle(child).flexShrink) || 0) === 0) return false;
@@ -328,25 +358,41 @@ const ButtonBar = {
 		});
 	},
 
+	// The row the bar shares with the title. Usually the bar's parent; where the bar sits in a
+	// cluster of the page's own buttons (the desktop client), the anchor names the row around it.
+	_fitRow(anchor) {
+		return anchor?.fitRow ?? this._container?.parentElement ?? null;
+	},
+
 	// Width the row could still give up: its inner width minus everything that doesn't grow. A
 	// growing child (claude.ai's draggable spacer) is only soaking up leftover space, so it counts
-	// as free.
+	// as free. With `fitShare`, only an empty one does: the desktop client's title group grows, and
+	// how much of it is spare can't be told from outside, so that row always counts as full and the
+	// bar's share alone decides there.
 	_headerSlack(header) {
-		const cs = getComputedStyle(header);
-		const inner = header.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-		const gap = parseFloat(cs.columnGap) || 0;
-		const children = [...this._headerRowChildren(header), this._container];
+		const inner = this._headerInnerWidth(header);
+		const gap = parseFloat(getComputedStyle(header).columnGap) || 0;
+		const rowChildren = this._headerRowChildren(header);
+		// In a cluster, the bar's width is already part of the cluster's.
+		const children = rowChildren.some(child => child.contains(this._container)) ? rowChildren : [...rowChildren, this._container];
+		const isSpacer = child => child !== this._container && (parseFloat(getComputedStyle(child).flexGrow) || 0) > 0
+			&& (!this._fitShare || (child.childElementCount === 0 && !child.textContent.trim()));
 		const used = children
-			.filter(child => child === this._container || (parseFloat(getComputedStyle(child).flexGrow) || 0) === 0)
-			.reduce((sum, child) => sum + child.getBoundingClientRect().width, 0);
+			.filter(child => !isSpacer(child))
+			.reduce((sum, child) => {
+				// Margins too: claude.ai pulls the title's menu button in with a negative one.
+				const style = getComputedStyle(child);
+				return sum + child.getBoundingClientRect().width + (parseFloat(style.marginLeft) || 0) + (parseFloat(style.marginRight) || 0);
+			}, 0);
 		return inner - used - gap * Math.max(0, children.length - 1);
 	},
 
 	_fitToHeader() {
 		const container = this._container;
-		const header = container?.parentElement;
 		const layout = this._detectLayout();
 		const anchor = layout?.getAnchor();
+		const header = this._fitRow(anchor);
+		this._fitShare = anchor?.fitShare === true;
 		if (!header || !this._isHeaderFitMode(anchor)) {
 			if (this._overflowed.size > 0) {
 				this._overflowed.clear();
@@ -382,7 +428,12 @@ const ButtonBar = {
 			const [buttonClass, width] = [...this._overflowed].pop();
 			const moreButton = container.querySelector('.more-actions-button');
 			const freed = this._overflowed.size === 1 && moreButton ? moreButton.getBoundingClientRect().width + gap : 0;
-			if (this._headerSlack(header) + freed < width + gap) break;
+			// Room for it in the row (with slack to spare, or the row would count as full again and
+			// the share rule would take it straight back), or the bar still within its share with it.
+			const needed = width + gap - freed;
+			const fitsRow = this._headerSlack(header) > needed + 1;
+			const fitsShare = this._fitShare && container.getBoundingClientRect().width + needed <= this._barBudget(header);
+			if (!fitsRow && !fitsShare) break;
 			this._overflowed.delete(buttonClass);
 			this._syncButtons(layout.group);
 			if (this._headerOverflows(header)) {
@@ -396,7 +447,7 @@ const ButtonBar = {
 	// Re-fit as soon as the row changes rather than on the next 1s tick: on a resize, and when
 	// anything outside our own container is added, removed or retexted.
 	_observeHeaderForFit(anchor) {
-		const header = this._isHeaderFitMode(anchor) ? this._container?.parentElement : null;
+		const header = this._isHeaderFitMode(anchor) ? this._fitRow(anchor) : null;
 		if (header === this._fitObservedHeader) return;
 
 		this._fitResizeObserver?.disconnect();
