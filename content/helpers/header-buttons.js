@@ -46,6 +46,8 @@ const pageLayouts = {
 	// (empty) actions slot, with Share after it; we sit right before the slot.
 	chatHeader: {
 		group: 'chat',
+		// The bar keeps to a share of this header's row (see HEADER OVERFLOW).
+		fitShare: true,
 		match() {
 			return isChatPage() && !!document.querySelector('[data-testid="chat-header"]');
 		},
@@ -53,17 +55,15 @@ const pageLayouts = {
 			const header = document.querySelector('[data-testid="chat-header"]');
 			const slot = header?.querySelector('#dframe-header-actions-slot');
 			if (slot) {
-				// The slot's cluster (slot, Share) and the title group are the two halves of a row,
-				// which sits in display: contents wrappers: fit against that row, not the cluster.
-				let fitRow = slot.parentElement.parentElement;
-				while (fitRow && fitRow !== header && getComputedStyle(fitRow).display === 'contents') fitRow = fitRow.parentElement;
-				return { parent: slot.parentElement, referenceNode: slot, mode: 'inline', fitToHeader: true, fitShare: true, fitRow };
+				// The slot's cluster (slot, Share) and the title group are the two halves of a row:
+				// fit against that row, not the cluster.
+				return { parent: slot.parentElement, referenceNode: slot, mode: 'inline', fitToHeader: true, fitRow: slot.parentElement.parentElement };
 			}
 			if (!header) return null;
 			const ref = (header.querySelector('#session-activity-header-toggle-slot')
 				?? header.querySelector('[data-testid="wiggle-controls-actions-share"]'))
 				?.closest('[data-testid="chat-header"] > *');
-			return { parent: header, referenceNode: ref ?? null, mode: 'inline', fitToHeader: true, fitShare: true };
+			return { parent: header, referenceNode: ref ?? null, mode: 'inline', fitToHeader: true };
 		},
 	},
 	// Home: a flat flex row ending in the incognito link; we sit right before it.
@@ -209,8 +209,6 @@ const ButtonBar = {
 	_fullBarWidth: 0,
 	// The row width at which going back to the full bar last failed; not tried again until it grows.
 	_expandFailedAt: 0,
-	// Whether the current layout keeps the bar to a share of its row (`fitShare` on the anchor).
-	_fitShare: false,
 	_fitScope: null,
 	_fitScopeGroup: null,
 	_fitObservedHeader: null,
@@ -275,8 +273,7 @@ const ButtonBar = {
 		if (fitScope !== this._fitScope || layout.group !== this._fitScopeGroup) {
 			this._fitScope = fitScope;
 			this._fitScopeGroup = layout.group;
-			this._compact = false;
-			this._expandFailedAt = 0;
+			this._resetCompact();
 		}
 
 		this._syncButtons(layout.group);
@@ -288,7 +285,7 @@ const ButtonBar = {
 		}
 
 		this._observeHeaderForFit(anchor);
-		this._fitToHeader();
+		this._fitToHeader(layout, anchor);
 	},
 
 	// ======== HEADER OVERFLOW ========
@@ -304,8 +301,8 @@ const ButtonBar = {
 	// "Doesn't fit" means squeezed: the row has no free width left, and a row child that is allowed
 	// to shrink has content wider than its box, or has grown taller than the row. Both conditions
 	// matter. Some of claude.ai's own controls overflow their boxes by a few pixels as a matter of
-	// course (the new-chat page's actions slot does), and collapsing can't fix that - it would take
-	// every button away for nothing. A shrink-0 child was never squeezed by us, and a row with slack
+	// course (the new-chat page's actions slot does), and going compact can't fix that - it would take
+	// the buttons away for nothing. A shrink-0 child was never squeezed by us, and a row with slack
 	// isn't short of width.
 	//
 	// It sees an ellipsised title only if the ellipsis is on that child itself, so claude.ai's normal
@@ -319,11 +316,11 @@ const ButtonBar = {
 	// of letters behind our buttons. Rather than measure the page's title, the bar keeps to a share
 	// of the row: with no free width left, it also goes compact when it is wider than BAR_SHARE of the
 	// header. A row with slack is left alone, so a short title in a narrow window costs no buttons.
-	// Opt-in per layout too (`fitShare`): only the 2026-12 chat header has been measured for it.
 	//
-	// Opt-in per layout (`fitToHeader` on the anchor): only a header row shared with a title has
+	// Both are opt-in. `fitToHeader` on the anchor: only a header row shared with a title has
 	// something worth making room for, and other anchors sit inside small native button clusters
-	// where the row measurements mean nothing.
+	// where the row measurements mean nothing. `fitShare` on the layout: only the 2026-12 chat header
+	// has been measured for the share rule.
 
 	BAR_SHARE: 0.35,
 
@@ -352,9 +349,10 @@ const ButtonBar = {
 		return this._headerInnerWidth(header) * this.BAR_SHARE;
 	},
 
-	_headerOverflows(header) {
-		if (this._headerSlack(header) > 1) return false;
-		if (this._fitShare && this._container.getBoundingClientRect().width > this._barBudget(header) + 1) return true;
+	// share: whether the layout keeps the bar to a share of the row (`fitShare`).
+	_headerOverflows(header, share) {
+		if (this._headerSlack(header, share) > 1) return false;
+		if (share && this._container.getBoundingClientRect().width > this._barBudget(header) + 1) return true;
 		const rowHeight = header.clientHeight;
 		return this._headerRowChildren(header).some(child => {
 			if ((parseFloat(getComputedStyle(child).flexShrink) || 0) === 0) return false;
@@ -365,8 +363,11 @@ const ButtonBar = {
 
 	// The row the bar shares with the title. Usually the bar's parent; where the bar sits in a
 	// cluster of the page's own buttons (the desktop client), the anchor names the row around it.
+	// Never a display: contents wrapper, which is no row of its own.
 	_fitRow(anchor) {
-		return anchor?.fitRow ?? this._container?.parentElement ?? null;
+		let row = anchor?.fitRow ?? this._container?.parentElement ?? null;
+		while (row && getComputedStyle(row).display === 'contents') row = row.parentElement;
+		return row;
 	},
 
 	// Width the row could still give up: its inner width minus everything that doesn't grow. A
@@ -374,14 +375,14 @@ const ButtonBar = {
 	// as free. With `fitShare`, only an empty one does: the desktop client's title group grows, and
 	// how much of it is spare can't be told from outside, so that row always counts as full and the
 	// bar's share alone decides there.
-	_headerSlack(header) {
+	_headerSlack(header, share) {
 		const inner = this._headerInnerWidth(header);
 		const gap = parseFloat(getComputedStyle(header).columnGap) || 0;
 		const rowChildren = this._headerRowChildren(header);
 		// In a cluster, the bar's width is already part of the cluster's.
 		const children = rowChildren.some(child => child.contains(this._container)) ? rowChildren : [...rowChildren, this._container];
 		const isSpacer = child => child !== this._container && (parseFloat(getComputedStyle(child).flexGrow) || 0) > 0
-			&& (!this._fitShare || (child.childElementCount === 0 && !child.textContent.trim()));
+			&& (!share || (child.childElementCount === 0 && !child.textContent.trim()));
 		const used = children
 			.filter(child => !isSpacer(child))
 			.reduce((sum, child) => {
@@ -392,15 +393,19 @@ const ButtonBar = {
 		return inner - used - gap * Math.max(0, children.length - 1);
 	},
 
-	_fitToHeader() {
+	_resetCompact() {
+		this._compact = false;
+		this._expandFailedAt = 0;
+	},
+
+	// The tick passes what it already looked up; the observers don't have it.
+	_fitToHeader(layout = this._detectLayout(), anchor = layout?.getAnchor()) {
 		const container = this._container;
-		const layout = this._detectLayout();
-		const anchor = layout?.getAnchor();
 		const header = this._fitRow(anchor);
-		this._fitShare = anchor?.fitShare === true;
+		const share = layout?.fitShare === true;
 		if (!header || !this._isHeaderFitMode(anchor)) {
 			if (this._compact) {
-				this._compact = false;
+				this._resetCompact();
 				if (layout) this._syncButtons(layout.group);
 			}
 			return;
@@ -413,7 +418,7 @@ const ButtonBar = {
 		};
 
 		if (!this._compact) {
-			if (!this._headerOverflows(header)) return;
+			if (!this._headerOverflows(header, share)) return;
 			this._fullBarWidth = barWidth();
 			this._expandFailedAt = 0;
 			goCompact();
@@ -427,12 +432,12 @@ const ButtonBar = {
 		// wider.
 		const rowWidth = this._headerInnerWidth(header);
 		if (rowWidth <= this._expandFailedAt) return;
-		const fitsRow = this._headerSlack(header) > this._fullBarWidth - barWidth() + 1;
-		const fitsShare = this._fitShare && this._fullBarWidth <= this._barBudget(header);
+		const fitsRow = this._headerSlack(header, share) > this._fullBarWidth - barWidth() + 1;
+		const fitsShare = share && this._fullBarWidth <= this._barBudget(header);
 		if (!fitsRow && !fitsShare) return;
 		this._compact = false;
 		this._syncButtons(layout.group);
-		if (this._headerOverflows(header)) {
+		if (this._headerOverflows(header, share)) {
 			this._expandFailedAt = rowWidth;
 			goCompact();
 		}
@@ -451,7 +456,7 @@ const ButtonBar = {
 
 		this._fitResizeObserver ??= new ResizeObserver(() => this._scheduleFit());
 		this._fitMutationObserver ??= new MutationObserver(records => {
-			// Our own collapses and restores mutate the container; reacting to them would loop.
+			// Going compact and back mutates our own container; reacting to that would loop.
 			if (records.some(r => !this._container?.contains(r.target))) this._scheduleFit();
 		});
 		this._fitResizeObserver.observe(header);
@@ -519,6 +524,8 @@ const ButtonBar = {
 		const container = this._container;
 		const isMobile = isMobileLayout();
 		const isChatGroup = group === 'chat';
+		// Non-forced buttons go to the "More actions" menu: on phones in a chat, and in a compact bar.
+		const useMenu = isMobile && isChatGroup || this._compact;
 
 		// Remove buttons that don't belong to the current group - from the bar and from the menu, or
 		// the menu keeps offering the previous page's actions.
@@ -537,7 +544,7 @@ const ButtonBar = {
 
 			// Mobile handling: on chat pages, non-forced buttons go to "More actions" modal. The same
 			// when the header had no room for the full bar (see _fitToHeader).
-			if ((isMobile && isChatGroup || this._compact) && !reg.forceDisplayOnMobile) {
+			if (useMenu && !reg.forceDisplayOnMobile) {
 				// Remove from container if it exists
 				const existing = container.querySelector('.' + buttonClass);
 				if (existing) existing.remove();
@@ -579,7 +586,7 @@ const ButtonBar = {
 		}
 
 		// Handle "More actions" button for mobile on chat pages, or for a compact bar
-		if ((isMobile && isChatGroup || this._compact) && this._mobileModalButtons.length > 0) {
+		if (useMenu && this._mobileModalButtons.length > 0) {
 			if (!container.querySelector('.more-actions-button')) {
 				const moreButton = createClaudeButton(`
 					<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
