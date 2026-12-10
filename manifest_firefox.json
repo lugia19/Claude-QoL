@@ -83,6 +83,7 @@
 				"content/main/tts-interceptor.js",
 				"content/main/full-load.js",
 				"content/main/project-prefix.js",
+				"content/main/model-keeper.js",
 				"content/main/phantom-messages.js",
 				"content/main/branch-arrows.js",
 				"content/main/jump-view.js",
