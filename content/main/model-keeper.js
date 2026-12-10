@@ -1,26 +1,24 @@
 // model-keeper.js (MAIN world, document_start, after bard-host.js)
-// Keeps a chat on Sonnet 4.6 (one of the extra models, extra-models.js). The server moves such a
-// chat to Sonnet 5.5 when a follow-up turn starts (issue #129; Opus 4.5 and Haiku 4.5 are left
-// alone), unless that turn comes with the chat's thinking or effort setting: in the send's own
-// settings_update, or in an update_conversation_settings since the previous turn. The values the
-// chat already has are enough. So this adds them to every follow-up send. Measured 2026-12-10 with
-// throwaway chats; changing the model away and back (set_conversation_model) does not help.
+// Keeps a chat on Sonnet 4.6 (one of the extra models, extra-models.js), which the server moves to
+// Sonnet 5.5 after its first reply (issue #129; Opus 4.5 and Haiku 4.5 are left alone).
 //
-// The chat's model and settings come from its StreamTimeline. A creating send (the only send the
-// page puts a model on) needs nothing.
+// Merged experience: the move happens when a follow-up turn starts, unless the turn comes with the
+// chat's thinking or effort setting (the values it already has are enough). So those are added to
+// every follow-up send, from what the chat's StreamTimeline last showed.
 //
-// Legacy accounts (free plans; /completion instead of the RPCs) lose the model differently: the
-// first reply comes from Sonnet 4.6, but the conversation is stored as Sonnet 5.5, so the page shows
-// and sends that from then on. The server still answers a follow-up on the model its request names.
-// So the chats the page last sent on Sonnet 4.6 are remembered (localStorage), and their model is
-// put back in the conversation GETs the page reads; the page then keeps showing and sending it. A
-// send on any other model (the user picked one) forgets the chat.
+// Legacy accounts (free plans, /completion): the conversation is stored as Sonnet 5.5 right after
+// the first reply, so the page shows and sends that, though the server still answers on the model a
+// request names. So the chats the page last sent on Sonnet 4.6 are remembered (localStorage) and
+// their model is put back in the conversation GETs the page reads. A send on another model (the
+// user picked one) forgets the chat.
 (function () {
 	'use strict';
 
 	const log = createLogger('ModelKeeper');
 
 	const KEPT_MODELS = new Set(['claude-sonnet-4-6']);
+
+	// ======== merged experience ========
 
 	const chats = new Map(); // conversation id -> { model, thinking, effort }, as last seen on its stream
 
@@ -36,6 +34,7 @@
 
 	QolBardHost.onSend(function keepModelOnSend(send, ctx) {
 		const chat = chats.get(ctx.conversationId);
+		// A send with a model is the one that creates the chat: nothing to keep yet.
 		if (send.model?.identifier || !chat || !KEPT_MODELS.has(chat.model)) return false;
 		if (!chat.thinking && !chat.effort) {
 			log.warn(`no settings known for ${ctx.conversationId}: it may leave ${chat.model}`);
@@ -74,6 +73,7 @@
 		} catch (e) { /* storage unavailable: the chat is not kept */ }
 	}
 
+	// Not awaited by the send: the page reads the conversation back only after the reply.
 	async function noteLegacySend(conversationId, init) {
 		try {
 			const model = (await ClaudeExtNet.readJsonRequestBody(init))?.model;
@@ -83,7 +83,7 @@
 		}
 	}
 
-	async function withKeptModel(response, conversationId, model) {
+	async function withKeptModel(response, model) {
 		if (!response.ok) return response;
 		try {
 			const data = await response.clone().json();
@@ -91,22 +91,25 @@
 			data.model = model;
 			return ClaudeExtNet.jsonResponse(response, data);
 		} catch (e) {
-			log.warn(`could not put ${model} back on ${conversationId}:`, e);
+			log.warn(`could not put ${model} back on a conversation:`, e);
 			return response;
 		}
 	}
 
 	const previousFetch = window.fetch;
-	window.fetch = async function (input, init) {
+	window.fetch = function (input, init) {
 		const url = ClaudeExtNet.getFetchUrl(input);
-		const { conversationId } = ClaudeExtNet.getApiIds(url);
-		if (!conversationId) return previousFetch.apply(this, arguments);
-		const method = ClaudeExtNet.getFetchMethod(input, init);
-		if (method === 'POST' && ClaudeExtNet.isCompletionUrl(url, { retry: true }) && init?.body != null) {
-			await noteLegacySend(conversationId, init);
-		} else if (method === 'GET' && new URL(url).pathname.endsWith(`/chat_conversations/${conversationId}`)) {
-			const model = readKept()[conversationId];
-			if (model) return withKeptModel(await previousFetch.apply(this, arguments), conversationId, model);
+		const conversationId = url.includes('/chat_conversations/') ? ClaudeExtNet.getApiIds(url).conversationId : null;
+		if (conversationId) {
+			const method = ClaudeExtNet.getFetchMethod(input, init);
+			// A string or bytes body only: reading a stream body would consume it.
+			const readable = typeof init?.body === 'string' || init?.body instanceof ArrayBuffer || ArrayBuffer.isView(init?.body);
+			if (method === 'POST' && readable && ClaudeExtNet.isCompletionUrl(url, { retry: true })) {
+				noteLegacySend(conversationId, init);
+			} else if (method === 'GET' && new URL(url).pathname.endsWith(`/chat_conversations/${conversationId}`)) {
+				const model = readKept()[conversationId];
+				if (model) return previousFetch.apply(this, arguments).then(response => withKeptModel(response, model));
+			}
 		}
 		return previousFetch.apply(this, arguments);
 	};
