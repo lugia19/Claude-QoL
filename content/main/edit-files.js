@@ -698,6 +698,41 @@
 	}
 	//#endregion
 
+	//#region Queued messages
+	// A message sent while Claude is still answering waits in claude.ai's queue ("Send now" under it,
+	// Message.send_state SEND_STATE_QUEUED) and isn't in the conversation until it goes out, so Advanced
+	// Edit can't find it. Its row has the native edit button all the same, so ours would show too: a
+	// style rule hides it on those rows (user rows are keyed by their message id, see message-ui.js),
+	// kept in step with the stream. NOT_SENT messages aren't in the conversation either.
+	const UNSENT_STATES = new Set(['SEND_STATE_QUEUED', 'SEND_STATE_NOT_SENT']);
+	const unsentByConversation = new Map(); // conversationId -> Set of message ids
+	const unsentStyle = document.createElement('style');
+
+	function updateUnsentStyle() {
+		const ids = [...unsentByConversation.values()].flatMap(ids => [...ids]);
+		unsentStyle.textContent = ids.length === 0 ? '' : ids
+			.map(id => `[data-turn-key="${CSS.escape(id)}"] .advanced-edit-button`)
+			.join(',\n') + ' { display: none !important; }';
+		if (!unsentStyle.isConnected) (document.head ?? document.documentElement).appendChild(unsentStyle);
+	}
+
+	QolBardHost.observe(function trackUnsentMessages(event, ctx) {
+		const update = event.update;
+		if (!update || !ctx.conversationId) return;
+		const previous = unsentByConversation.get(ctx.conversationId);
+		const unsent = update.replace_all_state || !previous ? new Set() : new Set(previous);
+		// Updates carry whole messages, so one without the state has been sent.
+		for (const message of update.messages ?? []) {
+			if (UNSENT_STATES.has(message.send_state)) unsent.add(message.id);
+			else unsent.delete(message.id);
+		}
+		for (const id of update.deleted_message_ids ?? []) unsent.delete(id);
+		if ([...unsent].join() === [...(previous ?? [])].join()) return;
+		unsentByConversation.set(ctx.conversationId, unsent);
+		updateUnsentStyle();
+	}, { label: 'advanced-edit-unsent' });
+	//#endregion
+
 	//#region Send rewriting
 	// claude.ai's own edit (submitted by autoSubmitEditWithText) goes out as a PerformAction
 	// send_message, which the interceptor host hands to this patch before it leaves.
