@@ -202,10 +202,13 @@ const ButtonBar = {
 	_pollInterval: null,
 	_container: null,
 	_currentGroup: null,
-	// Buttons moved into the "More actions" menu because the header ran out of width (see
-	// _fitToHeader). Insertion order is collapse order, so the last entry is the first to come back.
-	// Each maps to the button's width when it was collapsed, which is what restoring it will cost.
-	_overflowed: new Map(),
+	// Compact: the header ran out of width, so the bar shows what a phone shows (the buttons that
+	// are forced on mobile, and "More actions" for the rest). See _fitToHeader.
+	_compact: false,
+	// The bar's width just before it went compact: what the row needs to have room for again.
+	_fullBarWidth: 0,
+	// The row width at which going back to the full bar last failed; not tried again until it grows.
+	_expandFailedAt: 0,
 	// Whether the current layout keeps the bar to a share of its row (`fitShare` on the anchor).
 	_fitShare: false,
 	_fitScope: null,
@@ -265,15 +268,15 @@ const ButtonBar = {
 		// A layout that anchors in a row claude.ai keeps but hides opts in to showing our buttons there.
 		this._container.style.visibility = anchor.reveal ? 'visible' : '';
 
-		// What overflowed belongs to one header on one page type. Going straight from one fitted
-		// header to another (two page types with narrow headers) keeps us in fit mode throughout,
-		// so nothing else would clear it, and the next page would start with the last page's buttons
-		// hidden - some of which it doesn't even have.
+		// Compact belongs to one header on one page type. Going straight from one fitted header to
+		// another (two page types with narrow headers) keeps us in fit mode throughout, so nothing
+		// else would clear it, and the next page would start compact on the last page's measurements.
 		const fitScope = this._container.parentElement;
 		if (fitScope !== this._fitScope || layout.group !== this._fitScopeGroup) {
 			this._fitScope = fitScope;
 			this._fitScopeGroup = layout.group;
-			this._overflowed.clear();
+			this._compact = false;
+			this._expandFailedAt = 0;
 		}
 
 		this._syncButtons(layout.group);
@@ -293,8 +296,10 @@ const ButtonBar = {
 	// actions, and anything other extensions put there. In a narrow window that row runs out of
 	// width, and the title group is the only thing in it allowed to shrink. A narrow desktop window (a
 	// side panel open, a half-screen window) isn't a mobile layout (see isMobileLayout), so all the
-	// buttons stayed and squeezed the title to nothing. So collapse buttons into the "More actions"
-	// menu, rightmost first, while anything in the row doesn't fit.
+	// buttons stayed and squeezed the title to nothing. So when something in the row doesn't fit, the
+	// bar goes compact: what a phone shows, with the rest in the "More actions" menu. All at once
+	// rather than button by button: the page's own controls can take most of a narrow row (the
+	// desktop client's do), and giving up one button at a time left the title unreadable anyway.
 	//
 	// "Doesn't fit" means squeezed: the row has no free width left, and a row child that is allowed
 	// to shrink has content wider than its box, or has grown taller than the row. Both conditions
@@ -312,7 +317,7 @@ const ButtonBar = {
 	// A title cut short inside its own box is the case that misses: nothing spills, so in claude.ai's
 	// 2026-12 chat header (where the tracker's line hangs below the row) the title shrank to a couple
 	// of letters behind our buttons. Rather than measure the page's title, the bar keeps to a share
-	// of the row: with no free width left, it also collapses while it is wider than BAR_SHARE of the
+	// of the row: with no free width left, it also goes compact when it is wider than BAR_SHARE of the
 	// header. A row with slack is left alone, so a short title in a narrow window costs no buttons.
 	// Opt-in per layout too (`fitShare`): only the 2026-12 chat header has been measured for it.
 	//
@@ -394,53 +399,42 @@ const ButtonBar = {
 		const header = this._fitRow(anchor);
 		this._fitShare = anchor?.fitShare === true;
 		if (!header || !this._isHeaderFitMode(anchor)) {
-			if (this._overflowed.size > 0) {
-				this._overflowed.clear();
+			if (this._compact) {
+				this._compact = false;
 				if (layout) this._syncButtons(layout.group);
 			}
 			return;
 		}
 
-		const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
-		const collapsible = () => [...container.querySelectorAll('button')]
-			// A button that isn't rendered (hidden by its own feature) frees nothing by collapsing.
-			.filter(btn => !btn.classList.contains('more-actions-button') && btn.getBoundingClientRect().width > 0)
-			.map(btn => [...this._registrations.keys()].find(cls => btn.classList.contains(cls)))
-			.filter(Boolean);
-
-		// Collapse, rightmost first, until the row fits or there is nothing left to collapse.
-		let changed = false;
-		while (this._headerOverflows(header)) {
-			const visible = collapsible();
-			if (visible.length === 0) break;
-			const buttonClass = visible[visible.length - 1];
-			const width = container.querySelector('.' + buttonClass).getBoundingClientRect().width;
-			this._overflowed.set(buttonClass, width);
+		const barWidth = () => container.getBoundingClientRect().width;
+		const goCompact = () => {
+			this._compact = true;
 			this._syncButtons(layout.group);
-			changed = true;
+		};
+
+		if (!this._compact) {
+			if (!this._headerOverflows(header)) return;
+			this._fullBarWidth = barWidth();
+			this._expandFailedAt = 0;
+			goCompact();
+			return;
 		}
 
-		// Restore, last collapsed first, only when the row has room for the button - and, when it is
-		// the last one out, counting the "More actions" button it lets us drop. The width test is what
-		// keeps this from flapping: without it we would restore into an overflow, collapse again on the
-		// next check, and repeat. Checked again afterwards in case the estimate was wrong.
-		while (!changed && this._overflowed.size > 0) {
-			const [buttonClass, width] = [...this._overflowed].pop();
-			const moreButton = container.querySelector('.more-actions-button');
-			const freed = this._overflowed.size === 1 && moreButton ? moreButton.getBoundingClientRect().width + gap : 0;
-			// Room for it in the row (with slack to spare, or the row would count as full again and
-			// the share rule would take it straight back), or the bar still within its share with it.
-			const needed = width + gap - freed;
-			const fitsRow = this._headerSlack(header) > needed + 1;
-			const fitsShare = this._fitShare && container.getBoundingClientRect().width + needed <= this._barBudget(header);
-			if (!fitsRow && !fitsShare) break;
-			this._overflowed.delete(buttonClass);
-			this._syncButtons(layout.group);
-			if (this._headerOverflows(header)) {
-				this._overflowed.set(buttonClass, width);
-				this._syncButtons(layout.group);
-				break;
-			}
+		// Back to the full bar only when the row has room for it (with slack to spare, or the row
+		// would count as full again and the share rule would compact it straight back), or the full
+		// bar is within its share. The width tests are what keep this from flapping. Checked again
+		// afterwards in case the estimate was wrong; a row that failed isn't tried again until it is
+		// wider.
+		const rowWidth = this._headerInnerWidth(header);
+		if (rowWidth <= this._expandFailedAt) return;
+		const fitsRow = this._headerSlack(header) > this._fullBarWidth - barWidth() + 1;
+		const fitsShare = this._fitShare && this._fullBarWidth <= this._barBudget(header);
+		if (!fitsRow && !fitsShare) return;
+		this._compact = false;
+		this._syncButtons(layout.group);
+		if (this._headerOverflows(header)) {
+			this._expandFailedAt = rowWidth;
+			goCompact();
 		}
 	},
 
@@ -541,9 +535,9 @@ const ButtonBar = {
 			// Check if this button should appear on this page type
 			if (!reg.pages.includes(group)) continue;
 
-			// Mobile handling: on chat pages, non-forced buttons go to "More actions" modal. So does
-			// anything the header had no room for (see _fitToHeader).
-			if ((isMobile && isChatGroup && !reg.forceDisplayOnMobile) || this._overflowed.has(buttonClass)) {
+			// Mobile handling: on chat pages, non-forced buttons go to "More actions" modal. The same
+			// when the header had no room for the full bar (see _fitToHeader).
+			if ((isMobile && isChatGroup || this._compact) && !reg.forceDisplayOnMobile) {
 				// Remove from container if it exists
 				const existing = container.querySelector('.' + buttonClass);
 				if (existing) existing.remove();
@@ -584,8 +578,8 @@ const ButtonBar = {
 			}
 		}
 
-		// Handle "More actions" button for mobile on chat pages, or for whatever the header overflowed
-		if ((isMobile && isChatGroup || this._overflowed.size > 0) && this._mobileModalButtons.length > 0) {
+		// Handle "More actions" button for mobile on chat pages, or for a compact bar
+		if ((isMobile && isChatGroup || this._compact) && this._mobileModalButtons.length > 0) {
 			if (!container.querySelector('.more-actions-button')) {
 				const moreButton = createClaudeButton(`
 					<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
@@ -675,7 +669,7 @@ const ButtonBar = {
 		const list = document.createElement('div');
 		list.className = 'space-y-2';
 
-		// In bar order: header overflow adds entries rightmost first.
+		// In bar order.
 		const barIndex = cls => {
 			const i = this.BUTTON_PRIORITY.indexOf(cls);
 			return i === -1 ? this.BUTTON_PRIORITY.length : i;
