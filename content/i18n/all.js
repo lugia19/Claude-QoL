@@ -364,6 +364,7 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['en'] ??= {}, {
 	"settings.tool_images_hint": "Shows the images that tools return (image generators, MCP servers) full size instead of as small thumbnails.",
 	"settings.message_arrows": "Show up/down arrows on your messages",
 	"settings.message_arrows_hint": "The arrows next to the copy button that jump to your previous or next message.",
+	"settings.save_reload": "Save & Reload",
 	"settings.sidebar_items": "Sidebar links",
 	"settings.sidebar_items_hint": "Turn off the links you don't want in the sidebar.",
 

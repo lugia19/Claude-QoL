@@ -72,8 +72,13 @@
 
 		return {
 			element: section,
-			save: () => settingsRegistry.set(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS,
-				inputs.filter(({ input }) => !input.checked).map(({ key }) => key)),
+			// True when the hidden links changed.
+			save: async () => {
+				const next = inputs.filter(({ input }) => !input.checked).map(({ key }) => key);
+				if (next.join() === hidden.join()) return false;
+				await settingsRegistry.set(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS, next);
+				return true;
+			},
 		};
 	}
 
@@ -114,7 +119,7 @@
 		const modal = new ClaudeModal(localize('shared.extension_settings'), content);
 		if (sidebar) widenModal(modal);
 		modal.addCancel();
-		modal.addConfirm(localize('common.save'), async () => {
+		modal.addConfirm(localize('settings.save_reload'), async () => {
 			const value = select.value;
 			setLanguageOverride(value);
 			let changed = value !== current;
@@ -125,7 +130,7 @@
 				await writeMirror(t, checked);
 				changed = true;
 			}
-			await sidebar?.save();
+			if (await sidebar?.save()) changed = true;
 			// Everything here is applied when the page loads, so reload for it to show.
 			if (changed) location.reload();
 		});

@@ -714,7 +714,16 @@
 	}
 	// #endregion
 
-	async function initialize() {
+	const hideArrowsStyle = document.createElement('style');
+	hideArrowsStyle.textContent = '.nav-up-button, .nav-down-button { display: none !important; }';
+
+	async function applyMessageArrowsSetting(show) {
+		show ??= await settingsRegistry.get(SETTINGS_KEYS.NAVIGATION.MESSAGE_ARROWS);
+		if (show) hideArrowsStyle.remove();
+		else if (!hideArrowsStyle.isConnected) (document.head ?? document.documentElement).appendChild(hideArrowsStyle);
+	}
+
+	function initialize() {
 		injectTreeStyles();
 		watchVersionBanners();
 		blockSendingWhileJumped();
@@ -732,8 +741,10 @@
 			pages: ['chat'],
 		});
 
-		// Off in Extension settings: saving there reloads the page, so reading it once is enough.
-		if (!await settingsRegistry.get(SETTINGS_KEYS.NAVIGATION.MESSAGE_ARROWS)) return;
+		// The arrows are always added and hidden by a style rule while they're off in Extension
+		// settings, so the switch applies at once (in every tab), whenever the buttons get added.
+		applyMessageArrowsSetting();
+		settingsRegistry.onChange(SETTINGS_KEYS.NAVIGATION.MESSAGE_ARROWS, (show) => applyMessageArrowsSetting(show));
 		MessageButtonBar.register({
 			buttonClass: 'nav-up-button',
 			target: 'user',
