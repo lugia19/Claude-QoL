@@ -127,13 +127,14 @@
 	}
 
 	// A stack of coins with one more, the same size, dropping onto it: tilted, leaning back over the stack,
-	// its lower edge resting on the top coin.
+	// its lower edge just touching the top coin
+	// (the outlines meet without crossing).
 	function createTokenButton() {
 		const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-			<ellipse cx="10" cy="13" rx="6" ry="2.2"></ellipse>
-			<path d="M4 13v3a6 2.2 0 0 0 12 0v-3"></path>
-			<path d="M4 16v3a6 2.2 0 0 0 12 0v-3"></path>
-			<g transform="translate(11.44 5.15) rotate(35)">
+			<ellipse cx="10" cy="14.6" rx="6" ry="2.2"></ellipse>
+			<path d="M4 14.6v3a6 2.2 0 0 0 12 0v-3"></path>
+			<path d="M4 17.6v3a6 2.2 0 0 0 12 0v-3"></path>
+			<g transform="translate(11.44 4.75) rotate(35)">
 				<ellipse rx="6" ry="2.2"></ellipse>
 				<path d="M-6 0v3a6 2.2 0 0 0 12 0V0"></path>
 			</g>
