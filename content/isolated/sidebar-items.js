@@ -27,7 +27,11 @@ const listSidebarItems = (function () {
 		return itemKey(link);
 	}
 
-	function listSidebarItems() {
+	// The links as last seen, for when the sidebar isn't drawn (collapsed, or still loading): the
+	// settings would otherwise offer only the hidden ones, by path. claude.ai origin, per browser.
+	const CACHE_KEY = 'claude_qol_sidebar_items';
+
+	function readLiveItems() {
 		const nav = document.querySelector(SIDEBAR_NAV);
 		if (!nav) return [];
 		const items = [];
@@ -40,6 +44,35 @@ const listSidebarItems = (function () {
 		}
 		return items;
 	}
+
+	function rememberItems(items) {
+		try {
+			const json = JSON.stringify(items);
+			if (items.length && localStorage.getItem(CACHE_KEY) !== json) localStorage.setItem(CACHE_KEY, json);
+		} catch { /* storage blocked: the live list still works */ }
+	}
+
+	function rememberedItems() {
+		try {
+			const items = JSON.parse(localStorage.getItem(CACHE_KEY) || '[]');
+			return Array.isArray(items) ? items.filter(item => typeof item?.key === 'string' && typeof item.label === 'string') : [];
+		} catch {
+			return [];
+		}
+	}
+
+	// The sidebar's links: the live ones when it's drawn, else the ones last seen.
+	function listSidebarItems() {
+		const live = readLiveItems();
+		if (live.length) {
+			rememberItems(live);
+			return live;
+		}
+		return rememberedItems();
+	}
+
+	// Keep the remembered list current while the sidebar is open.
+	setInterval(() => rememberItems(readLiveItems()), 5000);
 
 	const style = document.createElement('style');
 
