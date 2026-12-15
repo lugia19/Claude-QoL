@@ -4,7 +4,8 @@
 // (content/main/full-load.js), "Show project names in chat titles" (content/main/project-prefix.js),
 // "Show tool images full size" (content/isolated/tool-images.js), the up/down arrows on your
 // messages (content/isolated/navigation.js), which sidebar links to show
-// (content/isolated/sidebar-items.js), and the debug-log viewer. Opened from the gear, or the toolbar icon.
+// (content/isolated/sidebar-items.js), and the debug-log viewer. Opened from the gear; the toolbar
+// icon's popup (popup/popup.js) shows the same settings through this file.
 (function () {
 	'use strict';
 
@@ -43,52 +44,79 @@
 		parent.appendChild(hint);
 	}
 
-	// One switch per nav link in the sidebar (sidebar-items.js), plus any hidden one that isn't there
-	// right now (another layout, or a link claude.ai dropped), so it can always be shown again. Applied
-	// live by sidebar-items.js: no reload needed. Null when there's nothing to offer.
-	async function buildSidebarSection() {
+	// ======== Reading and saving (shared by the gear's modal and the toolbar popup) ========
+
+	// The current values, plus the sidebar's nav links (sidebar-items.js) and any hidden link that isn't
+	// there right now (another layout, or a link claude.ai dropped), so it can always be shown again.
+	async function readSettings() {
 		const hidden = await settingsRegistry.get(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS);
-		const items = listSidebarItems();
+		const sidebar = listSidebarItems();
 		for (const key of hidden) {
-			if (!items.some(item => item.key === key)) items.push({ key, label: key });
+			if (!sidebar.some(item => item.key === key)) sidebar.push({ key, label: key });
 		}
-		if (!items.length) return null;
-
-		const section = document.createElement('div');
-		const label = document.createElement('label');
-		label.className = CLAUDE_CLASSES.LABEL;
-		label.textContent = localize('settings.sidebar_items');
-		section.appendChild(label);
-		addHint(section, 'settings.sidebar_items_hint', 'mb-2');
-
-		const list = document.createElement('div');
-		list.className = 'flex flex-col gap-2';
-		const inputs = items.map(item => {
-			const toggle = createClaudeToggle(item.label, !hidden.includes(item.key), null);
-			list.appendChild(toggle.container);
-			return { key: item.key, input: toggle.input };
-		});
-		section.appendChild(list);
-
 		return {
-			element: section,
-			// True when the hidden links changed.
-			save: async () => {
-				const next = inputs.filter(({ input }) => !input.checked).map(({ key }) => key);
-				if (next.join() === hidden.join()) return false;
-				await settingsRegistry.set(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS, next);
-				return true;
-			},
+			language: getLanguageOverride(),
+			toggles: await Promise.all(TOGGLES.map(async t => ({ key: t.setting.key, value: !!await settingsRegistry.get(t.setting) }))),
+			sidebar: sidebar.map(item => ({ ...item, shown: !hidden.includes(item.key) })),
 		};
 	}
 
-	// The open settings modal, so a second click (gear or toolbar icon) doesn't stack another one.
+	// Saves what differs from the stored values: { language, toggles: { key: bool }, hiddenSidebar: [key] }.
+	// True if anything changed. Everything here applies when the page loads, so the caller reloads then.
+	async function applySettings({ language, toggles = {}, hiddenSidebar = null }) {
+		let changed = false;
+		if (typeof language === 'string' && language !== getLanguageOverride()) {
+			setLanguageOverride(language);
+			changed = true;
+		}
+		for (const t of TOGGLES) {
+			const next = toggles[t.setting.key];
+			if (typeof next !== 'boolean' || next === !!await settingsRegistry.get(t.setting)) continue;
+			await settingsRegistry.set(t.setting, next);
+			await writeMirror(t, next);
+			changed = true;
+		}
+		if (Array.isArray(hiddenSidebar)) {
+			const before = await settingsRegistry.get(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS);
+			if ([...hiddenSidebar].sort().join() !== [...before].sort().join()) {
+				await settingsRegistry.set(SETTINGS_KEYS.SIDEBAR.HIDDEN_ITEMS, hiddenSidebar);
+				changed = true;
+			}
+		}
+		return changed;
+	}
+
+	// Everything the popup (popup/popup.js) shows, labels included in this page's UI language.
+	async function describeForPopup() {
+		const values = await readSettings();
+		return {
+			...values,
+			labels: {
+				title: localize('shared.extension_settings'),
+				language: localize('lang.label'),
+				sidebar: localize('settings.sidebar_items'),
+				sidebarHint: localize('settings.sidebar_items_hint'),
+				save: localize('settings.save_reload'),
+				logs: localize('shared.view_debug_logs'),
+				kofi: localize('shared.notif.kofi_alt'),
+			},
+			languages: [
+				{ value: '', label: localize('shared.lang_auto') },
+				...I18N_LOCALES.map(l => ({ value: l, label: LANGUAGE_NATIVE_NAMES[l] })),
+			],
+			toggles: values.toggles.map((toggle, i) => ({ ...toggle, label: localize(TOGGLES[i].label), hint: localize(TOGGLES[i].hint) })),
+			locale: currentLocale(),
+		};
+	}
+
+	// ======== The gear's modal ========
+
+	// The open settings modal, so a second click doesn't stack another one.
 	let openModal = null;
 
 	async function showSettingsModal() {
 		if (openModal?.isVisible) return;
-		const current = getLanguageOverride();
-		const toggles = await Promise.all(TOGGLES.map(async t => ({ t, before: await settingsRegistry.get(t.setting) })));
+		const values = await readSettings();
 
 		const general = document.createElement('div');
 		const label = document.createElement('label');
@@ -101,23 +129,20 @@
 
 		const display = document.createElement('div');
 		display.className = 'border-t border-border-300 mt-4';
-		for (const row of toggles) {
-			row.input = addToggle(display, row.t.label, row.t.hint, row.before).input;
-		}
+		const toggleInputs = TOGGLES.map((t, i) => addToggle(display, t.label, t.hint, values.toggles[i].value).input);
 		general.appendChild(display);
 
 		const logsButton = createClaudeButton(localize('shared.view_debug_logs'), 'secondary', openDebugLogs);
 		logsButton.style.marginTop = '16px';
 		general.appendChild(logsButton);
 
-		// The developer's Ko-fi, where the toolbar icon used to go (common/ui/cards.js has the link and image).
+		// The developer's Ko-fi (common/ui/cards.js has the link and image). No focus ring: the modal can
+		// open with focus landing on it.
 		const kofi = document.createElement('a');
 		kofi.href = KOFI_URL;
 		kofi.target = '_blank';
 		kofi.rel = 'noopener';
-		kofi.style.display = 'block';
-		kofi.style.marginTop = '16px';
-		kofi.style.width = 'fit-content';
+		Object.assign(kofi.style, { display: 'block', marginTop: '16px', width: 'fit-content', outline: 'none' });
 		const kofiImage = document.createElement('img');
 		kofiImage.src = chrome.runtime.getURL(CARD_ASSETS.kofi);
 		kofiImage.alt = localize('shared.notif.kofi_alt');
@@ -127,33 +152,42 @@
 		kofi.appendChild(kofiImage);
 		general.appendChild(kofi);
 
-		// The sidebar links get a column of their own, when there are any.
+		// The sidebar links get a column of their own, when there are any. Applied live by
+		// sidebar-items.js once saved.
 		let content = general;
-		const sidebar = await buildSidebarSection();
-		if (sidebar) {
+		let sidebarInputs = [];
+		if (values.sidebar.length) {
+			const section = document.createElement('div');
+			const sidebarLabel = document.createElement('label');
+			sidebarLabel.className = CLAUDE_CLASSES.LABEL;
+			sidebarLabel.textContent = localize('settings.sidebar_items');
+			section.appendChild(sidebarLabel);
+			addHint(section, 'settings.sidebar_items_hint', 'mb-2');
+			const list = document.createElement('div');
+			list.className = 'flex flex-col gap-2';
+			sidebarInputs = values.sidebar.map(item => {
+				const toggle = createClaudeToggle(item.label, item.shown, null);
+				list.appendChild(toggle.container);
+				return { key: item.key, input: toggle.input };
+			});
+			section.appendChild(list);
+
 			const columns = createModalColumns();
 			columns.left.appendChild(general);
-			columns.right.appendChild(sidebar.element);
+			columns.right.appendChild(section);
 			content = columns.container;
 		}
 
 		const modal = new ClaudeModal(localize('shared.extension_settings'), content);
 		openModal = modal;
-		if (sidebar) widenModal(modal);
+		if (values.sidebar.length) widenModal(modal);
 		modal.addCancel();
 		modal.addConfirm(localize('settings.save_reload'), async () => {
-			const value = select.value;
-			setLanguageOverride(value);
-			let changed = value !== current;
-			for (const { t, before, input } of toggles) {
-				const checked = input.checked;
-				if (checked === before) continue;
-				await settingsRegistry.set(t.setting, checked);
-				await writeMirror(t, checked);
-				changed = true;
-			}
-			if (await sidebar?.save()) changed = true;
-			// Everything here is applied when the page loads, so reload for it to show.
+			const changed = await applySettings({
+				language: select.value,
+				toggles: Object.fromEntries(TOGGLES.map((t, i) => [t.setting.key, toggleInputs[i].checked])),
+				hiddenSidebar: sidebarInputs.filter(({ input }) => !input.checked).map(({ key }) => key),
+			});
 			if (changed) location.reload();
 		});
 		modal.show();
@@ -177,15 +211,24 @@
 			pages: ['chat', 'home', 'codeHome', 'codeChat', 'project'],
 		});
 
-		// The toolbar icon (background.js) opens this modal: by message in a claude.ai tab, or on a new
-		// claude.ai tab whose URL ends in #qol-settings.
-		chrome.runtime.onMessage.addListener((message) => {
-			if (message?.type === 'QOL_OPEN_SETTINGS') showSettingsModal();
+		// The toolbar popup (popup/popup.js) reads and saves through this page: the settings live in
+		// claude.ai-origin storage, which an extension page can't open. Only this extension's own pages
+		// can message it (chrome.runtime).
+		chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+			if (sender.id !== chrome.runtime.id) return false;
+			if (message?.type === 'QOL_SETTINGS_GET') {
+				describeForPopup().then(sendResponse, error => sendResponse({ error: String(error) }));
+				return true;
+			}
+			if (message?.type === 'QOL_SETTINGS_SAVE') {
+				applySettings(message.values ?? {}).then(changed => {
+					sendResponse({ changed });
+					if (changed) setTimeout(() => location.reload(), 50);
+				}, error => sendResponse({ error: String(error) }));
+				return true;
+			}
+			return false;
 		});
-		if (location.hash === '#qol-settings') {
-			history.replaceState(history.state, '', location.pathname + location.search);
-			showSettingsModal();
-		}
 	}
 
 	if (document.readyState === 'loading') {

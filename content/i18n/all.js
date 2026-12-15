@@ -365,6 +365,12 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['en'] ??= {}, {
 	"settings.message_arrows": "Show up/down arrows on your messages",
 	"settings.message_arrows_hint": "The arrows next to the copy button that jump to your previous or next message.",
 	"settings.save_reload": "Save & Reload",
+
+	// popup (the toolbar icon)
+	"popup.open_claude": "Open claude.ai to change these settings.",
+	"popup.open_claude_button": "Open claude.ai",
+	"popup.reload_tab": "Reload this claude.ai tab to change the settings here.",
+	"popup.reload_button": "Reload tab",
 	"settings.sidebar_items": "Sidebar links",
 	"settings.sidebar_items_hint": "Turn off the links you don't want in the sidebar.",
 

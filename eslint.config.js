@@ -8,6 +8,8 @@ module.exports = baseConfig({
 		...['manifest_chrome.json', 'manifest_firefox.json', 'manifest_electron.json'].flatMap(m => manifestGroups(__dirname, m)),
 		// The service worker importScripts the logger (Firefox lists it in the manifest instead).
 		{ name: 'background', files: ['common/log/logger.js', 'background.js'] },
+		// The toolbar popup: the scripts popup/popup.html loads, in order.
+		{ name: 'popup', files: ['common/i18n/all.js', 'content/i18n/all.js', 'common/i18n/i18n-core.js', 'common/ui/cards.js', 'popup/popup.js'] },
 	],
 	libGlobals: {
 		'lib/dexie.min.js': ['Dexie'],
