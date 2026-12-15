@@ -110,6 +110,23 @@
 		logsButton.style.marginTop = '16px';
 		general.appendChild(logsButton);
 
+		// The developer's Ko-fi, where the toolbar icon used to go (common/ui/cards.js has the link and image).
+		const kofi = document.createElement('a');
+		kofi.href = KOFI_URL;
+		kofi.target = '_blank';
+		kofi.rel = 'noopener';
+		kofi.style.display = 'block';
+		kofi.style.marginTop = '16px';
+		kofi.style.width = 'fit-content';
+		const kofiImage = document.createElement('img');
+		kofiImage.src = chrome.runtime.getURL(CARD_ASSETS.kofi);
+		kofiImage.alt = localize('shared.notif.kofi_alt');
+		kofiImage.width = 580;
+		kofiImage.height = 146;
+		Object.assign(kofiImage.style, { width: '180px', height: 'auto', border: '0' });
+		kofi.appendChild(kofiImage);
+		general.appendChild(kofi);
+
 		// The sidebar links get a column of their own, when there are any.
 		let content = general;
 		const sidebar = await buildSidebarSection();
