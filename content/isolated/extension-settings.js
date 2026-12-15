@@ -4,7 +4,7 @@
 // (content/main/full-load.js), "Show project names in chat titles" (content/main/project-prefix.js),
 // "Show tool images full size" (content/isolated/tool-images.js), the up/down arrows on your
 // messages (content/isolated/navigation.js), which sidebar links to show
-// (content/isolated/sidebar-items.js), and the debug-log viewer.
+// (content/isolated/sidebar-items.js), and the debug-log viewer. Opened from the gear, or the toolbar icon.
 (function () {
 	'use strict';
 
@@ -82,7 +82,11 @@
 		};
 	}
 
+	// The open settings modal, so a second click (gear or toolbar icon) doesn't stack another one.
+	let openModal = null;
+
 	async function showSettingsModal() {
+		if (openModal?.isVisible) return;
 		const current = getLanguageOverride();
 		const toggles = await Promise.all(TOGGLES.map(async t => ({ t, before: await settingsRegistry.get(t.setting) })));
 
@@ -117,6 +121,7 @@
 		}
 
 		const modal = new ClaudeModal(localize('shared.extension_settings'), content);
+		openModal = modal;
 		if (sidebar) widenModal(modal);
 		modal.addCancel();
 		modal.addConfirm(localize('settings.save_reload'), async () => {
@@ -154,6 +159,16 @@
 			forceDisplayOnMobile: true,
 			pages: ['chat', 'home', 'codeHome', 'codeChat', 'project'],
 		});
+
+		// The toolbar icon (background.js) opens this modal: by message in a claude.ai tab, or on a new
+		// claude.ai tab whose URL ends in #qol-settings.
+		chrome.runtime.onMessage.addListener((message) => {
+			if (message?.type === 'QOL_OPEN_SETTINGS') showSettingsModal();
+		});
+		if (location.hash === '#qol-settings') {
+			history.replaceState(history.state, '', location.pathname + location.search);
+			showSettingsModal();
+		}
 	}
 
 	if (document.readyState === 'loading') {

@@ -130,7 +130,7 @@
 	},
 	"action": {
 		"default_icon": "icon128.png",
-		"default_title": "Claude QoL - Support development"
+		"default_title": "Claude QoL - Extension settings"
 	},
 	"web_accessible_resources": [
 		{
