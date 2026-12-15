@@ -454,8 +454,29 @@ const MessageButtonBar = {
 		this._registrations.set(buttonClass, { buttonClass, target, createFn, pages, slot });
 		if (!this._pollInterval) {
 			this._pollInterval = setInterval(() => this._tick(), 1000);
+			this._watchToolbars();
 			this._tick();
 		}
+	},
+
+	// The 1 s poll alone left new toolbars without our buttons for up to a second, and claude.ai mounts a
+	// message's toolbar only when it's hovered (or the last message). So also run a pass, once per frame
+	// at most, whenever something is added to a toolbar or a toolbar is added. Our own insertions and
+	// moves trigger one more pass, which finds nothing left to do.
+	_watchToolbars() {
+		const TOOLBAR = '[data-cds="MessageActions"]';
+		let scheduled = false;
+		new MutationObserver(records => {
+			if (scheduled) return;
+			const relevant = records.some(r => [...r.addedNodes].some(node =>
+				node.nodeType === Node.ELEMENT_NODE && (node.closest(TOOLBAR) || node.querySelector(TOOLBAR))));
+			if (!relevant) return;
+			scheduled = true;
+			requestAnimationFrame(() => {
+				scheduled = false;
+				this._tick();
+			});
+		}).observe(document.documentElement, { childList: true, subtree: true });
 	},
 
 	_tick() {
