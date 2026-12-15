@@ -1,7 +1,7 @@
 {
 	"manifest_version": 3,
 	"name": "Claude QoL - Branching, Export, Search & more",
-	"version": "3.4.0",
+	"version": "3.4.1",
 	"description": "Collection of Claude enhancements: Branching, Exporting/Importing chats, Forking, Chat Search, Bookmarks, TTS, and more.",
 	"permissions": [
 		"storage"
@@ -84,6 +84,7 @@
 				"content/main/tts-interceptor.js",
 				"content/main/full-load.js",
 				"content/main/project-prefix.js",
+				"content/main/model-keeper.js",
 				"content/main/phantom-messages.js",
 				"content/main/branch-arrows.js",
 				"content/main/jump-view.js",
