@@ -2,7 +2,8 @@
 // "Extension settings" (top-right, every page): the UI language, shared with every extension using
 // common/i18n (see i18n-core.js) and applied on the reload after saving, "Load whole conversations"
 // (content/main/full-load.js), "Show project names in chat titles" (content/main/project-prefix.js),
-// "Show tool images full size" (content/isolated/tool-images.js), which sidebar links to show
+// "Show tool images full size" (content/isolated/tool-images.js), the up/down arrows on your
+// messages (content/isolated/navigation.js), which sidebar links to show
 // (content/isolated/sidebar-items.js), and the debug-log viewer.
 (function () {
 	'use strict';
@@ -15,6 +16,7 @@
 		{ setting: SETTINGS_KEYS.FULL_LOAD.ENABLED, mirror: 'full_load', label: 'settings.full_load', hint: 'settings.full_load_hint' },
 		{ setting: SETTINGS_KEYS.PROJECT_PREFIX.ENABLED, mirror: 'project_prefix', label: 'settings.project_prefix', hint: 'settings.project_prefix_hint' },
 		{ setting: SETTINGS_KEYS.TOOL_IMAGES.ENABLED, label: 'settings.tool_images', hint: 'settings.tool_images_hint' },
+		{ setting: SETTINGS_KEYS.NAVIGATION.MESSAGE_ARROWS, label: 'settings.message_arrows', hint: 'settings.message_arrows_hint' },
 	];
 
 	async function writeMirror(toggle, value) {

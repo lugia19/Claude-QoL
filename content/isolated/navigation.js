@@ -714,7 +714,7 @@
 	}
 	// #endregion
 
-	function initialize() {
+	async function initialize() {
 		injectTreeStyles();
 		watchVersionBanners();
 		blockSendingWhileJumped();
@@ -732,6 +732,8 @@
 			pages: ['chat'],
 		});
 
+		// Off in Extension settings: saving there reloads the page, so reading it once is enough.
+		if (!await settingsRegistry.get(SETTINGS_KEYS.NAVIGATION.MESSAGE_ARROWS)) return;
 		MessageButtonBar.register({
 			buttonClass: 'nav-up-button',
 			target: 'user',
