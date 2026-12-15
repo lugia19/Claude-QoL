@@ -126,11 +126,16 @@
 		modal.show();
 	}
 
-	// A gauge, drawn like the other header icons (24-unit stroke icon at 20px).
+	// A stack of coins with one more dropping onto it, tilted, its lower edge resting on the stack.
 	function createTokenButton() {
-		const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-			<path d="m12 14 4-4"></path>
-			<path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+		const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+			<ellipse cx="13" cy="13" rx="6" ry="2.2"></ellipse>
+			<path d="M7 13v3a6 2.2 0 0 0 12 0v-3"></path>
+			<path d="M7 16v3a6 2.2 0 0 0 12 0v-3"></path>
+			<g transform="translate(6.7 7.6) rotate(35)">
+				<ellipse rx="4.5" ry="1.8"></ellipse>
+				<path d="M-4.5 0v1.6a4.5 1.8 0 0 0 9 0V0"></path>
+			</g>
 		</svg>`;
 		return createClaudeButton(svgContent, 'icon', () => showTokenModal());
 	}
