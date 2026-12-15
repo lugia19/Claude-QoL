@@ -490,7 +490,12 @@ const MessageButtonBar = {
 		}
 		if (!group) return;
 
-		const { assistantMessages, userMessages } = getUIMessages();
+		const { assistantMessages, userMessages: textUserMessages } = getUIMessages();
+		// A message with only an image or a file has no text bubble ([data-testid="user-message"]), so
+		// also take user rows by their native edit button, which only user messages have.
+		const userRows = new Set(textUserMessages.map(turnRowOf));
+		const userMessages = [...textUserMessages, ...[...document.querySelectorAll('[data-testid="user-message-edit"]')]
+			.filter(edit => { const row = turnRowOf(edit); return row && !userRows.has(row) && userRows.add(row); })];
 		const regs = [...this._registrations.values()].filter(reg => reg.pages.includes(group));
 
 		for (const [target, messages] of [['assistant', assistantMessages], ['user', userMessages]]) {
