@@ -79,7 +79,13 @@ async function init() {
 		window.close();
 	};
 
-	const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+	// The active tab when it's claude.ai, else the claude.ai tab used last: the settings are the same in
+	// every claude.ai tab of an account, and on Firefox for Android the popup is a tab of its own.
+	let [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+	if (!tab?.url?.startsWith(CLAUDE_URL)) {
+		const claudeTabs = await chrome.tabs.query({ url: `${CLAUDE_URL}*` });
+		tab = claudeTabs.sort((a, b) => (b.lastAccessed ?? 0) - (a.lastAccessed ?? 0))[0];
+	}
 	if (!tab?.url?.startsWith(CLAUDE_URL)) {
 		showStatus(localize('popup.open_claude'), {
 			label: localize('popup.open_claude_button'),

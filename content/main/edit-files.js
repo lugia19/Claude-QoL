@@ -659,7 +659,9 @@
 		const names = new Set(files.map(f => f.name));
 		const lines = e.clipboardData.getData('text/plain').split(/[\r\n]+/).map(line => line.trim()).filter(Boolean);
 		const textIsNames = lines.every(line => names.has(line.split(/[\\/]/).pop()));
-		if (!textIsNames && files.every(f => f.type.startsWith('image/'))) return;
+		// Nor when it's just the image's address, which "Copy image" can put next to the image.
+		const textIsUrl = lines.length === 1 && /^(https?|data|blob):\S+$/i.test(lines[0]);
+		if (!textIsNames && !textIsUrl && files.every(f => f.type.startsWith('image/'))) return;
 
 		e.preventDefault();
 		e.stopImmediatePropagation();

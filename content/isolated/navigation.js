@@ -304,6 +304,10 @@
 	function findMessageFromButton(button) {
 		const actionsGroup = button.closest('[role="toolbar"][data-cds="MessageActions"], [role="group"][aria-label="Message actions"]');
 		if (!actionsGroup) return null;
+		// The message's own row first. A message with only an image or a file has no text bubble: the
+		// row itself stands in (it carries data-turn-key, and sits in the virtualizer's data-index wrapper).
+		const row = turnRowOf(actionsGroup);
+		if (row) return row.querySelector('[data-testid="user-message"], .font-user-message, .\\!font-user-message') ?? row;
 		const messageContainer = actionsGroup.closest('.group');
 		if (!messageContainer) return null;
 		return messageContainer.querySelector('[data-testid="user-message"], .font-user-message, .\\!font-user-message');
