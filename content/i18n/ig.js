@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ig'] ??= {}, {
 	"settings.project_prefix_hint": "Na-etinye aha ọrụ n'ihu nkata ndị dị n'ime ọrụ, n'akụkụ mmanya na n'isiokwu nkata. Ịgbanwe aha nkata dị otú ahụ na-edobe aha ọrụ n'ihu aha ya.",
 	"settings.tool_images": "Gosi onyonyo ngwaọrụ n'nha zuru oke",
 	"settings.tool_images_hint": "Na-egosi onyonyo ngwaọrụ na-eweghachi (ndị na-emepụta onyonyo, sava MCP) n'nha zuru oke kama dịka obere onyonyo.",
+	"settings.message_arrows": "Gosi akụ elu/ala n'ozi gị",
+	"settings.message_arrows_hint": "Akụ ndị dị na bọtịnụ nke ozi ọ bụla i zigara, nke na-akpọga gị n'ozi gị gara aga ma ọ bụ nke na-esote.",
 	"settings.sidebar_items": "Njikọ dị n'akụkụ",
 	"settings.sidebar_items_hint": "Gbanyụọ njikọ ndị ị na-achọghị n'akụkụ.",
 

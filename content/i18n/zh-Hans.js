@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['zh-Hans'] ??= {}, {
 	"settings.project_prefix_hint": "在侧边栏和对话标题中，为项目内的对话加上项目名称前缀。重命名此类对话时，名称中会保留该前缀。",
 	"settings.tool_images": "以完整尺寸显示工具图片",
 	"settings.tool_images_hint": "以完整尺寸显示工具（图像生成器、MCP 服务器）返回的图片，而非小缩略图。",
+	"settings.message_arrows": "在你的消息上显示上/下箭头",
+	"settings.message_arrows_hint": "你每条消息的按钮栏中的箭头，可跳转到你的上一条或下一条消息。",
 	"settings.sidebar_items": "侧边栏链接",
 	"settings.sidebar_items_hint": "关闭不想在侧边栏中显示的链接。",
 

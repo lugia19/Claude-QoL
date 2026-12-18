@@ -6,31 +6,21 @@ const messageUiLog = createLogger('MessageUI');
 // A message's action toolbar, which holds the buttons directly: the one in its turn row. Matched by
 // data-cds, not aria-label (claude.ai localizes the label); placeholder [data-cds="MessageActions"]
 // rows without role="toolbar" exist too.
+const MESSAGE_TOOLBAR = '[role="toolbar"][data-cds="MessageActions"]';
 function findMessageControls(messageElement) {
-	return turnRowOf(messageElement)?.querySelector('[role="toolbar"][data-cds="MessageActions"]') ?? null;
+	return turnRowOf(messageElement)?.querySelector(MESSAGE_TOOLBAR) ?? null;
 }
 
-// Retrieve all message elements from the UI
+// The rendered message rows ([data-turn-key]) of each sender, in document order. A row stands for its
+// message whatever it shows (text, or only an image, a file, a tool call).
+//
+// NOTE: not contiguous. The list is virtualized and permanently pins the last human and last
+// assistant rows, so this is "the current window PLUS the tail". Don't do positional work on it:
+// identify rows by their data-turn-key (see MESSAGE IDENTITY), or by data-index.
 function getUIMessages() {
-	const assistantMessages = Array.from(document.querySelectorAll('.font-claude-response, .\\!font-claude-response, [data-testid="assistant-message"]'))
-		.filter(el => !el.classList.contains('text-text-300'));
-	const userMessages = Array.from(document.querySelectorAll('.font-user-message, .\\!font-user-message, [data-testid="user-message"]'));
-
-	// Sort by document order. Do NOT interleave by index: the message list is
-	// virtualized, so the rendered window is an arbitrary slice that can start
-	// with either sender, and index-pairing silently goes off by one.
-	//
-	// NOTE: the result is NOT contiguous. The virtualizer permanently pins the last
-	// human and last assistant rows (lastHumanMessageRef / lastAssistantMessageRef),
-	// so this is really "the current window PLUS the tail". Don't do positional work on
-	// it: identify rows by their data-turn-key (see MESSAGE IDENTITY), or by data-index.
-	const allMessages = [...userMessages, ...assistantMessages].sort((a, b) =>
-		(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1);
-
 	return {
-		assistantMessages,
-		userMessages,
-		allMessages
+		assistantMessages: [...document.querySelectorAll('[data-turn-key][data-cds="AssistantMessage"]')],
+		userMessages: [...document.querySelectorAll('[data-turn-key][data-cds="UserMessage"]')],
 	};
 }
 
@@ -455,6 +445,20 @@ const MessageButtonBar = {
 		if (!this._pollInterval) {
 			this._pollInterval = setInterval(() => this._tick(), 1000);
 			this._tick();
+			// Rows the virtualizer renders while scrolling would wait up to a second for the poll, so a
+			// pass also runs as soon as a toolbar, or something inside one, is added. A timer coalesces
+			// them (animation frames don't run in a hidden desktop window).
+			let pending = null;
+			const relevant = (record) => {
+				if (record.target.closest?.(MESSAGE_TOOLBAR)) return true;
+				for (const node of record.addedNodes) {
+					if (node.nodeType === Node.ELEMENT_NODE && (node.matches(MESSAGE_TOOLBAR) || node.querySelector(MESSAGE_TOOLBAR))) return true;
+				}
+				return false;
+			};
+			new MutationObserver(records => {
+				if (!pending && records.some(relevant)) pending = setTimeout(() => { pending = null; this._tick(); }, 16);
+			}).observe(document.documentElement, { childList: true, subtree: true });
 		}
 	},
 

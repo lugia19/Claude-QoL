@@ -362,6 +362,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['en'] ??= {}, {
 	"settings.project_prefix_hint": "Prefixes chats that are in a project with the project's name, in the sidebar and the chat's title. Renaming such a chat keeps the prefix in its name.",
 	"settings.tool_images": "Show tool images full size",
 	"settings.tool_images_hint": "Shows the images that tools return (image generators, MCP servers) full size instead of as small thumbnails.",
+	"settings.message_arrows": "Show up/down arrows on your messages",
+	"settings.message_arrows_hint": "The arrows in each of your messages' buttons that jump to your previous or next message.",
 	"settings.sidebar_items": "Sidebar links",
 	"settings.sidebar_items_hint": "Turn off the links you don't want in the sidebar.",
 
@@ -742,6 +744,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['am'] ??= {}, {
 	"settings.project_prefix_hint": "በፕሮጀክት ውስጥ ያሉ ውይይቶችን በጎን አሞሌው እና በውይይቱ ርዕስ ውስጥ በፕሮጀክቱ ስም ቅድመ ቅጥያ ያደርጋል። እንደዚህ ያለ ውይይትን እንደገና መሰየም ቅድመ ቅጥያውን በስሙ ውስጥ ያስቀራል።",
 	"settings.tool_images": "የመሣሪያ ምስሎችን በሙሉ መጠን አሳይ",
 	"settings.tool_images_hint": "መሣሪያዎች (የምስል አመንጪዎች፣ MCP አገልጋዮች) የሚመልሷቸውን ምስሎች በትንንሽ ድንክዬዎች ፋንታ በሙሉ መጠን ያሳያል።",
+	"settings.message_arrows": "በመልዕክቶችዎ ላይ የላይ/ታች ቀስቶችን አሳይ",
+	"settings.message_arrows_hint": "በእያንዳንዱ መልዕክትዎ አዝራሮች ውስጥ ወደ ቀዳሚው ወይም ወደ ቀጣዩ መልዕክትዎ የሚወስዱ ቀስቶች።",
 	"settings.sidebar_items": "የጎን አሞሌ አገናኞች",
 	"settings.sidebar_items_hint": "በጎን አሞሌው ላይ እንዲታዩ የማይፈልጓቸውን አገናኞች ያጥፉ።",
 
@@ -1122,6 +1126,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ar'] ??= {}, {
 	"settings.project_prefix_hint": "يضيف اسم المشروع كبادئة للمحادثات الموجودة في مشروع، في الشريط الجانبي وعنوان المحادثة. عند إعادة تسمية هذه المحادثة تبقى البادئة في اسمها.",
 	"settings.tool_images": "إظهار صور الأدوات بالحجم الكامل",
 	"settings.tool_images_hint": "يعرض الصور التي تُرجعها الأدوات (مولّدات الصور، خوادم MCP) بالحجم الكامل بدلاً من صور مصغّرة.",
+	"settings.message_arrows": "إظهار سهمَي الأعلى/الأسفل على رسائلك",
+	"settings.message_arrows_hint": "السهمان الموجودان بين أزرار كل رسالة من رسائلك، وينقلانك إلى رسالتك السابقة أو التالية.",
 	"settings.sidebar_items": "روابط الشريط الجانبي",
 	"settings.sidebar_items_hint": "أوقِف الروابط التي لا تريدها في الشريط الجانبي.",
 
@@ -1502,6 +1508,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['be'] ??= {}, {
 	"settings.project_prefix_hint": "Дадае назву праекта перад назвай чатаў, якія ўваходзяць у праект, на бакавой панэлі і ў загалоўку чата. Пры перайменаванні такога чата прэфікс захоўваецца ў назве.",
 	"settings.tool_images": "Паказваць выявы інструментаў у поўным памеры",
 	"settings.tool_images_hint": "Паказвае выявы, якія вяртаюць інструменты (генератары выяў, серверы MCP), у поўным памеры замест маленькіх мініяцюр.",
+	"settings.message_arrows": "Паказваць стрэлкі ўверх/уніз на вашых паведамленнях",
+	"settings.message_arrows_hint": "Стрэлкі сярод кнопак кожнага вашага паведамлення, якія пераходзяць да вашага папярэдняга або наступнага паведамлення.",
 	"settings.sidebar_items": "Спасылкі ў бакавой панэлі",
 	"settings.sidebar_items_hint": "Адключыце спасылкі, якія вам не патрэбныя ў бакавой панэлі.",
 
@@ -1882,6 +1890,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['bho'] ??= {}, {
 	"settings.project_prefix_hint": "प्रोजेक्ट वाला चैट के नाम के आगे साइडबार आ चैट के शीर्षक में प्रोजेक्ट के नाम जोड़ेला। अइसन चैट के नाम बदलला पर भी नाम में ई उपसर्ग रहेला।",
 	"settings.tool_images": "टूल के फोटो पूरा साइज में देखाईं",
 	"settings.tool_images_hint": "टूल (इमेज जनरेटर, MCP सर्वर) से आवे वाला फोटो छोट थंबनेल के बजाय पूरा साइज में देखावेला।",
+	"settings.message_arrows": "अपना संदेसन पर ऊपर/नीचे वाला तीर देखाईं",
+	"settings.message_arrows_hint": "राउर हर संदेस के बटन में लागल तीर, जवना से राउर पिछला भा अगिला संदेस पर सीधे पहुँचल जा सकेला।",
 	"settings.sidebar_items": "साइडबार के लिंक",
 	"settings.sidebar_items_hint": "जवन लिंक रउआ साइडबार में ना चाहीं, ओकरा के बंद कर दीं।",
 
@@ -2262,6 +2272,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['bn'] ??= {}, {
 	"settings.project_prefix_hint": "কোনো প্রজেক্টে থাকা চ্যাটের আগে সাইডবারে ও চ্যাটের শিরোনামে প্রজেক্টের নাম যোগ করে। এমন চ্যাটের নাম বদলালেও নামের আগে প্রজেক্টের নাম থেকে যায়।",
 	"settings.tool_images": "টুলের ছবি পূর্ণ আকারে দেখান",
 	"settings.tool_images_hint": "টুল (ইমেজ জেনারেটর, MCP সার্ভার) যে ছবি ফেরত দেয় সেগুলো ছোট থাম্বনেইলের বদলে পূর্ণ আকারে দেখায়।",
+	"settings.message_arrows": "আপনার মেসেজে উপর/নিচ তীর দেখান",
+	"settings.message_arrows_hint": "আপনার প্রতিটি মেসেজের বাটনগুলোর মধ্যে থাকা তীরচিহ্ন, যা দিয়ে আপনার আগের বা পরের মেসেজে যাওয়া যায়।",
 	"settings.sidebar_items": "সাইডবারের লিংক",
 	"settings.sidebar_items_hint": "সাইডবারে যে লিংকগুলো চান না, সেগুলো বন্ধ করুন।",
 
@@ -2642,6 +2654,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['da'] ??= {}, {
 	"settings.project_prefix_hint": "Sætter projektets navn foran chats, der ligger i et projekt, i sidepanelet og i chattens titel. Hvis du omdøber sådan en chat, beholder navnet præfikset.",
 	"settings.tool_images": "Vis værktøjsbilleder i fuld størrelse",
 	"settings.tool_images_hint": "Viser billeder, som værktøjer returnerer (billedgeneratorer, MCP-servere), i fuld størrelse i stedet for som små miniaturer.",
+	"settings.message_arrows": "Vis op/ned-pile på dine beskeder",
+	"settings.message_arrows_hint": "Pilene blandt knapperne på hver af dine beskeder, som springer til din forrige eller næste besked.",
 	"settings.sidebar_items": "Links i sidepanelet",
 	"settings.sidebar_items_hint": "Slå de links fra, du ikke vil have i sidepanelet.",
 
@@ -3022,6 +3036,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['de'] ??= {}, {
 	"settings.project_prefix_hint": "Stellt Chats in einem Projekt den Projektnamen voran, in der Seitenleiste und im Chat-Titel. Wenn du einen solchen Chat umbenennst, bleibt das Präfix im Namen.",
 	"settings.tool_images": "Bilder von Tools in voller Größe anzeigen",
 	"settings.tool_images_hint": "Zeigt die Bilder, die Tools zurückgeben (Bildgeneratoren, MCP-Server), in voller Größe statt als kleine Vorschaubilder.",
+	"settings.message_arrows": "Auf-/Ab-Pfeile an deinen Nachrichten anzeigen",
+	"settings.message_arrows_hint": "Die Pfeile bei den Schaltflächen deiner Nachrichten, mit denen du zu deiner vorherigen oder nächsten Nachricht springst.",
 	"settings.sidebar_items": "Links in der Seitenleiste",
 	"settings.sidebar_items_hint": "Deaktiviere die Links, die du nicht in der Seitenleiste haben möchtest.",
 
@@ -3402,6 +3418,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['es'] ??= {}, {
 	"settings.project_prefix_hint": "Antepone el nombre del proyecto a los chats que forman parte de uno, en la barra lateral y en el título del chat. Al renombrar uno de estos chats, el prefijo se queda en su nombre.",
 	"settings.tool_images": "Mostrar las imágenes de las herramientas a tamaño completo",
 	"settings.tool_images_hint": "Muestra las imágenes que devuelven las herramientas (generadores de imágenes, servidores MCP) a tamaño completo en lugar de miniaturas pequeñas.",
+	"settings.message_arrows": "Mostrar flechas arriba/abajo en tus mensajes",
+	"settings.message_arrows_hint": "Las flechas entre los botones de cada uno de tus mensajes que saltan a tu mensaje anterior o siguiente.",
 	"settings.sidebar_items": "Enlaces de la barra lateral",
 	"settings.sidebar_items_hint": "Desactiva los enlaces que no quieras en la barra lateral.",
 
@@ -3782,6 +3800,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['fi'] ??= {}, {
 	"settings.project_prefix_hint": "Lisää projektiin kuuluvien keskustelujen eteen projektin nimen sivupalkissa ja keskustelun otsikossa. Kun tällainen keskustelu nimetään uudelleen, etuliite säilyy sen nimessä.",
 	"settings.tool_images": "Näytä työkalujen kuvat täysikokoisina",
 	"settings.tool_images_hint": "Näyttää työkalujen palauttamat kuvat (kuvageneraattorit, MCP-palvelimet) täysikokoisina pienten pikkukuvien sijaan.",
+	"settings.message_arrows": "Näytä ylös/alas-nuolet viesteissäsi",
+	"settings.message_arrows_hint": "Jokaisen viestisi painikkeissa olevat nuolet, joilla siirryt edelliseen tai seuraavaan viestiisi.",
 	"settings.sidebar_items": "Sivupalkin linkit",
 	"settings.sidebar_items_hint": "Poista käytöstä linkit, joita et halua sivupalkkiin.",
 
@@ -4162,6 +4182,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['fil'] ??= {}, {
 	"settings.project_prefix_hint": "Nilalagyan ng pangalan ng project sa unahan ang mga chat na nasa project, sa sidebar at sa pamagat ng chat. Kapag pinalitan ang pangalan ng ganitong chat, mananatili ang prefix sa pangalan nito.",
 	"settings.tool_images": "Ipakita nang buong laki ang mga larawan ng tool",
 	"settings.tool_images_hint": "Ipinapakita nang buong laki ang mga larawang ibinabalik ng mga tool (image generator, MCP server) sa halip na maliliit na thumbnail.",
+	"settings.message_arrows": "Ipakita ang mga arrow pataas/pababa sa iyong mga mensahe",
+	"settings.message_arrows_hint": "Ang mga arrow sa mga button ng bawat mensahe mo na lumilipat sa nakaraan o susunod mong mensahe.",
 	"settings.sidebar_items": "Mga link sa sidebar",
 	"settings.sidebar_items_hint": "I-off ang mga link na ayaw mong makita sa sidebar.",
 
@@ -4542,6 +4564,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['fr'] ??= {}, {
 	"settings.project_prefix_hint": "Ajoute le nom du projet devant les chats qui en font partie, dans la barre latérale et le titre du chat. Renommer un de ces chats garde le préfixe dans son nom.",
 	"settings.tool_images": "Afficher les images des outils en taille réelle",
 	"settings.tool_images_hint": "Affiche les images renvoyées par les outils (générateurs d'images, serveurs MCP) en taille réelle plutôt qu'en petites miniatures.",
+	"settings.message_arrows": "Afficher les flèches haut/bas sur vos messages",
+	"settings.message_arrows_hint": "Les flèches parmi les boutons de chacun de vos messages, qui permettent d'accéder à votre message précédent ou suivant.",
 	"settings.sidebar_items": "Liens de la barre latérale",
 	"settings.sidebar_items_hint": "Désactivez les liens que vous ne voulez pas afficher dans la barre latérale.",
 
@@ -4922,6 +4946,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['gu'] ??= {}, {
 	"settings.project_prefix_hint": "પ્રોજેક્ટમાં રહેલી ચેટની આગળ, સાઇડબારમાં અને ચેટના શીર્ષકમાં, પ્રોજેક્ટનું નામ ઉમેરે છે. આવી ચેટનું નામ બદલવાથી તેના નામમાં ઉપસર્ગ જળવાઈ રહે છે.",
 	"settings.tool_images": "ટૂલની છબીઓ પૂર્ણ કદમાં બતાવો",
 	"settings.tool_images_hint": "ટૂલ્સ (છબી જનરેટર, MCP સર્વર) દ્વારા પરત કરાયેલી છબીઓને નાના થંબનેલને બદલે પૂર્ણ કદમાં બતાવે છે.",
+	"settings.message_arrows": "તમારા સંદેશાઓ પર ઉપર/નીચે તીર બતાવો",
+	"settings.message_arrows_hint": "તમારા દરેક સંદેશાના બટનોમાંના તીર, જે તમને તમારા પાછલા કે આગલા સંદેશા પર લઈ જાય છે.",
 	"settings.sidebar_items": "સાઇડબાર લિંક્સ",
 	"settings.sidebar_items_hint": "સાઇડબારમાં તમને જે લિંક્સ ન જોઈતી હોય તે બંધ કરો.",
 
@@ -5302,6 +5328,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ha'] ??= {}, {
 	"settings.project_prefix_hint": "Yana sanya sunan aiki a gaban hirarrakin da ke cikin aiki, a gefen shafi da kuma taken hirar. Sake sunan irin wannan hira yana ajiye wannan gaba a sunanta.",
 	"settings.tool_images": "Nuna hotunan kayan aiki a cikakken girma",
 	"settings.tool_images_hint": "Yana nuna hotunan da kayan aiki ke dawowa da su (masu ƙirƙirar hotuna, sabobin MCP) a cikakken girma maimakon ƙananan hotuna.",
+	"settings.message_arrows": "Nuna kibiyoyin sama/ƙasa a saƙonninka",
+	"settings.message_arrows_hint": "Kibiyoyin da ke cikin maɓallan kowane saƙonka, waɗanda ke kai ka zuwa saƙonka na baya ko na gaba.",
 	"settings.sidebar_items": "Hanyoyin labarun gefe",
 	"settings.sidebar_items_hint": "Kashe hanyoyin da ba ka so a labarun gefe.",
 
@@ -5682,6 +5710,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['he'] ??= {}, {
 	"settings.project_prefix_hint": "מוסיף את שם הפרויקט לפני שם הצ'אטים ששייכים לפרויקט, בסרגל הצד ובכותרת הצ'אט. שינוי שם של צ'אט כזה שומר את הקידומת בשמו.",
 	"settings.tool_images": "הצגת תמונות מכלים בגודל מלא",
 	"settings.tool_images_hint": "מציג תמונות שכלים מחזירים (מחוללי תמונות, שרתי MCP) בגודל מלא במקום כתמונות ממוזערות.",
+	"settings.message_arrows": "הצגת חיצים למעלה/למטה בהודעות שלך",
+	"settings.message_arrows_hint": "החיצים שבלחצני כל אחת מההודעות שלך, שמקפיצים להודעה הקודמת או הבאה שלך.",
 	"settings.sidebar_items": "קישורים בסרגל הצד",
 	"settings.sidebar_items_hint": "כבו את הקישורים שאינכם רוצים בסרגל הצד.",
 
@@ -6062,6 +6092,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['hi'] ??= {}, {
 	"settings.project_prefix_hint": "किसी प्रोजेक्ट की चैट के आगे प्रोजेक्ट का नाम जोड़ता है, साइडबार और चैट के शीर्षक में। ऐसी चैट का नाम बदलने पर उपसर्ग नाम में बना रहता है।",
 	"settings.tool_images": "टूल की इमेज पूरे आकार में दिखाएँ",
 	"settings.tool_images_hint": "टूल से मिली इमेज (इमेज जनरेटर, MCP सर्वर) को छोटे थंबनेल के बजाय पूरे आकार में दिखाता है।",
+	"settings.message_arrows": "अपने संदेशों पर ऊपर/नीचे तीर दिखाएँ",
+	"settings.message_arrows_hint": "आपके हर संदेश के बटनों में दिखने वाले तीर, जिनसे आप अपने पिछले या अगले संदेश पर जा सकते हैं।",
 	"settings.sidebar_items": "साइडबार लिंक",
 	"settings.sidebar_items_hint": "जो लिंक आप साइडबार में नहीं चाहते, उन्हें बंद करें।",
 
@@ -6442,6 +6474,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['id'] ??= {}, {
 	"settings.project_prefix_hint": "Menambahkan nama proyek di depan obrolan yang ada di dalam proyek, di bilah samping dan judul obrolan. Mengganti nama obrolan seperti itu tetap menyimpan awalan di namanya.",
 	"settings.tool_images": "Tampilkan gambar dari alat dalam ukuran penuh",
 	"settings.tool_images_hint": "Menampilkan gambar yang dihasilkan alat (generator gambar, server MCP) dalam ukuran penuh, bukan sebagai thumbnail kecil.",
+	"settings.message_arrows": "Tampilkan panah atas/bawah di pesan Anda",
+	"settings.message_arrows_hint": "Panah di tombol setiap pesan Anda untuk melompat ke pesan Anda sebelumnya atau berikutnya.",
 	"settings.sidebar_items": "Tautan bilah sisi",
 	"settings.sidebar_items_hint": "Nonaktifkan tautan yang tidak ingin Anda tampilkan di bilah sisi.",
 
@@ -6822,6 +6856,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ig'] ??= {}, {
 	"settings.project_prefix_hint": "Na-etinye aha ọrụ n'ihu nkata ndị dị n'ime ọrụ, n'akụkụ mmanya na n'isiokwu nkata. Ịgbanwe aha nkata dị otú ahụ na-edobe aha ọrụ n'ihu aha ya.",
 	"settings.tool_images": "Gosi onyonyo ngwaọrụ n'nha zuru oke",
 	"settings.tool_images_hint": "Na-egosi onyonyo ngwaọrụ na-eweghachi (ndị na-emepụta onyonyo, sava MCP) n'nha zuru oke kama dịka obere onyonyo.",
+	"settings.message_arrows": "Gosi akụ elu/ala n'ozi gị",
+	"settings.message_arrows_hint": "Akụ ndị dị na bọtịnụ nke ozi ọ bụla i zigara, nke na-akpọga gị n'ozi gị gara aga ma ọ bụ nke na-esote.",
 	"settings.sidebar_items": "Njikọ dị n'akụkụ",
 	"settings.sidebar_items_hint": "Gbanyụọ njikọ ndị ị na-achọghị n'akụkụ.",
 
@@ -7202,6 +7238,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['it'] ??= {}, {
 	"settings.project_prefix_hint": "Antepone il nome del progetto alle chat che ne fanno parte, nella barra laterale e nel titolo della chat. Rinominando una di queste chat, il prefisso resta nel nome.",
 	"settings.tool_images": "Mostra le immagini degli strumenti a grandezza piena",
 	"settings.tool_images_hint": "Mostra le immagini restituite dagli strumenti (generatori di immagini, server MCP) a grandezza piena invece che come piccole miniature.",
+	"settings.message_arrows": "Mostra frecce su/giù sui tuoi messaggi",
+	"settings.message_arrows_hint": "Le frecce tra i pulsanti di ciascuno dei tuoi messaggi, per passare al tuo messaggio precedente o successivo.",
 	"settings.sidebar_items": "Link nella barra laterale",
 	"settings.sidebar_items_hint": "Disattiva i link che non vuoi nella barra laterale.",
 
@@ -7582,6 +7620,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ja'] ??= {}, {
 	"settings.project_prefix_hint": "プロジェクト内のチャットの名前の前に、サイドバーとチャットのタイトルでプロジェクト名を付けます。こうしたチャットの名前を変更すると、接頭辞は名前に残ります。",
 	"settings.tool_images": "ツールの画像をフルサイズで表示",
 	"settings.tool_images_hint": "ツール（画像生成、MCP サーバー）が返した画像を、小さなサムネイルではなくフルサイズで表示します。",
+	"settings.message_arrows": "自分のメッセージに上下矢印を表示",
+	"settings.message_arrows_hint": "自分の各メッセージのボタン内に表示される矢印で、前または次の自分のメッセージに移動できます。",
 	"settings.sidebar_items": "サイドバーのリンク",
 	"settings.sidebar_items_hint": "サイドバーに表示しないリンクをオフにしてください。",
 
@@ -7962,6 +8002,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['kn'] ??= {}, {
 	"settings.project_prefix_hint": "ಪ್ರಾಜೆಕ್ಟ್‌ನಲ್ಲಿರುವ ಚಾಟ್‌ಗಳಿಗೆ ಸೈಡ್‌ಬಾರ್ ಮತ್ತು ಚಾಟ್ ಶೀರ್ಷಿಕೆಯಲ್ಲಿ ಪ್ರಾಜೆಕ್ಟ್‌ನ ಹೆಸರನ್ನು ಪೂರ್ವಪ್ರತ್ಯಯವಾಗಿ ಸೇರಿಸುತ್ತದೆ. ಅಂತಹ ಚಾಟ್ ಅನ್ನು ಮರುಹೆಸರಿಸಿದರೂ ಅದರ ಹೆಸರಿನಲ್ಲಿ ಪೂರ್ವಪ್ರತ್ಯಯ ಉಳಿಯುತ್ತದೆ.",
 	"settings.tool_images": "ಟೂಲ್ ಚಿತ್ರಗಳನ್ನು ಪೂರ್ಣ ಗಾತ್ರದಲ್ಲಿ ತೋರಿಸಿ",
 	"settings.tool_images_hint": "ಟೂಲ್‌ಗಳು ಹಿಂತಿರುಗಿಸುವ ಚಿತ್ರಗಳನ್ನು (ಚಿತ್ರ ಜನರೇಟರ್‌ಗಳು, MCP ಸರ್ವರ್‌ಗಳು) ಸಣ್ಣ ಥಂಬ್‌ನೇಲ್‌ಗಳ ಬದಲು ಪೂರ್ಣ ಗಾತ್ರದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ.",
+	"settings.message_arrows": "ನಿಮ್ಮ ಸಂದೇಶಗಳಲ್ಲಿ ಮೇಲೆ/ಕೆಳಗೆ ಬಾಣಗಳನ್ನು ತೋರಿಸಿ",
+	"settings.message_arrows_hint": "ನಿಮ್ಮ ಪ್ರತಿ ಸಂದೇಶದ ಬಟನ್‌ಗಳಲ್ಲಿರುವ ಬಾಣಗಳು, ನಿಮ್ಮ ಹಿಂದಿನ ಅಥವಾ ಮುಂದಿನ ಸಂದೇಶಕ್ಕೆ ಜಿಗಿಯಲು.",
 	"settings.sidebar_items": "ಸೈಡ್‌ಬಾರ್ ಲಿಂಕ್‌ಗಳು",
 	"settings.sidebar_items_hint": "ಸೈಡ್‌ಬಾರ್‌ನಲ್ಲಿ ಬೇಡವಾದ ಲಿಂಕ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡಿ.",
 
@@ -8342,6 +8384,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ko'] ??= {}, {
 	"settings.project_prefix_hint": "프로젝트에 속한 채팅 이름 앞에 사이드바와 채팅 제목에서 프로젝트 이름을 붙입니다. 이런 채팅의 이름을 바꾸면 접두어가 이름에 남습니다.",
 	"settings.tool_images": "도구 이미지를 원래 크기로 표시",
 	"settings.tool_images_hint": "도구(이미지 생성기, MCP 서버)가 반환한 이미지를 작은 썸네일 대신 원래 크기로 표시합니다.",
+	"settings.message_arrows": "내 메시지에 위/아래 화살표 표시",
+	"settings.message_arrows_hint": "내 각 메시지의 버튼 영역에 있는 화살표로, 이전 또는 다음 메시지로 이동합니다.",
 	"settings.sidebar_items": "사이드바 링크",
 	"settings.sidebar_items_hint": "사이드바에 표시하지 않을 링크를 끄세요.",
 
@@ -8722,6 +8766,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ml'] ??= {}, {
 	"settings.project_prefix_hint": "ഒരു പ്രോജക്റ്റിലുള്ള ചാറ്റുകൾക്ക് മുന്നിൽ, സൈഡ്‌ബാറിലും ചാറ്റിന്റെ തലക്കെട്ടിലും, പ്രോജക്റ്റിന്റെ പേര് ചേർക്കുന്നു. അത്തരം ചാറ്റിന്റെ പേര് മാറ്റിയാലും ഈ പ്രിഫിക്സ് പേരിൽ നിലനിൽക്കും.",
 	"settings.tool_images": "ടൂൾ ചിത്രങ്ങൾ പൂർണ്ണ വലുപ്പത്തിൽ കാണിക്കുക",
 	"settings.tool_images_hint": "ടൂളുകൾ (ചിത്ര ജനറേറ്ററുകൾ, MCP സെർവറുകൾ) നൽകുന്ന ചിത്രങ്ങൾ ചെറിയ തംബ്‌നെയിലുകൾക്ക് പകരം പൂർണ്ണ വലുപ്പത്തിൽ കാണിക്കുന്നു.",
+	"settings.message_arrows": "നിങ്ങളുടെ സന്ദേശങ്ങളിൽ മുകളിലേക്കും താഴേക്കുമുള്ള അമ്പടയാളങ്ങൾ കാണിക്കുക",
+	"settings.message_arrows_hint": "നിങ്ങളുടെ ഓരോ സന്ദേശത്തിന്റെയും ബട്ടണുകളിലുള്ള അമ്പടയാളങ്ങൾ. ഇവ നിങ്ങളുടെ മുമ്പത്തെയോ അടുത്തതോ ആയ സന്ദേശത്തിലേക്ക് പോകാൻ സഹായിക്കുന്നു.",
 	"settings.sidebar_items": "സൈഡ്‌ബാർ ലിങ്കുകൾ",
 	"settings.sidebar_items_hint": "സൈഡ്‌ബാറിൽ വേണ്ടാത്ത ലിങ്കുകൾ ഓഫ് ചെയ്യുക.",
 
@@ -9102,6 +9148,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['mr'] ??= {}, {
 	"settings.project_prefix_hint": "प्रोजेक्टमधील चॅट्सच्या आधी, साइडबारमध्ये आणि चॅटच्या शीर्षकात, प्रोजेक्टचे नाव जोडते. अशा चॅटचे नाव बदलले तरी तिच्या नावात हा उपसर्ग राहतो.",
 	"settings.tool_images": "टूल इमेज पूर्ण आकारात दाखवा",
 	"settings.tool_images_hint": "टूल्सनी परत दिलेल्या इमेज (इमेज जनरेटर, MCP सर्व्हर) छोट्या थंबनेलऐवजी पूर्ण आकारात दाखवते.",
+	"settings.message_arrows": "तुमच्या संदेशांवर वर/खाली बाण दाखवा",
+	"settings.message_arrows_hint": "तुमच्या प्रत्येक संदेशाच्या बटणांमधील बाण, जे तुमच्या मागील किंवा पुढील संदेशावर नेतात.",
 	"settings.sidebar_items": "साइडबार लिंक",
 	"settings.sidebar_items_hint": "साइडबारमध्ये नको असलेल्या लिंक बंद करा.",
 
@@ -9482,6 +9530,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['nb'] ??= {}, {
 	"settings.project_prefix_hint": "Setter prosjektnavnet foran samtaler som ligger i et prosjekt, i sidefeltet og i samtaletittelen. Gir du nytt navn til en slik samtale, beholdes prefikset i navnet.",
 	"settings.tool_images": "Vis verktøybilder i full størrelse",
 	"settings.tool_images_hint": "Viser bilder som verktøy returnerer (bildegeneratorer, MCP-servere) i full størrelse i stedet for som små miniatyrbilder.",
+	"settings.message_arrows": "Vis opp/ned-piler på meldingene dine",
+	"settings.message_arrows_hint": "Pilene blant knappene på hver av meldingene dine, som hopper til forrige eller neste melding.",
 	"settings.sidebar_items": "Lenker i sidefeltet",
 	"settings.sidebar_items_hint": "Slå av lenkene du ikke vil ha i sidefeltet.",
 
@@ -9862,6 +9912,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['nl'] ??= {}, {
 	"settings.project_prefix_hint": "Zet de projectnaam voor chats die in een project staan, in de zijbalk en in de titel van de chat. Bij het hernoemen van zo'n chat blijft het voorvoegsel in de naam staan.",
 	"settings.tool_images": "Afbeeldingen van tools op volledige grootte tonen",
 	"settings.tool_images_hint": "Toont afbeeldingen die tools teruggeven (beeldgeneratoren, MCP-servers) op volledige grootte in plaats van als kleine miniaturen.",
+	"settings.message_arrows": "Pijlen omhoog/omlaag bij je berichten tonen",
+	"settings.message_arrows_hint": "De pijlen tussen de knoppen van elk van je berichten waarmee je naar je vorige of volgende bericht springt.",
 	"settings.sidebar_items": "Zijbalklinks",
 	"settings.sidebar_items_hint": "Zet de links uit die je niet in de zijbalk wilt.",
 
@@ -10242,6 +10294,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ny'] ??= {}, {
 	"settings.project_prefix_hint": "Imaika dzina la pulojekiti patsogolo pa macheza omwe ali mu pulojekiti, m'mbali ndi pamutu wa macheza. Mukasintha dzina la macheza otere, chiyambicho chimatsalira m'dzinalo.",
 	"settings.tool_images": "Onetsani zithunzi za zida mu kukula kwake konse",
 	"settings.tool_images_hint": "Imaonetsa zithunzi zomwe zida zimabweza (zopanga zithunzi, ma seva a MCP) mu kukula kwake konse m'malo mwa zithunzi zing'onozing'ono.",
+	"settings.message_arrows": "Onetsani mivi ya mmwamba/pansi pa mauthenga anu",
+	"settings.message_arrows_hint": "Mivi yomwe ili m'mabatani a uthenga wanu uliwonse, yomwe imakutengerani ku uthenga wanu wam'mbuyo kapena wotsatira.",
 	"settings.sidebar_items": "Maulalo a m'mbali",
 	"settings.sidebar_items_hint": "Zimitsani maulalo omwe simukufuna m'mbali.",
 
@@ -10622,6 +10676,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['om'] ??= {}, {
 	"settings.project_prefix_hint": "Haasaawwan pirojektii keessa jiran, cinaa-kaa'aa fi mata-duree haasaa keessatti, maqaa pirojektichaatiin jalqabsiisa. Haasaa akkasii yoo maqaa jijjiirte, jalqabni kun maqaa isaa keessatti hafa.",
 	"settings.tool_images": "Suuraalee meeshaalee guddina guutuun agarsiisi",
 	"settings.tool_images_hint": "Suuraalee meeshaaleen deebisan (uumtoota suuraa, sarvaroota MCP) xiqqeessanii osoo hin taane guddina guutuun agarsiisa.",
+	"settings.message_arrows": "Xiyyoo ol/gadii ergaawwan kee irratti agarsiisi",
+	"settings.message_arrows_hint": "Xiyyoowwan qabduuwwan ergaa kee hundaa keessa jiran, kanneen gara ergaa kee duraa ykn itti aanutti si geessan.",
 	"settings.sidebar_items": "Liinkiiwwan cinaa",
 	"settings.sidebar_items_hint": "Liinkiiwwan cinaa irratti hin barbaanne cufi.",
 
@@ -11002,6 +11058,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['pl'] ??= {}, {
 	"settings.project_prefix_hint": "Dodaje nazwę projektu przed tytułem czatów należących do projektu, na pasku bocznym i w tytule czatu. Przy zmianie nazwy takiego czatu prefiks zostaje zachowany.",
 	"settings.tool_images": "Pokazuj obrazy z narzędzi w pełnym rozmiarze",
 	"settings.tool_images_hint": "Wyświetla obrazy zwracane przez narzędzia (generatory obrazów, serwery MCP) w pełnym rozmiarze zamiast jako małe miniatury.",
+	"settings.message_arrows": "Pokaż strzałki w górę/w dół przy Twoich wiadomościach",
+	"settings.message_arrows_hint": "Strzałki wśród przycisków każdej Twojej wiadomości, które przenoszą do poprzedniej lub następnej wiadomości.",
 	"settings.sidebar_items": "Linki na pasku bocznym",
 	"settings.sidebar_items_hint": "Wyłącz linki, których nie chcesz widzieć na pasku bocznym.",
 
@@ -11382,6 +11440,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['pt-BR'] ??= {}, {
 	"settings.project_prefix_hint": "Coloca o nome do projeto antes dos chats que fazem parte de um, na barra lateral e no título do chat. Ao renomear um desses chats, o prefixo fica no nome.",
 	"settings.tool_images": "Mostrar imagens das ferramentas em tamanho real",
 	"settings.tool_images_hint": "Mostra as imagens retornadas pelas ferramentas (geradores de imagens, servidores MCP) em tamanho real em vez de miniaturas pequenas.",
+	"settings.message_arrows": "Mostrar setas para cima/baixo nas suas mensagens",
+	"settings.message_arrows_hint": "As setas entre os botões de cada uma das suas mensagens, que levam à sua mensagem anterior ou à próxima.",
 	"settings.sidebar_items": "Links da barra lateral",
 	"settings.sidebar_items_hint": "Desative os links que você não quer na barra lateral.",
 
@@ -11762,6 +11822,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['pt-PT'] ??= {}, {
 	"settings.project_prefix_hint": "Adiciona o nome do projeto como prefixo às conversas que pertencem a um projeto, na barra lateral e no título da conversa. Ao mudar o nome de uma dessas conversas, o prefixo mantém-se.",
 	"settings.tool_images": "Mostrar imagens das ferramentas em tamanho real",
 	"settings.tool_images_hint": "Mostra as imagens devolvidas pelas ferramentas (geradores de imagens, servidores MCP) em tamanho real, em vez de miniaturas pequenas.",
+	"settings.message_arrows": "Mostrar setas para cima/baixo nas suas mensagens",
+	"settings.message_arrows_hint": "As setas nos botões de cada uma das suas mensagens que saltam para a sua mensagem anterior ou seguinte.",
 	"settings.sidebar_items": "Ligações da barra lateral",
 	"settings.sidebar_items_hint": "Desative as ligações que não quer na barra lateral.",
 
@@ -12142,6 +12204,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['rn'] ??= {}, {
 	"settings.project_prefix_hint": "Ishira izina ry'umugambi imbere y'ibiganiro biri mu mugambi, mu ruhande no mu mutwe w'ikiganiro. Iyo uhinduye izina ry'ikiganiro nk'ico, iryo zina ry'imbere riguma.",
 	"settings.tool_images": "Erekana amashusho y'ibikoresho mu bunini bwayo bwose",
 	"settings.tool_images_hint": "Yerekana amashusho ibikoresho bigarukana (ivyama amashusho, amaseruveri ya MCP) mu bunini bwayo bwose aho kuyerekana ari matoyi.",
+	"settings.message_arrows": "Erekana imyambi yo hejuru/hasi ku butumwa bwawe",
+	"settings.message_arrows_hint": "Imyambi iri mu mabuto ya buri butumwa bwawe, ikujana ku butumwa bwawe bwabanje canke bukurikira.",
 	"settings.sidebar_items": "Imiyoboro yo mu ruhande",
 	"settings.sidebar_items_hint": "Zimya imiyoboro udashaka ko iboneka mu ruhande.",
 
@@ -12522,6 +12586,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ru'] ??= {}, {
 	"settings.project_prefix_hint": "Добавляет название проекта перед названием чатов из проекта — в боковой панели и в заголовке чата. При переименовании такого чата префикс сохраняется в названии.",
 	"settings.tool_images": "Показывать изображения инструментов в полном размере",
 	"settings.tool_images_hint": "Показывает изображения, возвращаемые инструментами (генераторами изображений, MCP-серверами), в полном размере, а не маленькими миниатюрами.",
+	"settings.message_arrows": "Показывать стрелки вверх/вниз у ваших сообщений",
+	"settings.message_arrows_hint": "Стрелки среди кнопок каждого вашего сообщения для перехода к предыдущему или следующему вашему сообщению.",
 	"settings.sidebar_items": "Ссылки на боковой панели",
 	"settings.sidebar_items_hint": "Отключите ссылки, которые не нужны на боковой панели.",
 
@@ -12902,6 +12968,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['rw'] ??= {}, {
 	"settings.project_prefix_hint": "Ishyira izina ry'umushinga imbere y'ibiganiro biri mu mushinga, mu ruhande no mu mutwe w'ikiganiro. Iyo uhinduye izina ry'ikiganiro nk'icyo, iryo zina ry'imbere rigumamo.",
 	"settings.tool_images": "Erekana amafoto y'ibikoresho mu bunini bwuzuye",
 	"settings.tool_images_hint": "Yerekana amafoto ibikoresho bigarura (ibikora amafoto, seriveri za MCP) mu bunini bwuzuye aho kuba utwifoto duto.",
+	"settings.message_arrows": "Erekana imyambi yo hejuru/hasi ku butumwa bwawe",
+	"settings.message_arrows_hint": "Imyambi iri mu dutufe twa buri butumwa bwawe igufasha kujya ku butumwa bwawe bubanziriza cyangwa bukurikiraho.",
 	"settings.sidebar_items": "Imiyoboro yo ku ruhande",
 	"settings.sidebar_items_hint": "Zimya imiyoboro udashaka ko igaragara ku ruhande.",
 
@@ -13282,6 +13350,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['so'] ??= {}, {
 	"settings.project_prefix_hint": "Wadahadallada mashruuc ku jira wuxuu horgaleeyaa magaca mashruuca, ee sidebar-ka iyo cinwaanka wadahadalka. Haddii wadahadalkaas magaciisa la beddelo, horgalaha wuu ku sii jiraa magaciisa.",
 	"settings.tool_images": "Muuji sawirrada qalabka cabbirkooda buuxa",
 	"settings.tool_images_hint": "Wuxuu muujiyaa sawirrada qalabku soo celiyo (soo saarayaasha sawirka, server-yada MCP) cabbir buuxa halkii ay ka ahaan lahaayeen sawirro yaryar.",
+	"settings.message_arrows": "Tus fallaadha kor/hoos ee fariimahaaga",
+	"settings.message_arrows_hint": "Fallaadhaha ku jira badhamada fariin kasta oo aad dirtay, kuwaas oo kuu gudbiya fariintaadii hore ama tan xigta.",
 	"settings.sidebar_items": "Xiriirada dhinaca",
 	"settings.sidebar_items_hint": "Dami xiriirada aadan rabin inay ka muuqdaan dhinaca.",
 
@@ -13662,6 +13732,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['sv'] ??= {}, {
 	"settings.project_prefix_hint": "Lägger till projektets namn före chattar som ingår i ett projekt, i sidofältet och i chattens rubrik. Om du byter namn på en sådan chatt behålls prefixet i namnet.",
 	"settings.tool_images": "Visa verktygsbilder i full storlek",
 	"settings.tool_images_hint": "Visar bilder som verktyg returnerar (bildgeneratorer, MCP-servrar) i full storlek i stället för som små miniatyrer.",
+	"settings.message_arrows": "Visa upp-/nedpilar på dina meddelanden",
+	"settings.message_arrows_hint": "Pilarna bland knapparna på vart och ett av dina meddelanden, som hoppar till ditt föregående eller nästa meddelande.",
 	"settings.sidebar_items": "Länkar i sidofältet",
 	"settings.sidebar_items_hint": "Stäng av de länkar du inte vill ha i sidofältet.",
 
@@ -14042,6 +14114,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['sw'] ??= {}, {
 	"settings.project_prefix_hint": "Huweka jina la mradi mbele ya gumzo zilizo ndani ya mradi, kwenye utepe wa pembeni na kichwa cha gumzo. Ukibadilisha jina la gumzo kama hilo, kiambishi hicho kinabaki kwenye jina lake.",
 	"settings.tool_images": "Onyesha picha za zana kwa ukubwa kamili",
 	"settings.tool_images_hint": "Huonyesha picha zinazorudishwa na zana (vitengeneza picha, seva za MCP) kwa ukubwa kamili badala ya vijipicha vidogo.",
+	"settings.message_arrows": "Onyesha mishale ya juu/chini kwenye jumbe zako",
+	"settings.message_arrows_hint": "Mishale iliyo kwenye vitufe vya kila jumbe yako, inayokupeleka kwenye jumbe yako iliyotangulia au inayofuata.",
 	"settings.sidebar_items": "Viungo vya upau wa kando",
 	"settings.sidebar_items_hint": "Zima viungo usivyovitaka kwenye upau wa kando.",
 
@@ -14422,6 +14496,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ta'] ??= {}, {
 	"settings.project_prefix_hint": "திட்டத்தில் உள்ள அரட்டைகளுக்கு, பக்கப்பட்டியிலும் அரட்டைத் தலைப்பிலும் திட்டத்தின் பெயரை முன்னொட்டாகச் சேர்க்கும். அத்தகைய அரட்டையை மறுபெயரிட்டாலும் முன்னொட்டு பெயரில் நீடிக்கும்.",
 	"settings.tool_images": "கருவிப் படங்களை முழு அளவில் காட்டு",
 	"settings.tool_images_hint": "கருவிகள் (பட உருவாக்கிகள், MCP சேவையகங்கள்) தரும் படங்களைச் சிறிய சிறுபடங்களாக அல்லாமல் முழு அளவில் காட்டும்.",
+	"settings.message_arrows": "உங்கள் செய்திகளில் மேல்/கீழ் அம்புகளைக் காட்டு",
+	"settings.message_arrows_hint": "உங்கள் ஒவ்வொரு செய்தியின் பொத்தான்களிலும் உள்ள அம்புகள், உங்கள் முந்தைய அல்லது அடுத்த செய்திக்குச் செல்ல உதவும்.",
 	"settings.sidebar_items": "பக்கப்பட்டி இணைப்புகள்",
 	"settings.sidebar_items_hint": "பக்கப்பட்டியில் வேண்டாத இணைப்புகளை முடக்கவும்.",
 
@@ -14802,6 +14878,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['te'] ??= {}, {
 	"settings.project_prefix_hint": "ప్రాజెక్ట్‌లో ఉన్న చాట్‌లకు సైడ్‌బార్‌లో మరియు చాట్ శీర్షికలో ప్రాజెక్ట్ పేరును ముందు చేరుస్తుంది. అలాంటి చాట్ పేరు మార్చినా, ఆ పేరులో ఈ ఉపసర్గ అలాగే ఉంటుంది.",
 	"settings.tool_images": "టూల్ చిత్రాలను పూర్తి పరిమాణంలో చూపు",
 	"settings.tool_images_hint": "టూల్‌లు అందించే చిత్రాలను (ఇమేజ్ జనరేటర్‌లు, MCP సర్వర్‌లు) చిన్న థంబ్‌నెయిల్‌లుగా కాకుండా పూర్తి పరిమాణంలో చూపిస్తుంది.",
+	"settings.message_arrows": "మీ సందేశాలపై పైకి/కిందికి బాణాలను చూపించు",
+	"settings.message_arrows_hint": "మీ ప్రతి సందేశం బటన్‌లలో ఉండే బాణాలు, ఇవి మీ మునుపటి లేదా తదుపరి సందేశానికి తీసుకెళ్తాయి.",
 	"settings.sidebar_items": "సైడ్‌బార్ లింక్‌లు",
 	"settings.sidebar_items_hint": "సైడ్‌బార్‌లో మీకు అక్కర్లేని లింక్‌లను ఆఫ్ చేయండి.",
 
@@ -15182,6 +15260,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['th'] ??= {}, {
 	"settings.project_prefix_hint": "เติมชื่อโปรเจกต์นำหน้าแชทที่อยู่ในโปรเจกต์ ทั้งในแถบด้านข้างและชื่อแชท การเปลี่ยนชื่อแชทดังกล่าวจะคงคำนำหน้าไว้ในชื่อ",
 	"settings.tool_images": "แสดงรูปภาพจากเครื่องมือขนาดเต็ม",
 	"settings.tool_images_hint": "แสดงรูปภาพที่เครื่องมือส่งกลับมา (ตัวสร้างรูปภาพ, เซิร์ฟเวอร์ MCP) ในขนาดเต็มแทนภาพย่อขนาดเล็ก",
+	"settings.message_arrows": "แสดงลูกศรขึ้น/ลงบนข้อความของคุณ",
+	"settings.message_arrows_hint": "ลูกศรในปุ่มของข้อความแต่ละข้อความของคุณ ใช้สำหรับข้ามไปยังข้อความก่อนหน้าหรือถัดไปของคุณ",
 	"settings.sidebar_items": "ลิงก์ในแถบด้านข้าง",
 	"settings.sidebar_items_hint": "ปิดลิงก์ที่คุณไม่ต้องการให้แสดงในแถบด้านข้าง",
 
@@ -15562,6 +15642,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['tr'] ??= {}, {
 	"settings.project_prefix_hint": "Bir projedeki sohbetlerin başına, kenar çubuğunda ve sohbet başlığında projenin adını ekler. Böyle bir sohbeti yeniden adlandırdığınızda ön ek adında kalır.",
 	"settings.tool_images": "Araç görsellerini tam boyutta göster",
 	"settings.tool_images_hint": "Araçların döndürdüğü görselleri (görsel oluşturucular, MCP sunucuları) küçük önizlemeler yerine tam boyutta gösterir.",
+	"settings.message_arrows": "Mesajlarınızda yukarı/aşağı okları göster",
+	"settings.message_arrows_hint": "Her mesajınızın düğmeleri arasında yer alan ve sizi önceki ya da sonraki mesajınıza götüren oklar.",
 	"settings.sidebar_items": "Kenar çubuğu bağlantıları",
 	"settings.sidebar_items_hint": "Kenar çubuğunda görmek istemediğiniz bağlantıları kapatın.",
 
@@ -15942,6 +16024,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['uk'] ??= {}, {
 	"settings.project_prefix_hint": "Додає назву проєкту на початок назв чатів, що належать до проєкту, на бічній панелі та в заголовку чату. Під час перейменування такого чату префікс зберігається в назві.",
 	"settings.tool_images": "Показувати зображення інструментів у повному розмірі",
 	"settings.tool_images_hint": "Показує зображення, які повертають інструменти (генератори зображень, сервери MCP), у повному розмірі замість маленьких мініатюр.",
+	"settings.message_arrows": "Показувати стрілки вгору/вниз на ваших повідомленнях",
+	"settings.message_arrows_hint": "Стрілки серед кнопок кожного вашого повідомлення, які переходять до попереднього або наступного вашого повідомлення.",
 	"settings.sidebar_items": "Посилання на бічній панелі",
 	"settings.sidebar_items_hint": "Вимкніть посилання, які не потрібні на бічній панелі.",
 
@@ -16322,6 +16406,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ur'] ??= {}, {
 	"settings.project_prefix_hint": "کسی پروجیکٹ میں موجود چیٹس کے آگے سائڈبار اور چیٹ کے عنوان میں پروجیکٹ کا نام لگاتا ہے۔ ایسی چیٹ کا نام بدلنے پر بھی یہ سابقہ نام میں برقرار رہتا ہے۔",
 	"settings.tool_images": "ٹول کی تصاویر پورے سائز میں دکھائیں",
 	"settings.tool_images_hint": "ٹولز (تصویر بنانے والے، MCP سرورز) سے ملنے والی تصاویر چھوٹے تھمب نیلز کے بجائے پورے سائز میں دکھاتا ہے۔",
+	"settings.message_arrows": "اپنے پیغامات پر اوپر/نیچے کے تیر دکھائیں",
+	"settings.message_arrows_hint": "آپ کے ہر پیغام کے بٹنوں میں موجود تیر، جن سے آپ اپنے پچھلے یا اگلے پیغام پر جا سکتے ہیں۔",
 	"settings.sidebar_items": "سائیڈبار لنکس",
 	"settings.sidebar_items_hint": "جو لنکس آپ سائیڈبار میں نہیں چاہتے، انہیں بند کر دیں۔",
 
@@ -16702,6 +16788,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['vi'] ??= {}, {
 	"settings.project_prefix_hint": "Thêm tên dự án vào trước các cuộc trò chuyện thuộc dự án, trong thanh bên và tiêu đề cuộc trò chuyện. Khi đổi tên cuộc trò chuyện đó, tiền tố vẫn được giữ trong tên.",
 	"settings.tool_images": "Hiện hình ảnh công cụ ở kích thước đầy đủ",
 	"settings.tool_images_hint": "Hiện hình ảnh do công cụ trả về (trình tạo ảnh, máy chủ MCP) ở kích thước đầy đủ thay vì hình thu nhỏ.",
+	"settings.message_arrows": "Hiện mũi tên lên/xuống trên tin nhắn của bạn",
+	"settings.message_arrows_hint": "Các mũi tên trong nhóm nút của mỗi tin nhắn của bạn, dùng để chuyển đến tin nhắn trước hoặc tin nhắn tiếp theo của bạn.",
 	"settings.sidebar_items": "Liên kết thanh bên",
 	"settings.sidebar_items_hint": "Tắt các liên kết bạn không muốn hiển thị trên thanh bên.",
 
@@ -17082,6 +17170,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['wo'] ??= {}, {
 	"settings.project_prefix_hint": "Dafay def turu projet bi ci kanam waxtaan yi nekk ci projet, ci sidebar bi ak ci turu waxtaan bi. Bu nga soppee turu waxtaan bu mel noonu, tur bi ci kanam dafay des ci turam.",
 	"settings.tool_images": "Wone nataali jumtukaay yi ci seen dayo",
 	"settings.tool_images_hint": "Dafay wone nataal yi jumtukaay yi delloo (defarkati nataal, serwëru MCP) ci seen dayo bu mat, te du ci nataal yu ndaw.",
+	"settings.message_arrows": "Wone fett yu kaw/suuf ci sa bataaxal yi",
+	"settings.message_arrows_hint": "Fett yi nekk ci butoŋ yu sa bataaxal yépp, yi lay yóbbu ci sa bataaxal bi jiitu walla bi topp.",
 	"settings.sidebar_items": "Lëkkalekaay yu wet gi",
 	"settings.sidebar_items_hint": "Fey lëkkalekaay yi nga bëggul ci wet gi.",
 
@@ -17462,6 +17552,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['yo'] ??= {}, {
 	"settings.project_prefix_hint": "Ó ń fi orúkọ iṣẹ́ àkànṣe ṣáájú àwọn ìjíròrò tó wà nínú iṣẹ́ àkànṣe, ní ẹ̀gbẹ́ àti nínú àkọlé ìjíròrò. Tí o bá yí orúkọ irú ìjíròrò bẹ́ẹ̀ padà, orúkọ iṣẹ́ àkànṣe yóò wà níwájú rẹ̀.",
 	"settings.tool_images": "Fi àwòrán irinṣẹ́ hàn ní ìwọ̀n kíkún",
 	"settings.tool_images_hint": "Ó ń fi àwọn àwòrán tí irinṣẹ́ dá padà (olùṣẹ̀dá àwòrán, olùpèsè MCP) hàn ní ìwọ̀n kíkún dípò àwòrán kékeré.",
+	"settings.message_arrows": "Fi àwọn ọfà òkè/ìsàlẹ̀ hàn lórí àwọn ìfiránṣẹ́ rẹ",
+	"settings.message_arrows_hint": "Àwọn ọfà tó wà láàrin àwọn bọ́tìnnì ìfiránṣẹ́ rẹ kọ̀ọ̀kan, tí ń fò lọ sí ìfiránṣẹ́ rẹ tó ṣáájú tàbí èyí tó tẹ̀lé e.",
 	"settings.sidebar_items": "Àwọn ìjápọ̀ ẹ̀gbẹ́",
 	"settings.sidebar_items_hint": "Pa àwọn ìjápọ̀ tí o kò fẹ́ nínú ọ̀pá ẹ̀gbẹ́.",
 
@@ -17842,6 +17934,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['zh-Hans'] ??= {}, {
 	"settings.project_prefix_hint": "在侧边栏和对话标题中，为项目内的对话加上项目名称前缀。重命名此类对话时，名称中会保留该前缀。",
 	"settings.tool_images": "以完整尺寸显示工具图片",
 	"settings.tool_images_hint": "以完整尺寸显示工具（图像生成器、MCP 服务器）返回的图片，而非小缩略图。",
+	"settings.message_arrows": "在你的消息上显示上/下箭头",
+	"settings.message_arrows_hint": "你每条消息的按钮栏中的箭头，可跳转到你的上一条或下一条消息。",
 	"settings.sidebar_items": "侧边栏链接",
 	"settings.sidebar_items_hint": "关闭不想在侧边栏中显示的链接。",
 
@@ -18222,6 +18316,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['zh-Hant'] ??= {}, {
 	"settings.project_prefix_hint": "在側邊欄和對話標題中，為專案內的對話加上專案名稱作為前綴。重新命名此類對話時，名稱會保留該前綴。",
 	"settings.tool_images": "以完整大小顯示工具圖片",
 	"settings.tool_images_hint": "以完整大小顯示工具（圖片產生器、MCP 伺服器）傳回的圖片，而非小型縮圖。",
+	"settings.message_arrows": "在您的訊息上顯示上/下箭頭",
+	"settings.message_arrows_hint": "您每則訊息的按鈕列中的箭頭，可跳至您的上一則或下一則訊息。",
 	"settings.sidebar_items": "側邊欄連結",
 	"settings.sidebar_items_hint": "關閉你不想在側邊欄中顯示的連結。",
 

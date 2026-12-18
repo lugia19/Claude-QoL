@@ -697,6 +697,29 @@
 	}, { label: 'advanced-edit' });
 	//#endregion
 
+	// A message sent while Claude is still answering waits in claude.ai's queue (send_state QUEUED), and
+	// one that failed to go out is NOT_SENT: neither is in the conversation, so there's nothing to edit.
+	// A style rule hides the button on their rows (user rows are keyed by message id), kept in step with
+	// the stream.
+	const UNSENT_STATES = new Set(['SEND_STATE_QUEUED', 'SEND_STATE_NOT_SENT']);
+	const unsentIds = new Set();
+	const unsentStyle = document.documentElement.appendChild(document.createElement('style'));
+	QolBardHost.observe(function hideEditOnUnsent(event) {
+		const update = event.update;
+		if (!update) return;
+		const before = [...unsentIds].join();
+		if (update.replace_all_state) unsentIds.clear();
+		for (const message of update.messages ?? []) {
+			if (UNSENT_STATES.has(message.send_state)) unsentIds.add(message.id);
+			else unsentIds.delete(message.id);
+		}
+		for (const id of update.deleted_message_ids ?? []) unsentIds.delete(id);
+		if ([...unsentIds].join() === before) return;
+		unsentStyle.textContent = unsentIds.size
+			? [...unsentIds].map(id => `[data-turn-key="${CSS.escape(id)}"] .advanced-edit-button`).join(', ') + ' { display: none !important; }'
+			: '';
+	}, { label: 'advanced-edit-unsent' });
+
 	MessageButtonBar.register({
 		buttonClass: 'advanced-edit-button',
 		target: 'user',

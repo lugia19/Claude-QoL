@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['fr'] ??= {}, {
 	"settings.project_prefix_hint": "Ajoute le nom du projet devant les chats qui en font partie, dans la barre latérale et le titre du chat. Renommer un de ces chats garde le préfixe dans son nom.",
 	"settings.tool_images": "Afficher les images des outils en taille réelle",
 	"settings.tool_images_hint": "Affiche les images renvoyées par les outils (générateurs d'images, serveurs MCP) en taille réelle plutôt qu'en petites miniatures.",
+	"settings.message_arrows": "Afficher les flèches haut/bas sur vos messages",
+	"settings.message_arrows_hint": "Les flèches parmi les boutons de chacun de vos messages, qui permettent d'accéder à votre message précédent ou suivant.",
 	"settings.sidebar_items": "Liens de la barre latérale",
 	"settings.sidebar_items_hint": "Désactivez les liens que vous ne voulez pas afficher dans la barre latérale.",
 

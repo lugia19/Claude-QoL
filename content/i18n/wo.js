@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['wo'] ??= {}, {
 	"settings.project_prefix_hint": "Dafay def turu projet bi ci kanam waxtaan yi nekk ci projet, ci sidebar bi ak ci turu waxtaan bi. Bu nga soppee turu waxtaan bu mel noonu, tur bi ci kanam dafay des ci turam.",
 	"settings.tool_images": "Wone nataali jumtukaay yi ci seen dayo",
 	"settings.tool_images_hint": "Dafay wone nataal yi jumtukaay yi delloo (defarkati nataal, serwëru MCP) ci seen dayo bu mat, te du ci nataal yu ndaw.",
+	"settings.message_arrows": "Wone fett yu kaw/suuf ci sa bataaxal yi",
+	"settings.message_arrows_hint": "Fett yi nekk ci butoŋ yu sa bataaxal yépp, yi lay yóbbu ci sa bataaxal bi jiitu walla bi topp.",
 	"settings.sidebar_items": "Lëkkalekaay yu wet gi",
 	"settings.sidebar_items_hint": "Fey lëkkalekaay yi nga bëggul ci wet gi.",
 

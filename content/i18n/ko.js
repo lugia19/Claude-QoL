@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['ko'] ??= {}, {
 	"settings.project_prefix_hint": "프로젝트에 속한 채팅 이름 앞에 사이드바와 채팅 제목에서 프로젝트 이름을 붙입니다. 이런 채팅의 이름을 바꾸면 접두어가 이름에 남습니다.",
 	"settings.tool_images": "도구 이미지를 원래 크기로 표시",
 	"settings.tool_images_hint": "도구(이미지 생성기, MCP 서버)가 반환한 이미지를 작은 썸네일 대신 원래 크기로 표시합니다.",
+	"settings.message_arrows": "내 메시지에 위/아래 화살표 표시",
+	"settings.message_arrows_hint": "내 각 메시지의 버튼 영역에 있는 화살표로, 이전 또는 다음 메시지로 이동합니다.",
 	"settings.sidebar_items": "사이드바 링크",
 	"settings.sidebar_items_hint": "사이드바에 표시하지 않을 링크를 끄세요.",
 

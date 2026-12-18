@@ -301,13 +301,7 @@
 
 	// #endregion
 	// #region  USER NAVIGATION BUTTONS (MessageButtonBar)
-	function findMessageFromButton(button) {
-		const actionsGroup = button.closest('[role="toolbar"][data-cds="MessageActions"], [role="group"][aria-label="Message actions"]');
-		if (!actionsGroup) return null;
-		const messageContainer = actionsGroup.closest('.group');
-		if (!messageContainer) return null;
-		return messageContainer.querySelector('[data-testid="user-message"], .font-user-message, .\\!font-user-message');
-	}
+	const findMessageFromButton = (button) => turnRowOf(button);
 
 	// Is the neighbouring user message already rendered? The virtualizer tags each row with
 	// a data-index, so "is this really the adjacent one" is a structural question — compare
@@ -732,17 +726,12 @@
 			pages: ['chat'],
 		});
 
-		MessageButtonBar.register({
-			buttonClass: 'nav-up-button',
-			target: 'user',
-			createFn: createNavUpButton,
-			pages: ['chat'],
-		});
-		MessageButtonBar.register({
-			buttonClass: 'nav-down-button',
-			target: 'user',
-			createFn: createNavDownButton,
-			pages: ['chat'],
+		// The up/down arrows can be turned off in Extension settings, which reloads the page.
+		settingsRegistry.get(SETTINGS_KEYS.NAVIGATION.MESSAGE_ARROWS).then(show => {
+			if (!show) return;
+			for (const [buttonClass, createFn] of [['nav-up-button', createNavUpButton], ['nav-down-button', createNavDownButton]]) {
+				MessageButtonBar.register({ buttonClass, target: 'user', createFn, pages: ['chat'] });
+			}
 		});
 	}
 

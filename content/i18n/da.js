@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['da'] ??= {}, {
 	"settings.project_prefix_hint": "Sætter projektets navn foran chats, der ligger i et projekt, i sidepanelet og i chattens titel. Hvis du omdøber sådan en chat, beholder navnet præfikset.",
 	"settings.tool_images": "Vis værktøjsbilleder i fuld størrelse",
 	"settings.tool_images_hint": "Viser billeder, som værktøjer returnerer (billedgeneratorer, MCP-servere), i fuld størrelse i stedet for som små miniaturer.",
+	"settings.message_arrows": "Vis op/ned-pile på dine beskeder",
+	"settings.message_arrows_hint": "Pilene blandt knapperne på hver af dine beskeder, som springer til din forrige eller næste besked.",
 	"settings.sidebar_items": "Links i sidepanelet",
 	"settings.sidebar_items_hint": "Slå de links fra, du ikke vil have i sidepanelet.",
 

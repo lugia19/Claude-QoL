@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['it'] ??= {}, {
 	"settings.project_prefix_hint": "Antepone il nome del progetto alle chat che ne fanno parte, nella barra laterale e nel titolo della chat. Rinominando una di queste chat, il prefisso resta nel nome.",
 	"settings.tool_images": "Mostra le immagini degli strumenti a grandezza piena",
 	"settings.tool_images_hint": "Mostra le immagini restituite dagli strumenti (generatori di immagini, server MCP) a grandezza piena invece che come piccole miniature.",
+	"settings.message_arrows": "Mostra frecce su/giù sui tuoi messaggi",
+	"settings.message_arrows_hint": "Le frecce tra i pulsanti di ciascuno dei tuoi messaggi, per passare al tuo messaggio precedente o successivo.",
 	"settings.sidebar_items": "Link nella barra laterale",
 	"settings.sidebar_items_hint": "Disattiva i link che non vuoi nella barra laterale.",
 

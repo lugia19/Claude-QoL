@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['fil'] ??= {}, {
 	"settings.project_prefix_hint": "Nilalagyan ng pangalan ng project sa unahan ang mga chat na nasa project, sa sidebar at sa pamagat ng chat. Kapag pinalitan ang pangalan ng ganitong chat, mananatili ang prefix sa pangalan nito.",
 	"settings.tool_images": "Ipakita nang buong laki ang mga larawan ng tool",
 	"settings.tool_images_hint": "Ipinapakita nang buong laki ang mga larawang ibinabalik ng mga tool (image generator, MCP server) sa halip na maliliit na thumbnail.",
+	"settings.message_arrows": "Ipakita ang mga arrow pataas/pababa sa iyong mga mensahe",
+	"settings.message_arrows_hint": "Ang mga arrow sa mga button ng bawat mensahe mo na lumilipat sa nakaraan o susunod mong mensahe.",
 	"settings.sidebar_items": "Mga link sa sidebar",
 	"settings.sidebar_items_hint": "I-off ang mga link na ayaw mong makita sa sidebar.",
 
