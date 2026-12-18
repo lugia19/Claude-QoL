@@ -1,2 +1,1 @@
-Chats started on Sonnet 4.6 now stay on it, on free and paid accounts: they used to switch to Sonnet 5.5 after the first reply
-In a narrow window, the buttons at the top of a chat now fold into the "More actions" menu so the chat's title stays readable
+Opening a long chat from the sidebar loads the whole conversation again with "Load whole conversations" on: since claude.ai changed how it streams chats, only the latest messages loaded unless you refreshed the page
