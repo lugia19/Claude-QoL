@@ -52,7 +52,7 @@ const SETTINGS_KEYS = {
 	},
 	NAVIGATION: {
 		BOOKMARKS: { key: 'navigation_bookmarks', default: {}, type: 'object' },
-		// The up/down arrows on your messages (navigation.js), hidden by a style rule while off.
+		// The up/down arrows on your messages (navigation.js): not registered while off.
 		MESSAGE_ARROWS: { key: 'navigation_message_arrows', default: true, type: 'boolean' },
 	},
 	// Mirrored to localStorage[claude_qol_full_load] by extension-settings.js for content/main/full-load.js.
