@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['yo'] ??= {}, {
 	"settings.project_prefix_hint": "Ó ń fi orúkọ iṣẹ́ àkànṣe ṣáájú àwọn ìjíròrò tó wà nínú iṣẹ́ àkànṣe, ní ẹ̀gbẹ́ àti nínú àkọlé ìjíròrò. Tí o bá yí orúkọ irú ìjíròrò bẹ́ẹ̀ padà, orúkọ iṣẹ́ àkànṣe yóò wà níwájú rẹ̀.",
 	"settings.tool_images": "Fi àwòrán irinṣẹ́ hàn ní ìwọ̀n kíkún",
 	"settings.tool_images_hint": "Ó ń fi àwọn àwòrán tí irinṣẹ́ dá padà (olùṣẹ̀dá àwòrán, olùpèsè MCP) hàn ní ìwọ̀n kíkún dípò àwòrán kékeré.",
+	"settings.message_arrows": "Fi àwọn ọfà òkè/ìsàlẹ̀ hàn lórí àwọn ìfiránṣẹ́ rẹ",
+	"settings.message_arrows_hint": "Àwọn ọfà tó wà láàrin àwọn bọ́tìnnì ìfiránṣẹ́ rẹ kọ̀ọ̀kan, tí ń fò lọ sí ìfiránṣẹ́ rẹ tó ṣáájú tàbí èyí tó tẹ̀lé e.",
 	"settings.sidebar_items": "Àwọn ìjápọ̀ ẹ̀gbẹ́",
 	"settings.sidebar_items_hint": "Pa àwọn ìjápọ̀ tí o kò fẹ́ nínú ọ̀pá ẹ̀gbẹ́.",
 

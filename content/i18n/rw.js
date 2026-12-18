@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['rw'] ??= {}, {
 	"settings.project_prefix_hint": "Ishyira izina ry'umushinga imbere y'ibiganiro biri mu mushinga, mu ruhande no mu mutwe w'ikiganiro. Iyo uhinduye izina ry'ikiganiro nk'icyo, iryo zina ry'imbere rigumamo.",
 	"settings.tool_images": "Erekana amafoto y'ibikoresho mu bunini bwuzuye",
 	"settings.tool_images_hint": "Yerekana amafoto ibikoresho bigarura (ibikora amafoto, seriveri za MCP) mu bunini bwuzuye aho kuba utwifoto duto.",
+	"settings.message_arrows": "Erekana imyambi yo hejuru/hasi ku butumwa bwawe",
+	"settings.message_arrows_hint": "Imyambi iri mu dutufe twa buri butumwa bwawe igufasha kujya ku butumwa bwawe bubanziriza cyangwa bukurikiraho.",
 	"settings.sidebar_items": "Imiyoboro yo ku ruhande",
 	"settings.sidebar_items_hint": "Zimya imiyoboro udashaka ko igaragara ku ruhande.",
 

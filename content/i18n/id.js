@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['id'] ??= {}, {
 	"settings.project_prefix_hint": "Menambahkan nama proyek di depan obrolan yang ada di dalam proyek, di bilah samping dan judul obrolan. Mengganti nama obrolan seperti itu tetap menyimpan awalan di namanya.",
 	"settings.tool_images": "Tampilkan gambar dari alat dalam ukuran penuh",
 	"settings.tool_images_hint": "Menampilkan gambar yang dihasilkan alat (generator gambar, server MCP) dalam ukuran penuh, bukan sebagai thumbnail kecil.",
+	"settings.message_arrows": "Tampilkan panah atas/bawah di pesan Anda",
+	"settings.message_arrows_hint": "Panah di tombol setiap pesan Anda untuk melompat ke pesan Anda sebelumnya atau berikutnya.",
 	"settings.sidebar_items": "Tautan bilah sisi",
 	"settings.sidebar_items_hint": "Nonaktifkan tautan yang tidak ingin Anda tampilkan di bilah sisi.",
 

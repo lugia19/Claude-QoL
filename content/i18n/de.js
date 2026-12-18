@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['de'] ??= {}, {
 	"settings.project_prefix_hint": "Stellt Chats in einem Projekt den Projektnamen voran, in der Seitenleiste und im Chat-Titel. Wenn du einen solchen Chat umbenennst, bleibt das Präfix im Namen.",
 	"settings.tool_images": "Bilder von Tools in voller Größe anzeigen",
 	"settings.tool_images_hint": "Zeigt die Bilder, die Tools zurückgeben (Bildgeneratoren, MCP-Server), in voller Größe statt als kleine Vorschaubilder.",
+	"settings.message_arrows": "Auf-/Ab-Pfeile an deinen Nachrichten anzeigen",
+	"settings.message_arrows_hint": "Die Pfeile bei den Schaltflächen deiner Nachrichten, mit denen du zu deiner vorherigen oder nächsten Nachricht springst.",
 	"settings.sidebar_items": "Links in der Seitenleiste",
 	"settings.sidebar_items_hint": "Deaktiviere die Links, die du nicht in der Seitenleiste haben möchtest.",
 

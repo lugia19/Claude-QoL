@@ -358,6 +358,8 @@ Object.assign((globalThis.CLAUDE_EXT_I18N ??= {})['pt-PT'] ??= {}, {
 	"settings.project_prefix_hint": "Adiciona o nome do projeto como prefixo às conversas que pertencem a um projeto, na barra lateral e no título da conversa. Ao mudar o nome de uma dessas conversas, o prefixo mantém-se.",
 	"settings.tool_images": "Mostrar imagens das ferramentas em tamanho real",
 	"settings.tool_images_hint": "Mostra as imagens devolvidas pelas ferramentas (geradores de imagens, servidores MCP) em tamanho real, em vez de miniaturas pequenas.",
+	"settings.message_arrows": "Mostrar setas para cima/baixo nas suas mensagens",
+	"settings.message_arrows_hint": "As setas nos botões de cada uma das suas mensagens que saltam para a sua mensagem anterior ou seguinte.",
 	"settings.sidebar_items": "Ligações da barra lateral",
 	"settings.sidebar_items_hint": "Desative as ligações que não quer na barra lateral.",
 
