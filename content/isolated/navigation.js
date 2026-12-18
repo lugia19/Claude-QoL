@@ -302,11 +302,8 @@
 	// #endregion
 	// #region  USER NAVIGATION BUTTONS (MessageButtonBar)
 	function findMessageFromButton(button) {
-		const actionsGroup = button.closest('[role="toolbar"][data-cds="MessageActions"], [role="group"][aria-label="Message actions"]');
-		if (!actionsGroup) return null;
-		const messageContainer = actionsGroup.closest('.group');
-		if (!messageContainer) return null;
-		return messageContainer.querySelector('[data-testid="user-message"], .font-user-message, .\\!font-user-message');
+		const row = turnRowOf(button);
+		return row ? getUIMessages().userMessages.find(message => turnRowOf(message) === row) ?? null : null;
 	}
 
 	// Is the neighbouring user message already rendered? The virtualizer tags each row with
@@ -732,17 +729,21 @@
 			pages: ['chat'],
 		});
 
-		MessageButtonBar.register({
-			buttonClass: 'nav-up-button',
-			target: 'user',
-			createFn: createNavUpButton,
-			pages: ['chat'],
-		});
-		MessageButtonBar.register({
-			buttonClass: 'nav-down-button',
-			target: 'user',
-			createFn: createNavDownButton,
-			pages: ['chat'],
+		// The up/down arrows can be turned off in Extension settings, which reloads the page.
+		settingsRegistry.get(SETTINGS_KEYS.NAVIGATION.MESSAGE_ARROWS).then(show => {
+			if (!show) return;
+			MessageButtonBar.register({
+				buttonClass: 'nav-up-button',
+				target: 'user',
+				createFn: createNavUpButton,
+				pages: ['chat'],
+			});
+			MessageButtonBar.register({
+				buttonClass: 'nav-down-button',
+				target: 'user',
+				createFn: createNavDownButton,
+				pages: ['chat'],
+			});
 		});
 	}
 

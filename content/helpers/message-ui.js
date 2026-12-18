@@ -14,7 +14,10 @@ function findMessageControls(messageElement) {
 function getUIMessages() {
 	const assistantMessages = Array.from(document.querySelectorAll('.font-claude-response, .\\!font-claude-response, [data-testid="assistant-message"]'))
 		.filter(el => !el.classList.contains('text-text-300'));
-	const userMessages = Array.from(document.querySelectorAll('.font-user-message, .\\!font-user-message, [data-testid="user-message"]'));
+	// A user message with only an image or a file has no text bubble: its row stands in for it.
+	const bubble = '.font-user-message, .\\!font-user-message, [data-testid="user-message"]';
+	const userMessages = Array.from(document.querySelectorAll(`${bubble}, [data-turn-key][data-cds="UserMessage"]`))
+		.filter(el => !el.matches('[data-turn-key]') || !el.querySelector(bubble));
 
 	// Sort by document order. Do NOT interleave by index: the message list is
 	// virtualized, so the rendered window is an arbitrary slice that can start
@@ -455,6 +458,17 @@ const MessageButtonBar = {
 		if (!this._pollInterval) {
 			this._pollInterval = setInterval(() => this._tick(), 1000);
 			this._tick();
+			// Rows the virtualizer renders while scrolling would wait up to a second for the poll, so a
+			// pass also runs as soon as a toolbar, or something inside one, is added. A timer coalesces
+			// them (animation frames don't run in a hidden desktop window).
+			const TOOLBAR = '[data-cds="MessageActions"]';
+			let pending = null;
+			new MutationObserver(records => {
+				if (pending) return;
+				const relevant = records.some(r => [...r.addedNodes].some(node =>
+					node.nodeType === Node.ELEMENT_NODE && (node.closest(TOOLBAR) || node.querySelector(TOOLBAR))));
+				if (relevant) pending = setTimeout(() => { pending = null; this._tick(); }, 16);
+			}).observe(document.documentElement, { childList: true, subtree: true });
 		}
 	},
 
