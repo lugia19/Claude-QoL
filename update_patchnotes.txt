@@ -1,6 +1,3 @@
-Opening a long chat from the sidebar loads the whole conversation again with "Load whole conversations" on: since claude.ai changed how it streams chats, only the latest messages loaded unless you refreshed the page
-Messages with only an image or a file now get the message buttons too (Advanced Edit, the up/down arrows), and so do Claude's replies that are only a tool call or an image (fork, bookmark)
-Message buttons show up as soon as you hover a message, instead of up to a second later
-Advanced Edit no longer shows on messages that are still queued while Claude answers, since there's nothing to edit yet
-New in Extension settings: a switch to hide the up/down arrows on your messages
-Fable 5.2 is in the model list for forks and imports
+The voice dropdowns in the TTS settings are no longer see-through, so the list doesn't mix with the settings behind it
+On phones, the button strip under the chat header now matches the page instead of showing as a lighter block
+Switches, sliders and the fork modal's Edit with Claude button use claude.ai's own colors again
