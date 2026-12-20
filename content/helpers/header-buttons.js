@@ -498,9 +498,12 @@ const ButtonBar = {
 		if (!container) {
 			container = document.createElement('div');
 			const isMobileChat = this._currentGroup === 'chat' && isMobileLayout();
+			// The mobile strip hangs below the header over the page, so it takes the page's color
+			// (the legacy bg-100 where the CDS token doesn't exist), not a popup's.
+			if (isMobileChat) container.style.backgroundColor = 'var(--cds-surface-1, hsl(var(--bg-100)))';
 			if (anchor.mode === 'wiggle') {
 				if (isMobileChat) {
-					container.className = 'toolbox-buttons flex items-center gap-1 pointer-events-auto self-end px-3 z-20 bg-bg-100 rounded-bl-lg';
+					container.className = 'toolbox-buttons flex items-center gap-1 pointer-events-auto self-end px-3 z-20 rounded-bl-lg';
 					container.style.height = '2.25rem';
 					container.style.marginTop = '-4px';
 				} else {
@@ -509,7 +512,7 @@ const ButtonBar = {
 				}
 			} else {
 				if (isMobileChat) {
-					container.className = 'toolbox-buttons absolute top-full right-0 flex items-center gap-1 px-3 z-20 bg-bg-100 rounded-bl-lg';
+					container.className = 'toolbox-buttons absolute top-full right-0 flex items-center gap-1 px-3 z-20 rounded-bl-lg';
 					container.style.height = '2.25rem';
 				} else {
 					container.className = 'toolbox-buttons flex items-center justify-end gap-1';
