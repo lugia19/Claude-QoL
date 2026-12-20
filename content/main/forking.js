@@ -1185,15 +1185,17 @@ If this is a writing or creative discussion, include sections for characters, pl
 			const editWithClaudeBtn = createClaudeButton(localize('fork.edit_with_claude'), 'secondary');
 
 			// Style it orange
-			editWithClaudeBtn.style.backgroundColor = 'hsl(var(--accent-main-100))';
-			editWithClaudeBtn.style.color = 'hsl(var(--oncolor-100))';
-			editWithClaudeBtn.style.borderColor = 'hsl(var(--accent-main-100))';
+			// claude.ai's brand fill; the legacy variables where the CDS tokens don't exist.
+			const brand = 'var(--cds-fill-brand, hsl(var(--accent-main-100)))';
+			editWithClaudeBtn.style.backgroundColor = brand;
+			editWithClaudeBtn.style.color = 'var(--cds-on-brand, hsl(var(--oncolor-100)))';
+			editWithClaudeBtn.style.borderColor = brand;
 
 			editWithClaudeBtn.addEventListener('pointerenter', () => {
-				editWithClaudeBtn.style.backgroundColor = 'hsl(var(--accent-main-200))';
+				editWithClaudeBtn.style.backgroundColor = 'var(--cds-fill-brand-hover, hsl(var(--accent-main-200)))';
 			});
 			editWithClaudeBtn.addEventListener('pointerleave', () => {
-				editWithClaudeBtn.style.backgroundColor = 'hsl(var(--accent-main-100))';
+				editWithClaudeBtn.style.backgroundColor = brand;
 			});
 
 			const rightBtn = createClaudeButton(localize('fork.next'), 'secondary');
