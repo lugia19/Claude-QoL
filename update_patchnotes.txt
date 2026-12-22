@@ -1,3 +1,2 @@
-The voice dropdowns in the TTS settings are no longer see-through, so the list doesn't mix with the settings behind it
-On phones, the button strip under the chat header now matches the page instead of showing as a lighter block
-Switches, sliders and the fork modal's Edit with Claude button use claude.ai's own colors again
+Opus 5.6 and Sonnet 5.6 are in the model list for forks and imports, with Opus 5.6 selected by default
+Sonnet 5.5 and Haiku 5.5, which were missing from that list, are there too
