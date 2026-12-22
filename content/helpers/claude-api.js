@@ -1956,8 +1956,12 @@ async function isLikelyTextFile(file) {
 }
 
 const CLAUDE_MODELS = [
-	{ value: 'claude-opus-5-5', label: 'Opus 5.5' },
+	{ value: 'claude-opus-5-6', label: 'Opus 5.6' },
 	{ value: 'claude-fable-5-2', label: 'Fable 5.2' },
+	{ value: 'claude-sonnet-5-6', label: 'Sonnet 5.6' },
+	{ value: 'claude-haiku-5-5', label: 'Haiku 5.5' },
+	{ value: 'claude-opus-5-5', label: 'Opus 5.5' },
+	{ value: 'claude-sonnet-5-5', label: 'Sonnet 5.5' },
 	{ value: 'claude-fable-5-1', label: 'Fable 5.1' },
 	{ value: 'claude-opus-5', label: 'Opus 5' },
 	{ value: 'claude-fable-5', label: 'Fable 5' },
@@ -1970,5 +1974,5 @@ const CLAUDE_MODELS = [
 	{ value: 'claude-3-opus-20240229', label: 'Opus 3' },
 ]
 
-const DEFAULT_CLAUDE_MODEL = 'claude-opus-5-5';
+const DEFAULT_CLAUDE_MODEL = 'claude-opus-5-6';
 const FAST_MODEL = 'claude-haiku-5-5';
