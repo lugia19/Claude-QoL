@@ -655,10 +655,14 @@ class ClaudeConversation {
 	// The current branch as the UI renders it: phantom (forked-in) history first, then the
 	// real messages. Anything that has to line up with what's on screen — locating a row,
 	// counting positions — needs this rather than getMessages(). During a jump (jump-view.js) the
-	// page shows the jumped branch, so that's the one built.
+	// page shows the jumped branch, and after a hand flip (the version arrows, also from a jump) the
+	// flipped one, so that's the one built.
 	async getRenderedMessages(forceRefresh = false) {
 		const data = await this.getData(forceRefresh);
-		const leafId = qolJumpedLeaf(this.conversationId) ?? data.current_leaf_message_uuid;
+		// The rows are read only for a hand flip: right after a jump's load they can still be the old branch's.
+		const flipped = this.conversationId === getConversationId() && document.querySelector(EARLIER_VERSION_BANNER);
+		const leafId = (flipped ? await viewedLeaf(this) : null)
+			?? qolJumpedLeaf(this.conversationId) ?? data.current_leaf_message_uuid;
 
 		let phantoms = null;
 		try {
