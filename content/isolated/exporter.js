@@ -2144,6 +2144,9 @@
 				imagesOption.classList.toggle('hidden', !['librechat', 'html'].includes(format));
 				toggleInput.checked = ['html', 'zip'].includes(format);
 				imagesToggleInput.checked = format === 'html';
+				// A toggle only redraws itself on `change`, which setting .checked doesn't fire.
+				toggleInput.dispatchEvent(new Event('change'));
+				imagesToggleInput.dispatchEvent(new Event('change'));
 				syncCopyEnabled();
 			};
 
