@@ -551,33 +551,12 @@
 	// reload; upgraded (workspace) chats can't move their leaf (their sandbox is shared across
 	// branches), so they fork it instead. In a jump, "Back to latest" just reloads. See docs/bard-rework.md
 	// (D7 and "Jumps").
-	const EARLIER_VERSION = '[data-testid="hub-earlier-version-back"]';
 	const JUMP_ATTRIBUTE = 'data-qol-jump-view'; // watched for changes; read through qolJumpedLeaf
 	const JUMP_ACTIVE = 'data-qol-jump-active';
 	// claude.ai's banner look (its Banner classes), with our accent instead of its grey ring.
 	const BANNER_CLASS = 'flex items-center gap-xs py-md font-sans text-body font-normal px-md rounded-composer bg-surface-1 text-primary qol-version-banner';
 	const bannersSeen = new WeakSet();
 	const isJumped = () => !!qolJumpedLeaf(getConversationId());
-
-	// The leaf of the version on screen: the bottom row of the list once scrolled to the end. If it
-	// somehow has children, follow the newest one down, as claude.ai does when showing a version.
-	async function viewedLeaf(conversation) {
-		const scroller = getMessageScroller();
-		for (let i = 0; i < 3 && scroller; i++) {
-			scroller.scrollTop = scroller.scrollHeight;
-			await new Promise(r => setTimeout(r, 300));
-		}
-		const rows = [...document.querySelectorAll('[data-turn-key]')];
-		const last = rows.reduce((a, b) => (b.getBoundingClientRect().bottom > a.getBoundingClientRect().bottom ? b : a), rows[0]);
-		const tree = (await conversation.getData()).chat_messages ?? [];
-		let uuid = last && uuidForTurnKey(last.dataset.turnKey, tree);
-		if (!uuid) return null;
-		const children = Map.groupBy(tree, m => m.parent_message_uuid);
-		for (let kids = children.get(uuid); kids?.length; kids = children.get(uuid)) {
-			uuid = kids.reduce((a, b) => (b.index > a.index ? b : a)).uuid;
-		}
-		return uuid;
-	}
 
 	// The kit's buttons are h-9, too tall for a banner row.
 	function bannerButton(label, variant, onClick) {
@@ -679,7 +658,7 @@
 		style.textContent = `
 			html[${JUMP_ACTIVE}] [data-testid="chat-input-send"] { opacity: 0.4; pointer-events: none; }
 			html[${JUMP_ACTIVE}] :is([data-testid="user-message-retry"], [data-testid="user-message-edit"], [data-testid="action-bar-retry"], .advanced-edit-button) { display: none !important; }
-			html[${JUMP_ACTIVE}] [data-cds-dock-card]:has(${EARLIER_VERSION}) { display: none; }
+			html[${JUMP_ACTIVE}] [data-cds-dock-card]:has(${EARLIER_VERSION_BANNER}) { display: none; }
 		`;
 		document.head.appendChild(style);
 	}
@@ -692,7 +671,7 @@
 			scheduled = false;
 			document.documentElement.toggleAttribute(JUMP_ACTIVE, isJumped());
 			placeJumpBanner().catch(error => log.error('Jump banner failed:', error));
-			const nativeBanner = document.querySelector(EARLIER_VERSION)?.closest('[data-cds="Banner"]');
+			const nativeBanner = document.querySelector(EARLIER_VERSION_BANNER)?.closest('[data-cds="Banner"]');
 			if (!nativeBanner || bannersSeen.has(nativeBanner) || isJumped()) return;
 			bannersSeen.add(nativeBanner);
 			addFlipBanner(nativeBanner).catch(error => log.error('Continue banner failed:', error));

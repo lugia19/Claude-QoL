@@ -1,2 +1,4 @@
 Opus 5.6 and Sonnet 5.6 are in the model list for forks and imports, with Opus 5.6 selected by default
 Sonnet 5.5 and Haiku 5.5, which were missing from that list, are there too
+Switching the export format no longer leaves the option switches looking on when they're off
+Exporting or copying a chat while viewing another version of it (with the version arrows, a bookmark or a search result) now exports the version on screen instead of the latest one

@@ -1810,16 +1810,25 @@
 	}
 	//#endregion
 
-	async function exportSingleConversation(orgId, conversationId, format, extension, exportTree, exportOptions, loadingModal, freshnessHint = null) {
+	async function exportSingleConversation(orgId, conversationId, format, extension, exportTree, exportOptions, loadingModal, { freshnessHint = null, viewedVersion = false } = {}) {
 		const conversation = new ClaudeConversation(orgId, conversationId);
 		// Bulk export passes the freshness it already learned from the conversation list. Without
 		// one there is nothing cheaper than a full fetch — a freshness check costs the same TTFB
 		// as the data itself — so skip the cache rather than pay for it twice.
-		const conversationData = freshnessHint
+		let conversationData = freshnessHint
 			? await conversation.getData(false, freshnessHint)
 			: await conversation.getData(true);
 		const wasCached = conversation.lastGetDataFromCache;
-		const messages = await conversation.getMessages(exportTree);
+		// Another version on screen (version arrows, a jump) doesn't move the server's leaf, so export from
+		// the one on screen. A copy: the original goes to the conversation cache.
+		if (viewedVersion && isViewingOtherVersion()) {
+			const leaf = await viewedLeaf(conversation);
+			if (!leaf) throw new Error(localize('export.err_no_branch'));
+			conversationData = { ...conversationData, current_leaf_message_uuid: leaf };
+		}
+		const messages = exportTree
+			? await conversation.getMessages(true)
+			: await conversation.getMessagesTo(conversationData.current_leaf_message_uuid);
 		const safeName = (conversationData.name || 'untitled').replace(/[<>:"/\\|?*]/g, '_');
 		const filename = `Claude_export_${safeName}_${conversationId}.${extension}`;
 		const exportContent = await formatExport(conversationData, messages, format, conversationId, loadingModal, exportOptions);
@@ -1901,7 +1910,7 @@
 					try {
 						const { filename, blob, wasCached } = await exportSingleConversation(
 							orgId, conv.uuid, format, extension, exportTree, exportOptions, loadingModal,
-							freshness.get(conv.uuid)
+							{ freshnessHint: freshness.get(conv.uuid) }
 						);
 						results.push({ filename, blob });
 
@@ -2173,7 +2182,8 @@
 						const orgId = getOrgId();
 
 						const { filename, blob } = await exportSingleConversation(
-							orgId, conversationId, format, extension, exportTree, exportOptions, loadingModal
+							orgId, conversationId, format, extension, exportTree, exportOptions, loadingModal,
+							{ viewedVersion: true }
 						);
 
 						saveBlob(blob, filename);
@@ -2215,7 +2225,8 @@
 					const orgId = getOrgId();
 
 					const { content } = await exportSingleConversation(
-						orgId, conversationId, format, extension, exportTree, exportOptions, loadingModal
+						orgId, conversationId, format, extension, exportTree, exportOptions, loadingModal,
+						{ viewedVersion: true }
 					);
 
 					if (content instanceof Blob) {

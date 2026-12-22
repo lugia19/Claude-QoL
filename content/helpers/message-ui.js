@@ -105,6 +105,32 @@ function resolveUserMessageUuid(userElement) {
 	return turnRowOf(userElement)?.getAttribute('data-turn-key') ?? null;
 }
 
+// ======== VERSION ON SCREEN ========
+// In claude.ai's own banner, shown while a hand flip (the version arrows) has another version on screen.
+const EARLIER_VERSION_BANNER = '[data-testid="hub-earlier-version-back"]';
+
+// Whether the open chat shows a version other than the server's current one: a jump or a hand flip.
+function isViewingOtherVersion() {
+	return !!qolJumpedLeaf(getConversationId()) || !!document.querySelector(EARLIER_VERSION_BANNER);
+}
+
+// The leaf of the version on screen: the bottom row (the list keeps its last rows mounted wherever it's
+// scrolled). If it somehow has children, follow the newest one down, as claude.ai does when showing a
+// version. null if it can't be told.
+async function viewedLeaf(conversation) {
+	const tree = (await conversation.getData()).chat_messages ?? [];
+	const rows = [...document.querySelectorAll('[data-turn-key]')];
+	if (!rows.length) return null;
+	const last = rows.reduce((a, b) => (b.getBoundingClientRect().bottom > a.getBoundingClientRect().bottom ? b : a));
+	let uuid = uuidForTurnKey(last.dataset.turnKey, tree);
+	if (!tree.some(m => m.uuid === uuid)) return null;
+	const children = Map.groupBy(tree, m => m.parent_message_uuid);
+	for (let kids = children.get(uuid); kids?.length; kids = children.get(uuid)) {
+		uuid = kids.reduce((a, b) => (b.index > a.index ? b : a)).uuid;
+	}
+	return uuid;
+}
+
 // ======== VIRTUALIZED MESSAGE LIST ========
 // claude.ai renders the conversation through a virtualizer: only a window of
 // messages around the viewport exists in the DOM, everything else is a spacer.
