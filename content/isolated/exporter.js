@@ -620,6 +620,29 @@
 		return str.replace(/<\//g, '<\\/');
 	}
 
+	// Message markdown for the HTML export. Raw HTML in a message is shown as text (the renderer's html
+	// override below). marked still lets some through (an unfinished tag after a <pre>, javascript:
+	// links), so the result is also cleaned up: nothing in a message can run when the export is opened,
+	// or spill into the messages after it.
+	const UNSAFE_ELEMENTS = 'script, style, iframe, frame, frameset, object, embed, link, meta, base, form, noscript, template';
+	const URL_ATTRIBUTES = ['href', 'src', 'xlink:href', 'action', 'formaction', 'srcset', 'poster'];
+	function renderMarkdownSafely(text) {
+		const doc = new DOMParser().parseFromString(`<body>${marked.parse(text)}</body>`, 'text/html');
+		doc.body.querySelectorAll(UNSAFE_ELEMENTS).forEach(el => el.remove());
+		for (const el of doc.body.querySelectorAll('*')) {
+			for (const attr of [...el.attributes]) {
+				const name = attr.name.toLowerCase();
+				// Browsers ignore control characters and spaces in a URL's scheme ("java\tscript:").
+				const value = [...attr.value].filter(c => c.charCodeAt(0) > 0x20).join('').toLowerCase();
+				const unsafeUrl = URL_ATTRIBUTES.includes(name)
+					&& /^(javascript|vbscript|data):/.test(value)
+					&& !(name === 'src' && el.tagName === 'IMG' && /^data:image\/(png|jpe?g|gif|webp);/.test(value));
+				if (name.startsWith('on') || unsafeUrl) el.removeAttribute(attr.name);
+			}
+		}
+		return doc.body.innerHTML;
+	}
+
 	// Renders one tool call as a collapsible block, mirroring the thinking-block idiom. Images are
 	// deliberately excluded — the caller emits those as always-visible siblings, since a generated
 	// image is primary content rather than a detail worth hiding behind a toggle.
@@ -681,6 +704,9 @@
 			breaks: true,
 			gfm: true,
 			renderer: {
+				html({ text }) {
+					return esc(text);
+				},
 				code({ text, lang }) {
 					let highlighted;
 					if (lang && hljs.getLanguage(lang)) {
@@ -759,7 +785,7 @@
 					}
 					contentHtml += `<details class="thinking-block"><summary>${esc(summaryText)}</summary><pre class="thinking-content">${esc(content.thinking || '')}</pre></details>`;
 				} else if (content.type === 'text') {
-					contentHtml += `<div class="text-content">${marked.parse(content.text || '')}</div>`;
+					contentHtml += `<div class="text-content">${renderMarkdownSafely(content.text || '')}</div>`;
 				} else if (content.type === 'tool_use') {
 					const result = toolResultsById.get(content.id);
 					contentHtml += renderToolBlockHtml(content, result);
