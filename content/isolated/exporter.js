@@ -616,31 +616,39 @@
 		return _escEl.innerHTML.replace(/"/g, '&quot;');
 	}
 
+	// For text inside a <script>: neither a closing tag nor a comment opener ("<!--<script>" would keep
+	// the real closing tag from closing it) may appear as is. unembed() reverses it on import.
 	function safeEmbed(str) {
-		return str.replace(/<\//g, '<\\/');
+		return str.replace(/<(\/|!--)/g, '<\\$1');
 	}
 
-	// Message markdown for the HTML export. Raw HTML in a message is shown as text (the renderer's html
-	// override below). marked still lets some through (an unfinished tag after a <pre>, javascript:
-	// links), so the result is also cleaned up: nothing in a message can run when the export is opened,
-	// or spill into the messages after it.
-	const UNSAFE_ELEMENTS = 'script, style, iframe, frame, frameset, object, embed, link, meta, base, form, noscript, template';
-	const URL_ATTRIBUTES = ['href', 'src', 'xlink:href', 'action', 'formaction', 'srcset', 'poster'];
-	function renderMarkdownSafely(text) {
-		const doc = new DOMParser().parseFromString(`<body>${marked.parse(text)}</body>`, 'text/html');
-		doc.body.querySelectorAll(UNSAFE_ELEMENTS).forEach(el => el.remove());
-		for (const el of doc.body.querySelectorAll('*')) {
-			for (const attr of [...el.attributes]) {
-				const name = attr.name.toLowerCase();
-				// Browsers ignore control characters and spaces in a URL's scheme ("java\tscript:").
-				const value = [...attr.value].filter(c => c.charCodeAt(0) > 0x20).join('').toLowerCase();
-				const unsafeUrl = URL_ATTRIBUTES.includes(name)
-					&& /^(javascript|vbscript|data):/.test(value)
-					&& !(name === 'src' && el.tagName === 'IMG' && /^data:image\/(png|jpe?g|gif|webp);/.test(value));
-				if (name.startsWith('on') || unsafeUrl) el.removeAttribute(attr.name);
-			}
+	function unembed(str) {
+		return str.replace(/<\\(\/|!--)/g, '<$1');
+	}
+
+	// A link that would run script or open made-up content when clicked is no link.
+	function isSafeUrl(url) {
+		try {
+			return !['javascript:', 'vbscript:', 'data:'].includes(new URL(url, 'https://claude.ai').protocol);
+		} catch {
+			return false;
 		}
-		return doc.body.innerHTML;
+	}
+
+	// The tags claude.ai renders in Claude's replies, only without attributes; any other HTML shows as
+	// text there, and in user messages all of it does.
+	const RENDERED_TAGS = /&lt;(\/?(?:sub|sup|kbd|u|s|del|ins)|br\s*\/?)&gt;/gi;
+
+	// Message markdown for the HTML export. The marked overrides in formatHtmlExport turn a message's
+	// HTML into text; the trip through the parser closes the tags left open, so they can't spill into
+	// the messages after it.
+	function renderMessageMarkdown(text, isUser) {
+		const html = marked.parse(text, { qolRenderTags: !isUser });
+		const { body } = new DOMParser().parseFromString(html, 'text/html');
+		for (const link of body.querySelectorAll('a[href]')) {
+			if (!isSafeUrl(link.getAttribute('href'))) link.removeAttribute('href');
+		}
+		return body.innerHTML;
 	}
 
 	// Renders one tool call as a collapsible block, mirroring the thinking-block idiom. Images are
@@ -679,7 +687,7 @@
 				const items = sources.map(source => {
 					const site = source.metadata?.site_name || source.metadata?.site_domain || '';
 					const title = esc(source.title || source.url || 'Untitled');
-					const link = source.url
+					const link = source.url && isSafeUrl(source.url)
 						? `<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${title}</a>`
 						: title;
 					return `<li>${link}${site ? `<span class="tool-source-site">${esc(site)}</span>` : ''}</li>`;
@@ -703,9 +711,14 @@
 		marked.use({
 			breaks: true,
 			gfm: true,
+			// After a <pre> tag marked passes text through unescaped, unfinished tags included.
+			walkTokens(token) {
+				if (token.type === 'text') token.escaped = false;
+			},
 			renderer: {
 				html({ text }) {
-					return esc(text);
+					const escaped = esc(text);
+					return this.options.qolRenderTags ? escaped.replace(RENDERED_TAGS, '<$1>') : escaped;
 				},
 				code({ text, lang }) {
 					let highlighted;
@@ -785,7 +798,7 @@
 					}
 					contentHtml += `<details class="thinking-block"><summary>${esc(summaryText)}</summary><pre class="thinking-content">${esc(content.thinking || '')}</pre></details>`;
 				} else if (content.type === 'text') {
-					contentHtml += `<div class="text-content">${renderMarkdownSafely(content.text || '')}</div>`;
+					contentHtml += `<div class="text-content">${renderMessageMarkdown(content.text || '', isUser)}</div>`;
 				} else if (content.type === 'tool_use') {
 					const result = toolResultsById.get(content.id);
 					contentHtml += renderToolBlockHtml(content, result);
@@ -1211,7 +1224,7 @@
 			const html = await htmlFile.async('string');
 			const match = html.match(/<script id="conversation-raw"[^>]*>([\s\S]*?)<\/script>/);
 			if (!match) throw new Error(localize('export.err_zip_missing_raw'));
-			txtContent = match[1].replace(/<\\\//g, '</');
+			txtContent = unembed(match[1]);
 		} else if (txtFile) {
 			txtContent = await txtFile.async('string');
 		} else {
