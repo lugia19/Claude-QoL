@@ -1,8 +1,9 @@
 @echo off
 
-REM Not part of the extension: the debug mirrors, the common submodule's tooling and docs, and the
+REM Not part of the extension: the debug mirrors, the common submodule's tooling and docs, the notes at
+REM the root (CLAUDE.md is private) and the store images, and the
 REM Photoshop sources of the icons and store images.
-set IGNORE="debug/**" "docs/**" "common/scripts/**" "common/README.md" "**/*.psd" "eslint.config.js" "package.json" "package-lock.json" "common/eslint.*" "common/package.json" "common/package-lock.json"
+set IGNORE="debug/**" "docs/**" "common/scripts/**" "common/README.md" "**/*.psd" "eslint.config.js" "package.json" "package-lock.json" "common/eslint.*" "common/package.json" "common/package-lock.json" "*.md" "*.bat" "*.ps1" "promo_*.png" "screenshot_*.png"
 
 REM Stop unless common/ is exactly the pinned commit, and that matches common's main. The check
 REM lives in the submodule, so check it out first if it never was (only then: never undo a checkout).
